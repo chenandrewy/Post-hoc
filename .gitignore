@@ -15,12 +15,11 @@ zzz*
 *.synctex*
 *.lyx~
 
-# ignore to do list
-Post Hoc To Do.docx
-
 # Rproj extra stuff
 .Rproj.user
 .Rhistory
 
 # ignore Mac 
 *.DS_Store
+# ignore draft submissions
+Drafts/
