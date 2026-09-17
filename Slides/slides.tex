@@ -1,5 +1,5 @@
 % Slides for "Optimal Post-Hoc Theorizing" (60 minute brownbag)
-% Build: ./build.sh   (pdflatex x2; figures come from ../Paper/exhibits/)
+% Build: ../build-slides.sh   (pdflatex + biber; figures come from ../Paper/exhibits/)
 % Preamble adapted from Live_AIWorkFlow/yolobox-writing/beamer/slides.tex
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -27,6 +27,8 @@
 \usepackage{pifont}
 \usepackage{fontawesome5}
 \usepackage[normalem]{ulem}
+\usepackage[backend=biber,style=authoryear,maxcitenames=2]{biblatex}
+\addbibresource{../Paper/post_hoc.bib}
 
 % define colors
 \definecolor{ChenBlue}{rgb}{0,0,.5}
@@ -747,7 +749,7 @@
         \end{align*} \pause
         \item \blue{Sample size $M \uparrow$ $\Rightarrow$ $\Var(\mu_i) \uparrow$ $\Rightarrow$ dispersion of t-stats $\uparrow$}
         \begin{itemize}
-            \item Same logic as Abadie (2020): big data $\Rightarrow$ significance is easy
+            \item Same logic as \textcite{abadie2020statistical}: big data $\Rightarrow$ significance is easy
         \end{itemize}
     \end{itemize}
 \end{frame}
@@ -840,13 +842,18 @@
     \end{itemize}
 \end{frame}
 
+%-SLIDE-28 References
+\begin{frame}[allowframebreaks]{References}
+    \printbibliography[heading=none]
+\end{frame}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                              Appendix
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \appendix
 \backupbegin
 
-%-SLIDE-28 Untitled
+%-SLIDE-29 Untitled
 \begin{frame}[noframenumbering]
     \vfill
     \begin{center}
@@ -855,7 +862,7 @@
     \vfill
 \end{frame}
 
-%-SLIDE-28 Proof of Proposition 2
+%-SLIDE-29 Proof of Proposition 2
 \begin{frame}[t,label=proof2]{Proof of Proposition 2}
     Let $\tilde{E}$, $\tilde{P}$ condition on $\muhat_{\istar} > h$. For $I, I' \in \{\Ocal, \Dcal\}$ define
     \begin{align*}
