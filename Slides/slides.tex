@@ -170,11 +170,109 @@
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                              Section 0: Motivation
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Motivation}
+
+%-MOT-01 Peer review vs data mining  (risk-vs slide 11: "Who would win?")
+%-SLIDE-02 Motivation: Chen/Lopez-Lira/Zimmermann 2024
+\begin{frame}[t]{Motivation: Chen/Lopez-Lira/Zimmermann 2024}
+    \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+        \begin{itemize}
+            \item Compare cross-sectional predictors
+            \begin{itemize}
+                \item \blue{Published in top finance journals}
+                \item [] vs 
+                \item \red{Predictors found by searching Compustat for $|t| > 2$}
+            \end{itemize} \medskip \pause
+
+            \item Metric:
+            \begin{itemize}
+                \item Post-sample performance
+                \item Same weighting / risk adjustments used in published papers
+            \end{itemize}
+        \end{itemize}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+        \centering
+        \onslide<3->{\includegraphics[width=\textwidth]{whowouldwin.png}}
+    \end{column}
+    \end{columns}
+\end{frame}
+
+%-MOT-02 The result  (risk-vs slide 2: main result figure, animated)
+%-SLIDE-03 Result: peer review $\approx$ data mining
+\begin{frame}[t]{Result: peer review $\approx$ data mining}
+    \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+        \centering
+        \ifanimate
+            \includegraphics<1>[width=\textwidth]{Fig_DM_t_min_2_0.pdf}%
+            \includegraphics<2>[width=\textwidth]{Fig_DM_t_min_2.pdf}%
+            \includegraphics<3->[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}%
+        \else
+            \includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}%
+        \fi
+    \end{column}
+    \begin{column}{0.45\textwidth}
+        \begin{itemize}
+            \item Returns normalized to 100 bps in original sample \medskip \pause
+
+            \item \blue{Published}: $\sim$50\% survives post-sample
+            \begin{itemize}
+                \item [] McLean-Pontiff (2016)
+            \end{itemize} \medskip \pause
+
+            \item \red{Data-mined}: $\sim$50\% survives too \medskip \pause
+
+            \item Difference: a few bps, within one std error
+        \end{itemize}
+    \end{column}
+    \end{columns}
+\end{frame}
+
+%-MOT-03 Theory rigor doesn't help  (risk-vs slide 23: rigor figure, animated)
+%-SLIDE-04 ...and theory rigor doesn't help
+\begin{frame}[t]{...and theory rigor doesn't help}
+    \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+        \begin{itemize}
+            \item Theory should ``discipline'' the statistics
+            \begin{itemize}
+                \item [] more rigor $\Rightarrow$ more discipline
+            \end{itemize} \medskip \pause
+
+            \item Categorize each paper by theoretical rigor \medskip \pause
+
+            \item \red{More rigor $\Rightarrow$ \emph{less} post-sample robustness} \medskip \pause
+
+            \item \blue{So when does theory help?}
+            \begin{itemize}
+                \item [] $\Rightarrow$ this paper
+            \end{itemize}
+        \end{itemize}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+        \centering
+        \onslide<2->{
+        \ifanimate
+            \includegraphics<2>[width=\textwidth]{Fig_DecayVsModel_NamesMeans_0.pdf}%
+            \includegraphics<3->[width=\textwidth]{Fig_DecayVsModel_NamesMeans.pdf}%
+        \else
+            \includegraphics[width=\textwidth]{Fig_DecayVsModel_NamesMeans.pdf}%
+        \fi
+        }
+    \end{column}
+    \end{columns}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                              Section 0: Intro
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Intro}
 
-%-SLIDE-02 A paradox
+%-SLIDE-05 A paradox
 \begin{frame}[t]{A paradox}
     \begin{itemize}
         \item \blue{\emph{Post hoc} theories are viewed with suspicion}
@@ -197,7 +295,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-03 This paper: a Bayesian model of the paradox
+%-SLIDE-06 This paper: a Bayesian model of the paradox
 \begin{frame}[t]{This paper: a Bayesian model of the paradox}
     \begin{itemize}
         \item If the goal is \blue{unbiased estimates}: \emph{a priori} theory is optimal
@@ -220,7 +318,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-04 Related literature
+%-SLIDE-07 Related literature
 \begin{frame}[t]{Related literature}
     \begin{itemize}
         \item \blue{Publication bias models}
@@ -244,7 +342,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-05 Plan for the talk
+%-SLIDE-08 Plan for the talk
 \begin{frame}{Plan for the talk}
     \begin{enumerate}
         \item \blue{A very simple model of research}
@@ -260,7 +358,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{A very simple model of research}
 
-%-SLIDE-06 Untitled
+%-SLIDE-09 Untitled
 \begin{frame}[noframenumbering]
     \vfill
     \begin{center}
@@ -269,7 +367,7 @@
     \vfill
 \end{frame}
 
-%-SLIDE-06 Setup
+%-SLIDE-09 Setup
 \begin{frame}[t]{Setup}
     \begin{itemize}
         \item Ideas $i \in \{1, 2, ..., N\}$ with quality $\mu_i$ (unknown)
@@ -294,7 +392,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-07 Aside: Popper and HARKing
+%-SLIDE-10 Aside: Popper and HARKing
 \begin{frame}[t]{Aside: Popper and HARKing}
     \begin{itemize}
         \item I assume theories are \blue{falsifiable} (Popper 1959)
@@ -318,7 +416,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-08 \emph{A priori} theorizing is the unbiased ideal
+%-SLIDE-11 \emph{A priori} theorizing is the unbiased ideal
 \begin{frame}[t]{\emph{A priori} theorizing is the unbiased ideal}
     \emph{A priori}: $i$ randomly selected from $S$
     \begin{align*}
@@ -337,7 +435,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-09 In practice, \emph{post hoc} theorizing is optimal
+%-SLIDE-12 In practice, \emph{post hoc} theorizing is optimal
 \begin{frame}[t]{In practice, \emph{post hoc} theorizing is optimal}
     \begin{itemize}
         \item Ideal world: estimate every idea \emph{a priori}, eventually find the best \pause
@@ -357,7 +455,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-10 Lemmas 1 and 2 in a simulation
+%-SLIDE-13 Lemmas 1 and 2 in a simulation
 \begin{frame}[t]{Lemmas 1 and 2 in a simulation}
     \begin{center}
         \includegraphics[width=0.78\textwidth]{simple-scatter.pdf}
@@ -368,7 +466,7 @@
     \blue{Dots closer to 45 degree line (unbiased)}, \red{stars further right (better ideas)}.
 \end{frame}
 
-%-SLIDE-11 Examples of Lemma 2
+%-SLIDE-14 Examples of Lemma 2
 \begin{frame}[t]{Examples of Lemma 2}
     \begin{itemize}
         \item \blue{Stock market anomalies}
@@ -387,7 +485,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-12 An irrelevance result
+%-SLIDE-15 An irrelevance result
 \begin{frame}[t]{An irrelevance result}
     \begin{itemize}
         \item The Fisherian ideal is impossible: \blue{readers have limited attention}
@@ -420,7 +518,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Endogenous, heterogeneous theories}
 
-%-SLIDE-13 Untitled
+%-SLIDE-16 Untitled
 \begin{frame}[noframenumbering]
     \vfill
     \begin{center}
@@ -429,7 +527,7 @@
     \vfill
 \end{frame}
 
-%-SLIDE-13 Setup: theory $=$ data input $+$ theory type
+%-SLIDE-16 Setup: theory $=$ data input $+$ theory type
 \begin{frame}[t]{Setup: theory $=$ data input $+$ theory type}
     \begin{itemize}
         \item Same ideas $i$, quality $\mu_i$, measured quality $\muhat_i$ \pause
@@ -450,7 +548,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-14 Heterogeneous theories $\Rightarrow$ heterogeneous measured quality
+%-SLIDE-17 Heterogeneous theories $\Rightarrow$ heterogeneous measured quality
 \begin{frame}[t]{Heterogeneous theories $\Rightarrow$ heterogeneous measured quality}
     \begin{propositionblock}{Lemma 3}
         \begin{align*}
@@ -472,7 +570,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-15 Darwinian selection of theories
+%-SLIDE-18 Darwinian selection of theories
 \begin{frame}[t]{Darwinian selection of theories}
     Force theorists to announce ideas before looking at data $\Rightarrow$ bad types can't hide behind data mining
     \pause
@@ -491,7 +589,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-16 Darwinian selection illustrated
+%-SLIDE-19 Darwinian selection illustrated
 \begin{frame}[t]{Darwinian selection illustrated}
     \vspace{-0.5em}
     \begin{columns}[T]
@@ -521,7 +619,7 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-17 Maher and KLS push further
+%-SLIDE-20 Maher and KLS push further
 \begin{frame}[t]{Maher and KLS push further}
     \begin{itemize}
         \item Maher / KLS: \emph{a priori} theorizing not only selects good types...
@@ -538,7 +636,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-18 Optimal \emph{post hoc} theory
+%-SLIDE-21 Optimal \emph{post hoc} theory
 \begin{frame}[t,label=prop2]{Optimal \emph{post hoc} theory}
     \begin{propositionblock}{Proposition 2: Optimal Post Hoc Theory}
         \vspace{-0.5em}
@@ -563,7 +661,7 @@
     \hyperlink{proof2}{\beamerbutton{Proof}}
 \end{frame}
 
-%-SLIDE-19 Two effects
+%-SLIDE-22 Two effects
 \begin{frame}[t]{Two effects}
     \begin{itemize}
         \item \red{Darwinian Learning}
@@ -594,7 +692,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{When is post hoc theorizing optimal?}
 
-%-SLIDE-20 Untitled
+%-SLIDE-23 Untitled
 \begin{frame}[noframenumbering]
     \vfill
     \begin{center}
@@ -603,7 +701,7 @@
     \vfill
 \end{frame}
 
-%-SLIDE-20 Heterogeneity of theories
+%-SLIDE-23 Heterogeneity of theories
 \begin{frame}[t]{Heterogeneity of theories}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -633,7 +731,7 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-21 Large datasets: $\muhat_i$ as a t-statistic
+%-SLIDE-24 Large datasets: $\muhat_i$ as a t-statistic
 \begin{frame}[t]{Large datasets: $\muhat_i$ as a t-statistic}
     \begin{itemize}
         \item Larger datasets $\Rightarrow$ more Statistical Learning. To model: panel data
@@ -654,7 +752,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-22 Sample size
+%-SLIDE-25 Sample size
 \begin{frame}[t]{Sample size}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -685,7 +783,7 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-23 Optimal theorizing in modern economics
+%-SLIDE-26 Optimal theorizing in modern economics
 \begin{frame}[t]{Optimal theorizing in modern economics}
     \begin{itemize}
         \item \red{Darwinian Learning is small}: economic theory is mature
@@ -718,7 +816,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusion}
 
-%-SLIDE-24 Conclusion
+%-SLIDE-27 Conclusion
 \begin{frame}[t]{Conclusion}
     \begin{itemize}
         \item Distrust of \emph{post hoc} theory is largely a relic of idealized, pre-modern statistics
@@ -748,7 +846,7 @@
 \appendix
 \backupbegin
 
-%-SLIDE-25 Untitled
+%-SLIDE-28 Untitled
 \begin{frame}[noframenumbering]
     \vfill
     \begin{center}
@@ -757,7 +855,7 @@
     \vfill
 \end{frame}
 
-%-SLIDE-25 Proof of Proposition 2
+%-SLIDE-28 Proof of Proposition 2
 \begin{frame}[t,label=proof2]{Proof of Proposition 2}
     Let $\tilde{E}$, $\tilde{P}$ condition on $\muhat_{\istar} > h$. For $I, I' \in \{\Ocal, \Dcal\}$ define
     \begin{align*}
