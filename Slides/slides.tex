@@ -98,6 +98,7 @@
 \setbeamertemplate{blocks}[default]
 \setbeamercolor{block body}{bg=lightgray}
 \setbeamercolor{block title}{bg=ChenBlue, fg=white}
+\setbeamercolor{editor quote}{fg=black,bg=blue!7}
 
 \newenvironment<>{propositionblock}[1]{%
 \begin{actionenv}#2%
@@ -418,18 +419,36 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-11 Is finance falsifiable?
-\begin{frame}{Does seek finance falsifiable ideas?}
-    The JF editor does not seem to think so:
-    
-\begin{quote}
-    The paper's title implies that the goal is to explore the peer-review research process, and the paper seems to interpret the results as impugning the quality of the process. In my view, the goal of peer review is:  
-   - (i) to evaluate whether a proposed predictor is economically reasonable;  
-   - (ii) to make sure that the empirical tests are rigorous and well-documented;  
-   - (iii) to evaluate whether the pattern is sufficiently strong and pervasive in the cross section to be interesting (and the results are not redundant relative to prior work);  
-   - (iv) to make sure that there is an interesting, plausible story for the results; and  
-   - (v) to make sure the paper doesn’t have obvious errors or draw obviously incorrect inferences.  
-\end{quote}    
+%-SLIDE-11 Does finance seek falsifiable ideas?
+\begin{frame}[t]{Does finance seek falsifiable ideas?}
+    \vspace{-0.25em}
+    \blue{\faQuoteLeft\ A JF editor's view of peer review}
+    \vspace{0.35em}
+
+    \begin{beamercolorbox}[wd=\textwidth,sep=0.75em,rounded=true]{editor quote}
+        \footnotesize
+        \emph{The paper's title implies that the goal is to explore the peer-review
+        research process, and the paper seems to interpret the results as impugning
+        the quality of the process. In my view, the goal of peer review is:}
+
+        \vspace{0.3em}
+        \begin{enumerate}
+            \setlength{\itemsep}{0.25em}
+            \item[(i)] to evaluate whether a proposed predictor is economically reasonable;
+            \item[(ii)] to make sure that the empirical tests are rigorous and well-documented;
+            \item[(iii)] to evaluate whether the pattern is sufficiently strong and pervasive
+                in the cross section to be interesting (and the results are not redundant
+                relative to prior work);
+            \item[(iv)] to make sure that there is an interesting, plausible story for the
+                results; and
+            \item[(v)] to make sure the paper doesn't have obvious errors or draw obviously
+                incorrect inferences.
+        \end{enumerate}
+    \end{beamercolorbox}
+
+    \vspace{0.4em}
+    \centering
+    \red{Notably absent: whether the proposed explanation is falsifiable.}
 \end{frame}
 
 %-SLIDE-12 \emph{A priori} theorizing is the unbiased ideal
