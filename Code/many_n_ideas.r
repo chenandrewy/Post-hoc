@@ -1,0 +1,108 @@
+# %% Setup ==============================================
+
+# Andrew 2026 09
+# Big data as a large number of candidate ideas N (as opposed to many
+# observations M per idea, which is many_het_model.r's mu_sig sweep).
+#
+# Run:     Rscript Code/many_n_ideas.r   (from the repo root; ~10 min)
+# Inputs:  Code/utils.r (simulate_fund, plot_basic)
+# Outputs: Results/many-n_ideas.pdf        top-1% signal, mu_sig = 1.0
+#          Results/many-n_ideas-par0.pdf   top-1% signal, mu_sig = 0.5 (par0)
+#          Results/many-n_ideas-fixed.pdf  good theorists know the single best idea
+#          Results/zzz-many-n_ideas.RData  convenience save
+#
+# Two ways for theorists' insight to scale with N:
+#   (1) fraction:    good theorists know the top (1-qgood) share of ideas [paper's spec]
+#   (2) fixed count: good theorists know the top k_good ideas, regardless of N
+# Under (1), large N favors post hoc: Statistical Learning grows like the
+# max of N draws while a priori's payoff (mean of the top 1%) is flat and
+# Darwinian Learning is capped once everyone clears the hurdle.
+# Under (2), a priori's payoff also grows like the max of N draws, so
+# larger N is roughly neutral.
+
+pdf(NULL)
+rm(list = ls())
+library(here)
+source(here("Code", "utils.r"))
+
+seed <- 1027
+
+# par0 from many_het_model.r, except n_theorist is smaller so that
+# n_theorist * n_ideas * 2 rows fit in memory at the largest N
+par0 <- tibble(
+  n_ideas = 100, n_theorist = 4000, Pr_good = 0.5,
+  mu_sig = 0.5, ep_sig = 1,
+  qbad = 0.01, qgood = 0.99,
+  h = 2
+)
+
+# N grid starts at 100 so that ceiling(N * (1 - qgood)) = N / 100 is exact
+NGRID <- c(100, 200, 500, 1000, 2000, 5000)
+
+# %% Simulate ==============================
+
+simulate_many_n <- function(par0, ngrid, k_good = NULL, k_bad = NULL) {
+  # sweeps n_ideas over ngrid; returns prop2 with Emu and n by method
+  out <- lapply(ngrid, function(N) {
+    print(paste0("n_ideas = ", N, ", mu_sig = ", par0$mu_sig,
+      if (!is.null(k_good)) paste0(", k_good = ", k_good) else ""))
+    temppar <- par0
+    temppar$n_ideas <- N
+    set.seed(seed)
+    sim <- do.call(simulate_fund, c(as.list(temppar), list(k_good = k_good, k_bad = k_bad)))
+    hs <- sim$litplussum %>% filter(hurdle == "h", type == "any") %>%
+      select(method, n, Emu, Pr_good) %>%
+      pivot_wider(names_from = method, values_from = c(n, Emu, Pr_good))
+    bind_cols(tibble(n_ideas = N), sim$prop2, hs)
+  })
+  bind_rows(out) %>% mutate(setid = row_number()) %>% select(setid, everything())
+}
+
+# (1) fraction signal, two levels of mu_sig
+frac05 <- simulate_many_n(par0, NGRID)
+frac10 <- simulate_many_n(par0 %>% mutate(mu_sig = 1), NGRID)
+
+# (2) fixed count: good theorists know the single best idea, bad know nothing
+fixed10 <- simulate_many_n(par0 %>% mutate(mu_sig = 1), NGRID, k_good = 1, k_bad = Inf)
+
+save.image(here("Results", "zzz-many-n_ideas.RData"))
+
+# %% Plot ==============================
+
+plotedit_n <- list(
+  xlab("Number of Candidate Ideas N"),
+  scale_x_log10(breaks = NGRID, labels = scales::comma)
+)
+
+tempwidth <- 6; tempheight <- 6; tempscale <- 0.9
+
+pfrac05 <- plot_basic(frac05, "n_ideas", plotedit_n)
+pfrac10 <- plot_basic(frac10, "n_ideas", plotedit_n)
+pfixed10 <- plot_basic(fixed10, "n_ideas", plotedit_n, show_x0 = FALSE)
+
+ggsave(here("Results", "many-n_ideas.pdf"),
+  arrangeGrob(pfrac10$dEmu, pfrac10$prop2, ncol = 1),
+  width = tempwidth, height = tempheight, scale = tempscale, device = cairo_pdf
+)
+ggsave(here("Results", "many-n_ideas-par0.pdf"),
+  arrangeGrob(pfrac05$dEmu, pfrac05$prop2, ncol = 1),
+  width = tempwidth, height = tempheight, scale = tempscale, device = cairo_pdf
+)
+ggsave(here("Results", "many-n_ideas-fixed.pdf"),
+  arrangeGrob(pfixed10$dEmu, pfixed10$prop2, ncol = 1),
+  width = tempwidth, height = tempheight, scale = tempscale, device = cairo_pdf
+)
+
+# %% Summary table ==============================
+options(width = 200)
+bind_rows(
+  frac05 %>% mutate(spec = "top 1%, mu_sig = 0.5"),
+  frac10 %>% mutate(spec = "top 1%, mu_sig = 1.0"),
+  fixed10 %>% mutate(spec = "top 1 idea, mu_sig = 1.0")
+) %>%
+  mutate(pct = 100 * (Emu_ph - Emu_ap) / Emu_ap) %>%
+  select(spec, n_ideas, pct, slearn, dlearn, Emu_ap, Emu_ph, Pr_good_ap, Pr_good_ph, n_ap, n_ph) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+  print(n = 100)
+
+print("many_n_ideas.r complete")

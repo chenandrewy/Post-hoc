@@ -40,7 +40,10 @@ MATRED <- rgb(0.6350, 0.0780, 0.1840)
 #%% Functions ==============================================
 
 # Simulate fundamentals
-simulate_fund <- function(n_ideas, n_theorist, Pr_good, mu_sig, ep_sig, qbad, qgood, h = 2, return_fund = FALSE) {
+simulate_fund <- function(n_ideas, n_theorist, Pr_good, mu_sig, ep_sig, qbad, qgood, h = 2, return_fund = FALSE,
+                          k_good = NULL, k_bad = NULL) {
+  # k_good, k_bad: optional. If provided, theorists know the top k ideas (a fixed count)
+  #   instead of the top (1-q) fraction. Used for large-n_ideas comparative statics.
 
   # build a frame: note we simulate two literatures: one ap and one ph
   # (hopefully that's faster)
@@ -62,8 +65,10 @@ simulate_fund <- function(n_ideas, n_theorist, Pr_good, mu_sig, ep_sig, qbad, qg
   # theorists get signals depending on mu ranking and type
   setorder(fund, method, theorist, -mu)
   fund[ , mu_rank := 1:.N, by = c("method", "theorist")]
-  fund[type == "good", signal := 1 * (mu_rank <= ceiling(n_ideas * (1-qgood)))]
-  fund[type == "bad", signal := 1 * (mu_rank <= ceiling(n_ideas * (1-qbad)))]
+  if (is.null(k_good)) k_good <- ceiling(n_ideas * (1-qgood))
+  if (is.null(k_bad)) k_bad <- ceiling(n_ideas * (1-qbad))
+  fund[type == "good", signal := 1 * (mu_rank <= k_good)]
+  fund[type == "bad", signal := 1 * (mu_rank <= k_bad)]
 
   # select ideas under ap
   fund[ , ap_noise := runif(ntot)] # noise to break ties
@@ -235,3 +240,99 @@ plot_histogram <- function(
 lsos <- function(..., n=10) {
   .ls.objects(..., order.by="Size", decreasing=TRUE, head=TRUE, n=n)
 }
+
+#%% Prop 2 plotting function ==============================================
+
+plot_basic <- function(plotme, xname, plotedits = list(), show_x0 = TRUE) {
+  # plots the basic stuff
+  # plotme is a df with cols [xname], dEmu_ph, slearn, ...
+  # xname is the name of the x-axis variable
+  # show_x0: draw a dashed line where dlearn = slearn
+
+  # where dlearn = slearn
+  x0 <- plotme %>%
+    arrange(abs(dlearn - slearn)) %>%
+    slice(1) %>%
+    pull(!!xname)
+  if (!show_x0) x0 <- numeric(0)
+
+  learn_aes <- tibble(
+    method = c("slearn", "dlearn"),
+    label = c("Statistical Learning", "Darwinian Learning"),
+    shape = c(16, 8),
+    color = c(MATBLUE, MATORANGE),
+    linetype = c("solid", "dashed")
+  )
+
+  theme_standard = theme(
+      panel.border = element_rect(color = "black", fill = NA, linewidth = 1),
+      panel.grid.major = element_blank(),
+      panel.grid.minor = element_blank(),
+      axis.ticks = element_line(color = "black"),
+      axis.ticks.length = unit(0.2, "cm"),
+      axis.title.x = element_text(size = 14),
+      axis.title.y = element_text(size = 14),
+      axis.text = element_text(size = 12),
+      legend.title = element_text(size = 12),
+      legend.text = element_text(size = 12),
+      legend.position = c(0.1, .9),
+      legend.justification = c(0, 1),
+      legend.background = element_rect(fill = alpha("white", 1), color = NA),
+      legend.box.margin = margin(0, 0, 0, 0)
+  )
+
+  minortextsize <- 12
+
+  p_dEmu <- plotme %>%
+    mutate(pct_delta_ph = 100 * (Emu_ph - Emu_ap) / Emu_ap) %>%
+    select(!!xname, pct_delta_ph) %>%
+    pivot_longer(cols = -!!xname) %>%
+    ggplot(aes(x = .data[[xname]], y = value)) +
+    # add a horizontal line at 0
+    geom_hline(yintercept = 0, color = "black", linetype = "solid") +
+    # add a vertical line at x0
+    geom_vline(xintercept = x0, color = "black", linetype = "dashed") +
+    # plot the line
+    geom_line(color = MATPURPLE) +
+    geom_point(color = MATPURPLE) +
+    theme_standard +
+    theme(
+      legend.position = "none",
+    ) +
+    ylab(expression(atop("Improvement from", "Post-Hoc Theorizing (%)"))) +
+    plotedits
+
+  p_prop2 <- plotme %>%
+    select(!!xname, slearn, dlearn) %>%
+    pivot_longer(cols = -!!xname) %>%
+    mutate(name = factor(name, levels = c("slearn", "dlearn"))) %>%
+    ggplot(aes(x = .data[[xname]], y = value, color = name, shape = name)) +
+    # add a vertical line at x0
+    geom_vline(xintercept = x0, color = "black", linetype = "dashed") +
+    # plot the lines
+    geom_line(aes(linetype = name)) +
+    geom_point() +
+    scale_color_manual(
+      values = setNames(learn_aes$color, learn_aes$method),
+      labels = setNames(learn_aes$label, learn_aes$method)
+    ) +
+    scale_shape_manual(
+      values = setNames(learn_aes$shape, learn_aes$method),
+      labels = setNames(learn_aes$label, learn_aes$method)
+    ) +
+    scale_linetype_manual(
+      values = setNames(learn_aes$linetype, learn_aes$method),
+      labels = setNames(learn_aes$label, learn_aes$method)
+    ) +
+    theme_standard +
+    theme(
+      legend.position = c(05, 99) / 100,
+      legend.title = element_blank()
+    ) +
+    ylab(expression(atop("Components of", "Proposition 2"))) +
+    plotedits
+
+  return(list(
+    dEmu = p_dEmu, prop2 = p_prop2
+  ))
+} # end plot_basics
