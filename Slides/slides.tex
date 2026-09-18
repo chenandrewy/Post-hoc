@@ -98,6 +98,7 @@
 \setbeamertemplate{blocks}[default]
 \setbeamercolor{block body}{bg=lightgray}
 \setbeamercolor{block title}{bg=ChenBlue, fg=white}
+\setbeamercolor{editor quote}{fg=black,bg=blue!7}
 
 \newenvironment<>{propositionblock}[1]{%
 \begin{actionenv}#2%
@@ -148,7 +149,7 @@
 \author{Andrew Y. Chen}
 \institute{Federal Reserve Board}
 
-\date{Brownbag: \today}
+\date{University of Maryland \\ Finance Brownbag \\ September 2026}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
@@ -418,7 +419,39 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-11 \emph{A priori} theorizing is the unbiased ideal
+%-SLIDE-11 Does finance seek falsifiable ideas?
+\begin{frame}[t]{Does finance seek falsifiable ideas?}
+    \vspace{-0.25em}
+    \blue{\faQuoteLeft\ A JF editor's view of peer review}
+    \vspace{0.35em}
+
+    \begin{beamercolorbox}[wd=\textwidth,sep=0.75em,rounded=true]{editor quote}
+        \footnotesize
+        \emph{The paper's title implies that the goal is to explore the peer-review
+        research process, and the paper seems to interpret the results as impugning
+        the quality of the process. In my view, the goal of peer review is:}
+
+        \vspace{0.3em}
+        \begin{enumerate}
+            \setlength{\itemsep}{0.25em}
+            \item[(i)] to evaluate whether a proposed predictor is economically reasonable;
+            \item[(ii)] to make sure that the empirical tests are rigorous and well-documented;
+            \item[(iii)] to evaluate whether the pattern is sufficiently strong and pervasive
+                in the cross section to be interesting (and the results are not redundant
+                relative to prior work);
+            \item[(iv)] to make sure that there is an interesting, plausible story for the
+                results; and
+            \item[(v)] to make sure the paper doesn't have obvious errors or draw obviously
+                incorrect inferences.
+        \end{enumerate}
+    \end{beamercolorbox}
+
+    \vspace{0.4em}
+    \centering
+    \red{Notably absent: whether the proposed explanation is falsifiable.}
+\end{frame}
+
+%-SLIDE-12 \emph{A priori} theorizing is the unbiased ideal
 \begin{frame}[t]{\emph{A priori} theorizing is the unbiased ideal}
     \emph{A priori}: $i$ randomly selected from $S$
     \begin{align*}
@@ -437,7 +470,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-12 In practice, \emph{post hoc} theorizing is optimal
+%-SLIDE-13 In practice, \emph{post hoc} theorizing is optimal
 \begin{frame}[t]{In practice, \emph{post hoc} theorizing is optimal}
     \begin{itemize}
         \item Ideal world: estimate every idea \emph{a priori}, eventually find the best \pause
@@ -457,7 +490,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-13 Lemmas 1 and 2 in a simulation
+%-SLIDE-14 Lemmas 1 and 2 in a simulation
 \begin{frame}[t]{Lemmas 1 and 2 in a simulation}
     \begin{center}
         \includegraphics[width=0.78\textwidth]{simple-scatter.pdf}
@@ -468,7 +501,7 @@
     \blue{Dots closer to 45 degree line (unbiased)}, \red{stars further right (better ideas)}.
 \end{frame}
 
-%-SLIDE-14 Examples of Lemma 2
+%-SLIDE-15 Examples of Lemma 2
 \begin{frame}[t]{Examples of Lemma 2}
     \begin{itemize}
         \item \blue{Stock market anomalies}
@@ -487,7 +520,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-15 An irrelevance result
+%-SLIDE-16 An irrelevance result
 \begin{frame}[t]{An irrelevance result}
     \begin{itemize}
         \item The Fisherian ideal is impossible: \blue{readers have limited attention}
@@ -520,7 +553,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Endogenous, heterogeneous theories}
 
-%-SLIDE-16 Untitled
+%-SLIDE-17 Untitled
 \begin{frame}[noframenumbering]
     \vfill
     \begin{center}
@@ -529,7 +562,7 @@
     \vfill
 \end{frame}
 
-%-SLIDE-16 Setup: theory $=$ data input $+$ theory type
+%-SLIDE-17 Setup: theory $=$ data input $+$ theory type
 \begin{frame}[t]{Setup: theory $=$ data input $+$ theory type}
     \begin{itemize}
         \item Same ideas $i$, quality $\mu_i$, measured quality $\muhat_i$ \pause
@@ -550,7 +583,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-17 Heterogeneous theories $\Rightarrow$ heterogeneous measured quality
+%-SLIDE-18 Heterogeneous theories $\Rightarrow$ heterogeneous measured quality
 \begin{frame}[t]{Heterogeneous theories $\Rightarrow$ heterogeneous measured quality}
     \begin{propositionblock}{Lemma 3}
         \begin{align*}
@@ -572,7 +605,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-18 Darwinian selection of theories
+%-SLIDE-19 Darwinian selection of theories
 \begin{frame}[t]{Darwinian selection of theories}
     Force theorists to announce ideas before looking at data $\Rightarrow$ bad types can't hide behind data mining
     \pause
@@ -591,7 +624,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-19 Darwinian selection illustrated
+%-SLIDE-20 Darwinian selection illustrated
 \begin{frame}[t]{Darwinian selection illustrated}
     \vspace{-0.5em}
     \begin{columns}[T]
@@ -621,7 +654,7 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-20 Maher and KLS push further
+%-SLIDE-21 Maher and KLS push further
 \begin{frame}[t]{Maher and KLS push further}
     \begin{itemize}
         \item Maher / KLS: \emph{a priori} theorizing not only selects good types...
@@ -638,7 +671,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-21 Optimal \emph{post hoc} theory
+%-SLIDE-22 Optimal \emph{post hoc} theory
 \begin{frame}[t,label=prop2]{Optimal \emph{post hoc} theory}
     \begin{propositionblock}{Proposition 2: Optimal Post Hoc Theory}
         \vspace{-0.5em}
@@ -663,7 +696,7 @@
     \hyperlink{proof2}{\beamerbutton{Proof}}
 \end{frame}
 
-%-SLIDE-22 Two effects
+%-SLIDE-23 Two effects
 \begin{frame}[t]{Two effects}
     \begin{itemize}
         \item \red{Darwinian Learning}
@@ -694,7 +727,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{When is post hoc theorizing optimal?}
 
-%-SLIDE-23 Untitled
+%-SLIDE-24 Untitled
 \begin{frame}[noframenumbering]
     \vfill
     \begin{center}
@@ -703,7 +736,7 @@
     \vfill
 \end{frame}
 
-%-SLIDE-23 Heterogeneity of theories
+%-SLIDE-24 Heterogeneity of theories
 \begin{frame}[t]{Heterogeneity of theories}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -733,7 +766,7 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-24 Large datasets: $\muhat_i$ as a t-statistic
+%-SLIDE-25 Large datasets: $\muhat_i$ as a t-statistic
 \begin{frame}[t]{Large datasets: $\muhat_i$ as a t-statistic}
     \begin{itemize}
         \item Larger datasets $\Rightarrow$ more Statistical Learning. To model: panel data
@@ -754,7 +787,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-25 Sample size
+%-SLIDE-26 Sample size
 \begin{frame}[t]{Sample size}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -785,7 +818,7 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-26 Optimal theorizing in modern economics
+%-SLIDE-27 Optimal theorizing in modern economics
 \begin{frame}[t]{Optimal theorizing in modern economics}
     \begin{itemize}
         \item \red{Darwinian Learning is small}: economic theory is mature
@@ -818,7 +851,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusion}
 
-%-SLIDE-27 Conclusion
+%-SLIDE-28 Conclusion
 \begin{frame}[t]{Conclusion}
     \begin{itemize}
         \item Distrust of \emph{post hoc} theory is largely a relic of idealized, pre-modern statistics
@@ -842,7 +875,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-28 References
+%-SLIDE-29 References
 \begin{frame}[allowframebreaks]{References}
     \printbibliography[heading=none]
 \end{frame}
@@ -853,7 +886,7 @@
 \appendix
 \backupbegin
 
-%-SLIDE-29 Untitled
+%-SLIDE-30 Untitled
 \begin{frame}[noframenumbering]
     \vfill
     \begin{center}
@@ -862,7 +895,7 @@
     \vfill
 \end{frame}
 
-%-SLIDE-29 Proof of Proposition 2
+%-SLIDE-30 Proof of Proposition 2
 \begin{frame}[t,label=proof2]{Proof of Proposition 2}
     Let $\tilde{E}$, $\tilde{P}$ condition on $\muhat_{\istar} > h$. For $I, I' \in \{\Ocal, \Dcal\}$ define
     \begin{align*}
