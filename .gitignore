@@ -1,5 +1,6 @@
 Notes/*
 zzz*
+dev/ 
 
 # ignore latex auxiliary files
 *.aux
@@ -14,6 +15,8 @@ zzz*
 *.run.xml
 *.synctex*
 *.lyx~
+*.nav
+*.snm
 
 # Rproj extra stuff
 .Rproj.user
