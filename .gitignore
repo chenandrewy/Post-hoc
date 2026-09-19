@@ -26,3 +26,6 @@ dev/
 *.DS_Store
 # ignore draft submissions
 Drafts/
+
+# built slide deck
+Slides/slides.pdf
