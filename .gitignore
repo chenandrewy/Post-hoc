@@ -1,4 +1,4 @@
-Notes/*
+notes/*
 zzz*
 dev/ 
 
@@ -25,7 +25,7 @@ dev/
 # ignore Mac 
 *.DS_Store
 # ignore draft submissions
-Drafts/
+drafts/
 
 # built slide deck
-Slides/slides.pdf
+slides/slides.pdf

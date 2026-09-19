@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Rewrite the y-axis label of the CLZ 2024 decay-vs-model figures as a fraction.
 
-Run:     python3 Slides/code/relabel_decay_fig.py   (from any directory)
-Inputs:  Slides/exhibits/Fig_DecayVsModel_NamesMeans.pdf
-         Slides/exhibits/Fig_DecayVsModel_NamesMeans_0.pdf
+Run:     python3 slides/code/relabel_decay_fig.py   (from any directory)
+Inputs:  slides/exhibits/Fig_DecayVsModel_NamesMeans.pdf
+         slides/exhibits/Fig_DecayVsModel_NamesMeans_0.pdf
          (R/ggplot2 output from Chen/Lopez-Lira/Zimmermann 2024; the
          underlying data are not in this repo, so we edit the PDFs in place)
-Outputs: Slides/exhibits/Fig_DecayVsModel_NamesMeans_relabel.pdf
-         Slides/exhibits/Fig_DecayVsModel_NamesMeans_0_relabel.pdf
+Outputs: slides/exhibits/Fig_DecayVsModel_NamesMeans_relabel.pdf
+         slides/exhibits/Fig_DecayVsModel_NamesMeans_0_relabel.pdf
 
 The original label "[Post-Sample] / [In-Sample]" is whited out and replaced
 with a stacked fraction NUMER over DENOM, rotated 90 degrees and centered on

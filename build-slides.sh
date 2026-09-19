@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run: ./build-slides.sh    (from any directory)
-# Inputs: Slides/slides.tex, Paper/post_hoc.bib, and referenced figures.
-# Outputs: Slides/slides.pdf (+ synctex), with refreshed %-SLIDE-NN comments.
+# Inputs: slides/slides.tex, paper/post_hoc.bib, and referenced figures.
+# Outputs: slides/slides.pdf (+ synctex), with refreshed %-SLIDE-NN comments.
 #          Handout mode is toggled with \animatetrue / \animatefalse in slides.tex.
 
 set -euo pipefail
