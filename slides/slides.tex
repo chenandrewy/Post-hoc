@@ -78,7 +78,8 @@
 \newcommand{\muhat}{\hat{\mu}}
 \newcommand{\istar}{i^{\ast}}
 \newcommand{\Dcal}{\mathcal{D}}
-\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Tcal}{\mathcal{T}}
+\newcommand{\Ical}{\mathcal{I}}
 \newcommand{\DL}{\left[\text{Darwinian Learning}\right]}
 \newcommand{\SL}{\left[\text{Statistical Learning}\right]}
 
@@ -490,8 +491,8 @@
     \end{align*} \pause
     \begin{propositionblock}{Lemma 1: \emph{Post hoc} theorizing is biased}
         \begin{align*}
-            E\Bigl(\muhat_i \,\big|\, i = \arg\max_{j \in S} \muhat_j\Bigr)
-            > E\Bigl(\mu_i \,\big|\, i = \arg\max_{j \in S} \muhat_j\Bigr)
+            E\Bigl(\muhat_i \,\big|\, i = \arg\max_{i' \in S} \muhat_{i'}\Bigr)
+            > E\Bigl(\mu_i \,\big|\, i = \arg\max_{i' \in S} \muhat_{i'}\Bigr)
         \end{align*}
     \end{propositionblock} \pause
     \begin{itemize}
@@ -600,11 +601,11 @@
         \item \blue{Data input} (known)
         \begin{itemize}
             \item $\Dcal$: theorist sees $\muhat_1, ..., \muhat_N$ (\emph{post hoc})
-            \item $\Ocal$: theorist sees none of them (\emph{a priori})
+            \item $\Tcal$: theorist sees none of them (\emph{a priori})
         \end{itemize} \pause
-        \item \blue{Theory type} $T \in \{G, B\}$ (unknown): good types find better ideas \emph{a priori}
+        \item \blue{Theory type} $\theta \in \{G, B\}$ (unknown): good types find better ideas \emph{a priori}
         \begin{align*}
-            P(\mu_{\istar} > x \mid G, \Ocal) \geq P(\mu_{\istar} > x \mid B, \Ocal) \quad \forall x
+            P(\mu_{\istar} > x \mid G, \Tcal) \geq P(\mu_{\istar} > x \mid B, \Tcal) \quad \forall x
         \end{align*} \pause
         \item Bad types can't discriminate among $S$, so \emph{post hoc} they just pick the max
         \begin{align*}
@@ -618,15 +619,15 @@
 \begin{frame}[t]{Heterogeneous theories $\Rightarrow$ heterogeneous measured quality}
     \begin{propositionblock}{Lemma 3}
         \begin{align*}
-            P(\muhat_{\istar} > h \mid G, \Ocal) > P(\muhat_{\istar} > h \mid B, \Ocal)
+            P(\muhat_{\istar} > h \mid G, \Tcal) > P(\muhat_{\istar} > h \mid B, \Tcal)
         \end{align*}
     \end{propositionblock} \pause
     \begin{itemize}
         \item A way to think about Chen-Lopez-Lira-Zimmermann (2022) ``peer review vs data mining''
         \begin{itemize}
-            \item Post-publication returns $= \muhat_{\istar}$; nobody saw them $\Rightarrow$ $\Ocal$ for both
-            \item Peer-reviewed ideas: $\istar \mid T, \Ocal$ \quad (don't know $T$)
-            \item Data-mined ideas: $\istar \mid B, \Ocal$ \quad (anyone can add text; Novy-Marx-Velikov 2025)
+            \item Post-publication returns $= \muhat_{\istar}$; nobody saw them $\Rightarrow$ $\Tcal$ for both
+            \item Peer-reviewed ideas: $\istar \mid \theta, \Tcal$ \quad (don't know $\theta$)
+            \item Data-mined ideas: $\istar \mid B, \Tcal$ \quad (anyone can add text; Novy-Marx-Velikov 2025)
         \end{itemize} \medskip \pause
 
         \item CLZ is a test of whether $G$ theory types exist
@@ -642,7 +643,7 @@
     \pause
     \begin{propositionblock}{Proposition 1: Darwinian Selection}
         \begin{align*}
-            P(G \mid \Ocal, \muhat_{\istar} > h) - P(G \mid \Dcal, \muhat_{\istar} > h) > 0
+            P(G \mid \Tcal, \muhat_{\istar} > h) - P(G \mid \Dcal, \muhat_{\istar} > h) > 0
         \end{align*}
     \end{propositionblock} \pause
     \begin{itemize}
@@ -691,7 +692,7 @@
         \item Maher / KLS: \emph{a priori} theorizing not only selects good types...
         \begin{itemize}
             \item ...the resulting hypotheses are \emph{more likely to be true}
-            \item Analogue here: $\Ocal$ implies higher $\mu_{\istar}$
+            \item Analogue here: $\Tcal$ implies higher $\mu_{\istar}$
         \end{itemize} \medskip \pause
 
         \item \red{Not necessarily}
@@ -707,19 +708,19 @@
     \begin{propositionblock}{Proposition 2: Optimal Post Hoc Theory}
         \vspace{-0.5em}
         \begin{align*}
-            E(\mu_{\istar} \mid \Dcal, \muhat_{\istar} > h) > E(\mu_{\istar} \mid \Ocal, \muhat_{\istar} > h)
+            E(\mu_{\istar} \mid \Dcal, \muhat_{\istar} > h) > E(\mu_{\istar} \mid \Tcal, \muhat_{\istar} > h)
             \quad \text{iff} \quad
             \SL > \DL
         \end{align*}
         \vspace{-1.5em}
         \begin{align*}
             \DL &\equiv
-            \underbrace{\bigl[ P(G \mid \Ocal, \cdot) - P(G \mid \Dcal, \cdot) \bigr]}_{\text{Darwinian selection (Prop 1)}}
+            \underbrace{\bigl[ P(G \mid \Tcal, \cdot) - P(G \mid \Dcal, \cdot) \bigr]}_{\text{Darwinian selection (Prop 1)}}
             \times
-            \underbrace{\bigl[ E(\mu_{\istar} \mid G, \Ocal, \cdot) - E(\mu_{\istar} \mid B, \Ocal, \cdot) \bigr]}_{\text{how much better $G$ is, \emph{a priori}}} \\[0.5em]
+            \underbrace{\bigl[ E(\mu_{\istar} \mid G, \Tcal, \cdot) - E(\mu_{\istar} \mid B, \Tcal, \cdot) \bigr]}_{\text{how much better $G$ is, \emph{a priori}}} \\[0.5em]
             \SL &\equiv
-            \sum_{T \in \{G, B\}} P(T \mid \Dcal, \cdot)
-            \underbrace{\bigl[ E(\mu_{\istar} \mid T, \Dcal, \cdot) - E(\mu_{\istar} \mid T, \Ocal, \cdot) \bigr]}_{\text{how much type $T$ improves with data}}
+            \sum_{\theta \in \{G, B\}} P(\theta \mid \Dcal, \cdot)
+            \underbrace{\bigl[ E(\mu_{\istar} \mid \theta, \Dcal, \cdot) - E(\mu_{\istar} \mid \theta, \Tcal, \cdot) \bigr]}_{\text{how much type $\theta$ improves with data}}
         \end{align*}
         \vspace{-0.5em}
         {\footnotesize where $\cdot$ denotes conditioning on $\muhat_{\istar} > h$}
@@ -802,16 +803,16 @@
     \begin{itemize}
         \item Larger datasets $\Rightarrow$ more Statistical Learning. To model: panel data
         \begin{align*}
-            x_{i,j} = \chi_i + e_{i,j}, \quad j = 1, ..., M, \qquad \Var(e_{i,j}) = \sigma^2
+            x_{i,j} = \chi_i + e_{i,j}, \quad j = 1, ..., J, \qquad \Var(e_{i,j}) = \sigma^2
         \end{align*} \pause
         \item Fix $h = 2.0$ and define $\muhat_i$ as the t-stat for $\chi_i$:
         \begin{align*}
-            \muhat_i = \frac{\bar{x}_i}{\sigma} \sqrt{M}
-            = \underbrace{\frac{\sqrt{M}}{\sigma} \chi_i}_{\mu_i}
-            + \underbrace{\frac{\sqrt{M}}{\sigma} \bar{e}_i}_{\varepsilon_i},
+            \muhat_i = \frac{\bar{x}_i}{\sigma} \sqrt{J}
+            = \underbrace{\frac{\sqrt{J}}{\sigma} \chi_i}_{\mu_i}
+            + \underbrace{\frac{\sqrt{J}}{\sigma} \bar{e}_i}_{\varepsilon_i},
             \qquad \Var_i(\varepsilon_i) = 1
         \end{align*} \pause
-        \item \blue{Sample size $M \uparrow$ $\Rightarrow$ $\Var(\mu_i) \uparrow$ $\Rightarrow$ dispersion of t-stats $\uparrow$}
+        \item \blue{Sample size $J \uparrow$ $\Rightarrow$ $\Var(\mu_i) \uparrow$ $\Rightarrow$ dispersion of t-stats $\uparrow$}
         \begin{itemize}
             \item Same logic as \textcite{abadie2020statistical}: big data $\Rightarrow$ significance is easy
         \end{itemize}
@@ -928,20 +929,20 @@
 
 %-SLIDE-31 Proof of Proposition 2
 \begin{frame}[t,label=proof2]{Proof of Proposition 2}
-    Let $\tilde{E}$, $\tilde{P}$ condition on $\muhat_{\istar} > h$. For $I, I' \in \{\Ocal, \Dcal\}$ define
+    Let $\tilde{E}$, $\tilde{P}$ condition on $\muhat_{\istar} > h$. For $\Ical, \Ical' \in \{\Tcal, \Dcal\}$ define
     \begin{align*}
-        \tilde{E}\{\tilde{E}(\mu \mid T, I) \mid I'\}
-        &\equiv \tilde{P}(G \mid I') \tilde{E}(\mu \mid G, I) + \tilde{P}(B \mid I') \tilde{E}(\mu \mid B, I) \\
-        &= \tilde{E}(\mu \mid B, I) + \tilde{P}(G \mid I') \{\tilde{E}(\mu \mid G, I) - \tilde{E}(\mu \mid B, I)\}
+        \tilde{E}\{\tilde{E}(\mu \mid \theta, \Ical) \mid \Ical'\}
+        &\equiv \tilde{P}(G \mid \Ical') \tilde{E}(\mu \mid G, \Ical) + \tilde{P}(B \mid \Ical') \tilde{E}(\mu \mid B, \Ical) \\
+        &= \tilde{E}(\mu \mid B, \Ical) + \tilde{P}(G \mid \Ical') \{\tilde{E}(\mu \mid G, \Ical) - \tilde{E}(\mu \mid B, \Ical)\}
     \end{align*} \pause
-    Add and subtract $\tilde{E}\{\tilde{E}[\mu_{\istar} \mid T, \Ocal] \mid \Dcal\}$:
+    Add and subtract $\tilde{E}\{\tilde{E}[\mu_{\istar} \mid \theta, \Tcal] \mid \Dcal\}$:
     \begin{align*}
-        \tilde{E}\{\mu_{\istar} \mid \Ocal\} - \tilde{E}\{\mu_{\istar} \mid \Dcal\}
-        &= \underbrace{\tilde{E}\{\tilde{E}[\mu_{\istar} \mid T, \Ocal] \mid \Ocal\} - \tilde{E}\{\tilde{E}[\mu_{\istar} \mid T, \Ocal] \mid \Dcal\}}_{\DL} \\
-        &\quad - \underbrace{\bigl\{ \tilde{E}[\mu_{\istar} \mid \Dcal] - \tilde{E}\{\tilde{E}[\mu_{\istar} \mid T, \Ocal] \mid \Dcal\} \bigr\}}_{\SL}
+        \tilde{E}\{\mu_{\istar} \mid \Tcal\} - \tilde{E}\{\mu_{\istar} \mid \Dcal\}
+        &= \underbrace{\tilde{E}\{\tilde{E}[\mu_{\istar} \mid \theta, \Tcal] \mid \Tcal\} - \tilde{E}\{\tilde{E}[\mu_{\istar} \mid \theta, \Tcal] \mid \Dcal\}}_{\DL} \\
+        &\quad - \underbrace{\bigl\{ \tilde{E}[\mu_{\istar} \mid \Dcal] - \tilde{E}\{\tilde{E}[\mu_{\istar} \mid \theta, \Tcal] \mid \Dcal\} \bigr\}}_{\SL}
     \end{align*} \pause
     \begin{itemize}
-        \item First line: apply the identity above, the $\tilde{E}(\mu \mid B, \Ocal)$ terms cancel
+        \item First line: apply the identity above, the $\tilde{E}(\mu \mid B, \Tcal)$ terms cancel
         \item Second line: iterated expectations on $\tilde{E}[\mu_{\istar} \mid \Dcal]$
     \end{itemize}
     \backbutton{prop2}
