@@ -485,9 +485,9 @@
 
 %-SLIDE-13 \emph{A priori} theorizing is the unbiased ideal
 \begin{frame}[t]{\emph{A priori} theorizing is the unbiased ideal}
-    \emph{A priori}: $i$ randomly selected from $S$
+    \emph{A priori}: $i \sim \mathrm{Unif}(S)$, i.e., randomly selected from $S$
     \begin{align*}
-        E(\muhat_i \mid i \in S) = E(\mu_i \mid i \in S)
+        E(\muhat_i \mid i \sim \mathrm{Unif}(S)) = E(\mu_i \mid i \sim \mathrm{Unif}(S))
     \end{align*} \pause
     \begin{propositionblock}{Lemma 1: \emph{Post hoc} theorizing is biased}
         \begin{align*}
@@ -514,7 +514,7 @@
     \begin{propositionblock}{Lemma 2: \emph{Post hoc} theorizing finds better ideas}
         \begin{align*}
             E\Bigl(\mu_i \,\big|\, i = \arg\max_{i' \in S} \muhat_{i'}\Bigr)
-            > E(\mu_i \mid i \in S)
+            > E(\mu_i \mid i \sim \mathrm{Unif}(S))
         \end{align*}
     \end{propositionblock} \pause
     \begin{itemize}
