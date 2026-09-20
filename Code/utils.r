@@ -65,8 +65,16 @@ simulate_fund <- function(n_ideas, n_theorist, Pr_good, mu_sig, ep_sig, qbad, qg
   # theorists get signals depending on mu ranking and type
   setorder(fund, method, theorist, -mu)
   fund[ , mu_rank := 1:.N, by = c("method", "theorist")]
-  if (is.null(k_good)) k_good <- ceiling(n_ideas * (1-qgood))
-  if (is.null(k_bad)) k_bad <- ceiling(n_ideas * (1-qbad))
+  count_from_quantile <- function(q) {
+    count <- n_ideas * (1 - q)
+    # Snap only floating-point roundoff near integers before rounding up.
+    if (abs(count - round(count)) <= 8 * .Machine$double.eps * max(1, n_ideas)) {
+      count <- round(count)
+    }
+    ceiling(count)
+  }
+  if (is.null(k_good)) k_good <- count_from_quantile(qgood)
+  if (is.null(k_bad)) k_bad <- count_from_quantile(qbad)
   fund[type == "good", signal := 1 * (mu_rank <= k_good)]
   fund[type == "bad", signal := 1 * (mu_rank <= k_bad)]
 
@@ -247,14 +255,22 @@ plot_basic <- function(plotme, xname, plotedits = list(), show_x0 = TRUE) {
   # plots the basic stuff
   # plotme is a df with cols [xname], dEmu_ph, slearn, ...
   # xname is the name of the x-axis variable
-  # show_x0: draw a dashed line where dlearn = slearn
-
-  # where dlearn = slearn
-  x0 <- plotme %>%
-    arrange(abs(dlearn - slearn)) %>%
-    slice(1) %>%
-    pull(!!xname)
-  if (!show_x0) x0 <- numeric(0)
+  # show_x0: mark observed equality or an interpolated crossing, if present.
+  x0 <- numeric(0)
+  if (show_x0) {
+    crossing_data <- plotme %>% arrange(.data[[xname]])
+    x <- crossing_data[[xname]]
+    gap <- crossing_data$slearn - crossing_data$dlearn
+    x0 <- x[is.finite(x) & is.finite(gap) & gap == 0]
+    if (length(x) > 1) {
+      left <- seq_len(length(x) - 1)
+      crosses <- is.finite(x[left]) & is.finite(x[left + 1]) &
+        is.finite(gap[left]) & is.finite(gap[left + 1]) &
+        gap[left] * gap[left + 1] < 0
+      i <- left[crosses]
+      x0 <- c(x0, x[i] - gap[i] * (x[i + 1] - x[i]) / (gap[i + 1] - gap[i]))
+    }
+  }
 
   learn_aes <- tibble(
     method = c("slearn", "dlearn"),

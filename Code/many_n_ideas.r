@@ -36,7 +36,7 @@ par0 <- tibble(
   h = 2
 )
 
-# N grid starts at 100 so that ceiling(N * (1 - qgood)) = N / 100 is exact
+# Multiples of 100 make the intended top-1% set an integer number of ideas.
 NGRID <- c(100, 200, 500, 1000, 2000, 5000)
 
 # %% Simulate ==============================

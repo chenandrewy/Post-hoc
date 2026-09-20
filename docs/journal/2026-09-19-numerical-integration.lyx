@@ -1,0 +1,270 @@
+#LyX file created by tex2lyx 2.4
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\use_default_options false
+\maintain_unincluded_children no
+\language english
+\language_package none
+\inputencoding utf8
+\fontencoding T1
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize 11
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry true
+\use_package amsmath 2
+\use_package amssymb 2
+\use_package cancel 0
+\use_package esint 1
+\use_package mathdots 0
+\use_package mathtools 0
+\use_package mhchem 0
+\use_package stackrel 0
+\use_package stmaryrd 0
+\use_package undertilde 0
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_minted 0
+\use_lineno false
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Numerical integration for the large-N illustration
+\end_layout
+
+\begin_layout Date
+Journal: September 19, 2026
+\end_layout
+
+\begin_layout Section
+Decision and scope
+\end_layout
+
+\begin_layout Standard
+Keep the current R simulation as an illustration. Eventually, deterministic numerical integration is a useful alternative for this Gaussian model: it removes Monte Carlo noise and avoids constructing a table with one row per idea per theorist. This entry is an implementation plan, not a completed or validated integrator.
+\end_layout
+
+\begin_layout Standard
+Implement in R, initially with base R's integrate(), dnorm(), pnorm(), qnorm(), dbeta(), and qbeta(). No Python implementation or new dependency is needed. Start with transparent scalar functions; vectorize wrappers because integrate() passes vectors to its integrand. Nested quadrature may still be expensive, so benchmark before replacing the simulation.
+\end_layout
+
+\begin_layout Section
+Preserve the finite-N model
+\end_layout
+
+\begin_layout Standard
+Use the same Gaussian quality and independent Gaussian measurement noise, publication hurdle, type shares, and theory rules as Code/utils.r. Convert each type's quantile parameter to its integer set size with the corrected rounding convention. Cap an infinite set size at N. The fraction specification excludes the bottom 1% for bad types; the fixed-count illustration gives bad types all ideas. Preserve that distinction.
+\end_layout
+
+\begin_layout Standard
+Do not silently replace the top k order statistics of N draws with independent draws above a fixed population quantile. That approximation is attractive at large N, but changes the finite-N model, especially when the admissible set has only one or two ideas.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+\mu_i\sim\text{Normal}(0,\sigma_\mu^2),\qquad Y_i=\mu_i+\varepsilon_i,\qquad\varepsilon_i\sim\text{Normal}(0,\sigma_\varepsilon^2).\label{eq:journal-model}
+\end{equation}
+\end_inset
+\end_layout
+
+\begin_layout Section
+Condition on the lowest admissible quality
+\end_layout
+
+\begin_layout Standard
+Let T be the kth largest true quality. Conditional on T=t, the admissible set consists of one boundary idea with quality t and k-1 exchangeable draws from the quality distribution above t. For a random choice or a maximum, those upper draws can be treated as independent draws from the truncated distribution. This gives an exact finite-N representation.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+U=F_\mu(T)\sim\text{Beta}(N-k+1,k),\qquad T=F_\mu^{-1}(U).\label{eq:journal-threshold}
+\end{equation}
+\end_inset
+\end_layout
+
+\begin_layout Standard
+For the outer expectation, integrate over v between zero and one, setting u <- qbeta(v, N-k+1, k) and t <- qnorm(u, sd=mu_sig). This avoids asking an adaptive integrator to discover a sharply concentrated beta density. Use complementary probabilities and log probabilities when needed to avoid rounding a far-tail probability to one.
+\end_layout
+
+\begin_layout Section
+Conditional building blocks
+\end_layout
+
+\begin_layout Standard
+For a fixed threshold t, define G as the measured-quality CDF of an upper draw and B as its quality-weighted measured-quality density. Let F and f denote the Gaussian true-quality CDF and density, and let Phi and phi denote the standard normal CDF and density. All integrals below are implementable with base R integrate().
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+G_t(y)=\frac{\int_t^\infty f_\mu(x)\Phi((y-x)/\sigma_\varepsilon)\,dx}{1-F_\mu(t)}.\label{eq:journal-G}
+\end{equation}
+\end_inset
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+B_t(y)=\frac{\int_t^\infty x f_\mu(x)\phi((y-x)/\sigma_\varepsilon)\,dx}{\sigma_\varepsilon[1-F_\mu(t)]}.\label{eq:journal-B}
+\end{equation}
+\end_inset
+\end_layout
+
+\begin_layout Standard
+For the boundary idea, define its measured-quality CDF and density directly with pnorm() and dnorm().
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+G_{0,t}(y)=\Phi((y-t)/\sigma_\varepsilon),\qquad g_{0,t}(y)=\phi((y-t)/\sigma_\varepsilon)/\sigma_\varepsilon.\label{eq:journal-boundary}
+\end{equation}
+\end_inset
+\end_layout
+
+\begin_layout Section
+Publication probability and unnormalized quality
+\end_layout
+
+\begin_layout Standard
+For each method, retain both the probability of publication and the expected quality multiplied by the publication indicator. Average these quantities over the threshold first; divide only afterwards. Averaging conditional means directly would misweight thresholds with different publication probabilities.
+\end_layout
+
+\begin_layout Standard
+For a priori selection, compute upper-draw publication probability A and unnormalized quality C by integrating over true quality. The researcher chooses each of the k admissible ideas with equal probability.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+A_t=\frac{\int_t^\infty f_\mu(x)[1-\Phi((h-x)/\sigma_\varepsilon)]\,dx}{1-F_\mu(t)},\qquad C_t=\frac{\int_t^\infty x f_\mu(x)[1-\Phi((h-x)/\sigma_\varepsilon)]\,dx}{1-F_\mu(t)}.\label{eq:journal-AP-upper}
+\end{equation}
+\end_inset
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+p_{\text{ap}}(t)=\frac{1-G_{0,t}(h)+(k-1)A_t}{k},\qquad m_{\text{ap}}(t)=\frac{t[1-G_{0,t}(h)]+(k-1)C_t}{k}.\label{eq:journal-AP}
+\end{equation}
+\end_inset
+\end_layout
+
+\begin_layout Standard
+For post hoc selection, publication requires the maximum admissible measured quality to exceed the hurdle. The quality moment sums two mutually exclusive cases: the boundary idea wins, or one of the upper draws wins.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+p_{\text{ph}}(t)=1-G_{0,t}(h)G_t(h)^{k-1}.\label{eq:journal-PH-prob}
+\end{equation}
+\end_inset
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+m_{\text{ph}}(t)=\int_h^\infty\left[t g_{0,t}(y)G_t(y)^{k-1}+(k-1)B_t(y)G_t(y)^{k-2}G_{0,t}(y)\right]dy.\label{eq:journal-PH-moment}
+\end{equation}
+\end_inset
+\end_layout
+
+\begin_layout Standard
+Handle k=1 separately: the two methods select the same idea, so they have identical probabilities and moments within that type. Do not evaluate the upper-draw term with a negative exponent and then multiply by zero.
+\end_layout
+
+\begin_layout Section
+Pool types and reconstruct the existing outputs
+\end_layout
+
+\begin_layout Standard
+For each type and method, average the conditional probability and moment over the beta threshold distribution. The type's published mean is its averaged moment divided by its averaged probability. Multiply each type's averaged probability by its prior share and normalize to obtain published type shares. Pool the averaged moments with the same prior shares, then divide by pooled publication probability.
+\end_layout
+
+\begin_layout Standard
+Return the published means and their difference using the existing column names. Also return slearn, dlearn, and published good-type shares so that plot_basic() can use the results. Reuse the existing decomposition formulas. If count columns are retained for compatibility, identify them as expected publication counts (the number of theorists times publication probability), not realized counts.
+\end_layout
+
+\begin_layout Section
+Numerical stability and useful shortcuts
+\end_layout
+
+\begin_layout Standard
+Evaluate survival probabilities with pnorm(..., lower.tail=FALSE). For powers of CDFs, work with log probabilities; calculate one minus an exponential with -expm1() when the exponent is near zero. Compute the upper-draw survival probability directly when G is close to one. Use adaptive integration over infinite limits rather than an unexplained fixed cutoff.
+\end_layout
+
+\begin_layout Standard
+For a normal draw conditional on its noisy measurement, the true quality is again normal. This allows B to be evaluated from a normal tail probability and density instead of a nested integral. Implement and check this shortcut after the direct version works.
+\end_layout
+
+\begin_layout Standard
+For k=N, all ideas are admissible. Use the ordinary Gaussian maximum density for post hoc selection and Gaussian conditional expectation for its quality moment, reducing the calculation to one dimension. A priori selection is simply a random Gaussian idea with the publication hurdle. For zero quality variance or zero noise, add explicit limiting cases rather than passing zero scales through the general formulas.
+\end_layout
+
+\begin_layout Section
+Validation and rollout
+\end_layout
+
+\begin_layout Standard
+First check k=1 equality within a type, k=N against the simple Gaussian formulas, and identical admissible sets for both types against zero Darwinian Learning. Check probability bounds, published type shares summing to one, and the identity dEmu_ph = slearn - dlearn.
+\end_layout
+
+\begin_layout Standard
+Then compare with the existing simulation at several small and moderate N values, for both quality dispersions and both theory specifications. Differences should be compatible with simulation variability. Tighten integration tolerances and verify that plotted values remain stable; control inner-integral error before raising a CDF to a large power.
+\end_layout
+
+\begin_layout Standard
+Finally, benchmark a full sweep and inspect error estimates. An optional population-quantile approximation can speed up very large N, but must be labeled and compared with exact finite-N integration where both are feasible. Keep the simulation available as an independent check. The figures remain illustrations: numerical integration need not turn the journal note into a precise crossover claim.
+\end_layout
+
+\end_body
+\end_document
