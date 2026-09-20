@@ -798,61 +798,39 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-26 Large datasets: $\muhat_i$ as a t-statistic
-\begin{frame}[t]{Large datasets: $\muhat_i$ as a t-statistic}
-    \begin{itemize}
-        \item For each idea $i = 1, \ldots, N$, observe $J$ data points indexed by $j$:
-        \begin{align*}
-            x_{i,j} = \underbrace{\chi_i}_{\substack{\text{true effect}\\\text{of idea }i}}
-            + \underbrace{e_{i,j}}_{\text{sampling noise}},
-            \qquad j = 1, \ldots, J, \qquad \Var(e_{i,j}) = \sigma^2
-        \end{align*} \pause
-        \item With $h = 2.0$, measured quality $\muhat_i$ is the t-statistic for idea $i$'s effect $\chi_i$:
-        \begin{align*}
-            \muhat_i = \frac{\bar{x}_i}{\sigma} \sqrt{J}
-            = \underbrace{\frac{\sqrt{J}}{\sigma} \chi_i}_{\mu_i}
-            + \underbrace{\frac{\sqrt{J}}{\sigma} \bar{e}_i}_{\varepsilon_i},
-            \qquad \Var_i(\varepsilon_i) = 1
-        \end{align*} \pause
-        \item \blue{Sample size $J \uparrow$ $\Rightarrow$ $\Var(\mu_i) \uparrow$ $\Rightarrow$ dispersion of t-stats $\uparrow$}
-        \begin{itemize}
-            \item Same logic as \textcite{abadie2020statistical}: big data $\Rightarrow$ significance is easy
-        \end{itemize}
-    \end{itemize}
-\end{frame}
-
-%-SLIDE-27 Sample size
-\begin{frame}[t]{Sample size}
+%-SLIDE-26 Big data: many candidate ideas
+\begin{frame}[t,label=bigN]{Big data: many candidate ideas}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
         \centering
-        \includegraphics[height=0.80\textheight]{many-sd_muhat.pdf}
+        \includegraphics[height=0.80\textheight]{many-n_ideas.pdf}
     \end{column}
     \begin{column}{0.52\textwidth}
         \begin{itemize}
-            \item Previous model, varying $\Var(\mu_i)$
+            \item Big data as many candidate ideas $N$
             \begin{itemize}
-                \item x-axis: $\sqrt{\Var(\muhat_i)}$ = dispersion of t-stats $\approx$ sample size
+                \item x-axis: ideas per theorist (log scale)
+                \item Good types know the best 1\%
             \end{itemize} \medskip \pause
 
-            \item \red{Far left}: noise dominates, $\Var(\muhat_i) \approx 1$
+            \item \red{Far left}: $N = 100$, \emph{post hoc} 14\% worse
             \begin{itemize}
-                \item Statistical Learning small, \emph{a priori} optimal
+                \item Darwinian $>$ Statistical
             \end{itemize} \medskip \pause
 
-            \item \blue{\emph{Post hoc} optimal once $\sqrt{\Var(\mu_i)} \gtrsim 1.75$}
-            \medskip \pause
-
-            \item For comparison: $\sqrt{\Var(\mu_i)} \approx 3.0$ in empirical asset pricing
+            \item \blue{Moving right}: \emph{post hoc} optimal for $N \gtrsim 1{,}000$
             \begin{itemize}
-                \item Chen-Zimmermann (2020); Jensen et al. (2023)
-            \end{itemize}
+                \item Statistical Learning $\sim$ max of $N$ draws
+                \item Darwinian Learning flat: all clear $h$
+            \end{itemize} \smallskip \pause
+
+            \item Big data as sample size $J$: similar \hyperlink{bigJ}{\beamerbutton{Appendix}}
         \end{itemize}
     \end{column}
     \end{columns}
 \end{frame}
 
-%-SLIDE-28 Optimal theorizing in modern economics
+%-SLIDE-27 Optimal theorizing in modern economics
 \begin{frame}[t]{Optimal theorizing in modern economics}
     \begin{itemize}
         \item \red{Darwinian Learning is small}: economic theory is mature
@@ -885,7 +863,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusion}
 
-%-SLIDE-29 Conclusion
+%-SLIDE-28 Conclusion
 \begin{frame}[t]{Conclusion}
     \begin{itemize}
         \item Distrust of \emph{post hoc} theory is largely a relic of idealized, pre-modern statistics
@@ -909,7 +887,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-30 References
+%-SLIDE-29 References
 \begin{frame}[allowframebreaks]{References}
     \printbibliography[heading=none]
 \end{frame}
@@ -920,7 +898,7 @@
 \appendix
 \backupbegin
 
-%-SLIDE-31 Untitled
+%-SLIDE-30 Untitled
 \begin{frame}[noframenumbering]
     \vfill
     \begin{center}
@@ -929,7 +907,7 @@
     \vfill
 \end{frame}
 
-%-SLIDE-31 Proof of Proposition 2
+%-SLIDE-30 Proof of Proposition 2
 \begin{frame}[t,label=proof2]{Proof of Proposition 2}
     Let $\tilde{E}$, $\tilde{P}$ condition on $\muhat_{\istar} > h$. For $\Ical, \Ical' \in \{\Tcal, \Dcal\}$ define
     \begin{align*}
@@ -948,6 +926,62 @@
         \item Second line: iterated expectations on $\tilde{E}[\mu_{\istar} \mid \Dcal]$
     \end{itemize}
     \backbutton{prop2}
+\end{frame}
+
+%-SLIDE-31 Big data as sample size: $\muhat_i$ as a t-statistic
+\begin{frame}[t,label=bigJ]{Big data as sample size: $\muhat_i$ as a t-statistic}
+    \begin{itemize}
+        \item For each idea $i = 1, \ldots, N$, observe $J$ data points indexed by $j$:
+        \begin{align*}
+            x_{i,j} = \underbrace{\chi_i}_{\substack{\text{true effect}\\\text{of idea }i}}
+            + \underbrace{e_{i,j}}_{\text{sampling noise}},
+            \qquad j = 1, \ldots, J, \qquad \Var(e_{i,j}) = \sigma^2
+        \end{align*} \pause
+        \item With $h = 2.0$, measured quality $\muhat_i$ is the t-statistic for idea $i$'s effect $\chi_i$:
+        \begin{align*}
+            \muhat_i = \frac{\bar{x}_i}{\sigma} \sqrt{J}
+            = \underbrace{\frac{\sqrt{J}}{\sigma} \chi_i}_{\mu_i}
+            + \underbrace{\frac{\sqrt{J}}{\sigma} \bar{e}_i}_{\varepsilon_i},
+            \qquad \Var_i(\varepsilon_i) = 1
+        \end{align*} \pause
+        \item \blue{Sample size $J \uparrow$ $\Rightarrow$ $\Var(\mu_i) \uparrow$ $\Rightarrow$ dispersion of t-stats $\uparrow$}
+        \begin{itemize}
+            \item Same logic as \textcite{abadie2020statistical}: big data $\Rightarrow$ significance is easy
+        \end{itemize}
+    \end{itemize}
+    \backbutton{bigN}
+\end{frame}
+
+%-SLIDE-32 Big data as sample size
+\begin{frame}[t]{Big data as sample size}
+    \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+        \centering
+        \includegraphics[height=0.80\textheight]{many-sd_muhat.pdf}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+        \begin{itemize}
+            \item Previous model, varying $\Var(\mu_i)$
+            \begin{itemize}
+                \item x-axis: $\sqrt{\Var(\muhat_i)}$ = dispersion of t-stats $\approx$ sample size
+            \end{itemize} \medskip \pause
+
+            \item \red{Far left}: noise dominates, $\Var(\muhat_i) \approx 1$
+            \begin{itemize}
+                \item Statistical Learning small, \emph{a priori} optimal
+            \end{itemize} \medskip \pause
+
+            \item \blue{\emph{Post hoc} optimal once $\sqrt{\Var(\mu_i)} \gtrsim 1.75$}
+            \medskip \pause
+
+            \item For comparison: $\sqrt{\Var(\mu_i)} \approx 3.0$ in empirical asset pricing
+            \begin{itemize}
+                \item Chen-Zimmermann (2020); Jensen et al. (2023)
+            \end{itemize}
+        \end{itemize}
+    \end{column}
+    \end{columns}
+    \backbutton{bigN}
 \end{frame}
 
 \backupend

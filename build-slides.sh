@@ -7,7 +7,7 @@
 set -euo pipefail
 
 repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "$repo_dir/Slides"
+cd "$repo_dir/slides"
 
 python3 number_slides.py slides.tex
 
