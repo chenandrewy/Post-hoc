@@ -1,9 +1,13 @@
 # %% Setup ==============================================
 
 # Andrew 2025 05
-# Simulates many het models
-# takes about 10 minutes
+# Run: Rscript Code/many_het_model.r (from the repo root; several minutes)
+# Inputs: Code/utils.r, including the shared illustration_parameters baseline.
+# Outputs: Results/many-par0-{ap,ph}.pdf, many-qgood.pdf, many-mu_sig.pdf,
+#          many-sd_muhat.pdf, and zzz-many-het.RData.
+# The large-M sweep is the sample-size companion to the primary large-N demo.
 
+pdf(NULL)
 rm(list = ls())
 
 library(here)
@@ -11,19 +15,8 @@ source(here("Code", "utils.r"))
 
 seed <- 1027
 
-# baseline ap optimal parameters
-# parameter order must match head (simulate_fund)
-# for n_theorist = 100e3, and 30 sims, takes 5 minutes
-par0 <- tibble(
-  # counts
-  n_ideas = 100, n_theorist = 100e3, Pr_good = 0.5,
-  # ideas
-  mu_sig = 0.5, ep_sig = 1,
-  # theorist heterogeneity
-  qbad = 0.01, qgood = 0.99,
-  # publication hurdle
-  h = 2
-)
+# Same economic baseline as many_n_ideas.r; more draws for smooth histograms.
+par0 <- illustration_parameters()
 
 # manysim settings
 NSIM_PER_XVAR <- 20
@@ -100,7 +93,8 @@ simulate_many <- function(par0, xname, xval) {
 
 # %% Define Prop2 Settings and Simulate ==========================
 
-# = Simulate many mu_sig =
+# = Simulate many mu_sig (large M, holding N and theory fixed) =
+# mu_sig / par0$mu_sig = sqrt(M / M0); the sweep covers M / M0 from 1 to 60.
 
 many1set <- list(
   xname = "mu_sig",
@@ -173,6 +167,11 @@ ANNOTATE_COLOR2 <- 'gray30'
 ANNOTATE_LINE_SIZE <- 1
 ANNOTATE_VJUST <- 2.0
 
+# Shared axes across methods, allowing for the common mu_sig = 1 baseline.
+muhat_limits <- c(floor(min(sim$litplus$muhat)), ceiling(max(sim$litplus$muhat)))
+published_mu <- sim$litplus$mu[sim$litplus$muhat > par0$h]
+mu_limits <- c(floor(min(published_mu)), ceiling(max(published_mu)))
+
 # = 1) muhat histograms =
 
 # Create plots for both methods
@@ -205,7 +204,7 @@ for (method_name in c("ap", "ph")) {
     ) +
     scale_x_continuous(breaks = seq(-20, 20, 2)) +
     scale_y_continuous(breaks = seq(0, 100, 2)) +
-    coord_cartesian(xlim = c(-3.5, +4.5), ylim = c(0, 12))
+    coord_cartesian(xlim = muhat_limits, ylim = c(0, 12))
 } # end for method_name
 
 # = 2) mu histograms =
@@ -242,7 +241,7 @@ for (method_name in c("ap", "ph")) {
     ) +
     scale_y_continuous(breaks = seq(0, 100, 5)) +
     scale_x_continuous(breaks = seq(-20, 20, 1)) +
-    coord_cartesian(xlim = c(-1, +2.2), ylim = c(0, 18))
+    coord_cartesian(xlim = mu_limits, ylim = c(0, 18))
 } # end for method_name
 
 # = save plots =
@@ -285,6 +284,9 @@ plotedit2 <- list(
   xlab(expression("Heterogeneity of Theories"))
 )
 many2plot <- plot_basic(many2out$prop2, many2set$xname, plotedit2)
+# At this baseline the statistical-learning curve occupies the upper left.
+many2plot$prop2 <- many2plot$prop2 +
+  theme(legend.position = "top", legend.direction = "horizontal")
 
 # alternative version of many1plot
 many1altdat = many1out$prop2 %>%
@@ -292,7 +294,6 @@ many1altdat = many1out$prop2 %>%
 
 plotedit1alt <- list(
   xlab(expression("Standard Deviation of Measured Quality"))
-  , coord_cartesian(xlim = c(0.95, 4.05))
 )
 many1altplot <- plot_basic(many1altdat, "sd_muhat", plotedit1alt)
 

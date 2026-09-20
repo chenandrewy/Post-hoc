@@ -7,7 +7,8 @@
 # Run:     Rscript Code/many_n_ideas.r   (from the repo root; ~10 min)
 # Inputs:  Code/utils.r (simulate_fund, plot_basic)
 # Outputs: Results/many-n_ideas.pdf        top-1% signal, mu_sig = 1.0
-#          Results/many-n_ideas-par0.pdf   top-1% signal, mu_sig = 0.5 (par0)
+#          Results/many-n_ideas-par0.pdf   weak-signal comparison, mu_sig = 0.5
+#                                        (legacy filename; not the shared baseline)
 #          Results/many-n_ideas-fixed.pdf  good theorists know the single best idea
 #          Results/zzz-many-n_ideas.RData  convenience save
 #
@@ -27,14 +28,9 @@ source(here("Code", "utils.r"))
 
 seed <- 1027
 
-# par0 from many_het_model.r, except n_theorist is smaller so that
+# Shared baseline with many_het_model.r, except n_theorist is smaller so that
 # n_theorist * n_ideas * 2 rows fit in memory at the largest N
-par0 <- tibble(
-  n_ideas = 100, n_theorist = 4000, Pr_good = 0.5,
-  mu_sig = 0.5, ep_sig = 1,
-  qbad = 0.01, qgood = 0.99,
-  h = 2
-)
+par0 <- illustration_parameters(n_theorist = 4000)
 
 # Multiples of 100 make the intended top-1% set an integer number of ideas.
 NGRID <- c(100, 200, 500, 1000, 2000, 5000)
@@ -58,12 +54,12 @@ simulate_many_n <- function(par0, ngrid, k_good = NULL, k_bad = NULL) {
   bind_rows(out) %>% mutate(setid = row_number()) %>% select(setid, everything())
 }
 
-# (1) fraction signal, two levels of mu_sig
-frac05 <- simulate_many_n(par0, NGRID)
-frac10 <- simulate_many_n(par0 %>% mutate(mu_sig = 1), NGRID)
+# (1) fraction signal: primary shared baseline and a weak-signal comparison
+frac10 <- simulate_many_n(par0, NGRID)
+frac05 <- simulate_many_n(par0 %>% mutate(mu_sig = 0.5), NGRID)
 
 # (2) fixed count: good theorists know the single best idea, bad know nothing
-fixed10 <- simulate_many_n(par0 %>% mutate(mu_sig = 1), NGRID, k_good = 1, k_bad = Inf)
+fixed10 <- simulate_many_n(par0, NGRID, k_good = 1, k_bad = Inf)
 
 save.image(here("Results", "zzz-many-n_ideas.RData"))
 

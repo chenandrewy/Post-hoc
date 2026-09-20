@@ -39,6 +39,17 @@ MATRED <- rgb(0.6350, 0.0780, 0.1840)
 
 #%% Functions ==============================================
 
+# Shared baseline for the Darwinian-selection and comparative-statics figures.
+# Monte Carlo sample sizes may differ without changing the economic model.
+illustration_parameters <- function(n_theorist = 100e3) {
+  tibble(
+    n_ideas = 100, n_theorist = n_theorist, Pr_good = 0.5,
+    mu_sig = 1, ep_sig = 1,
+    qbad = 0, qgood = 0.99,
+    h = 2
+  )
+}
+
 # Simulate fundamentals
 simulate_fund <- function(n_ideas, n_theorist, Pr_good, mu_sig, ep_sig, qbad, qgood, h = 2, return_fund = FALSE,
                           k_good = NULL, k_bad = NULL) {
