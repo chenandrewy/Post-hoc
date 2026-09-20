@@ -801,11 +801,13 @@
 %-SLIDE-26 Large datasets: $\muhat_i$ as a t-statistic
 \begin{frame}[t]{Large datasets: $\muhat_i$ as a t-statistic}
     \begin{itemize}
-        \item Larger datasets $\Rightarrow$ more Statistical Learning. To model: panel data
+        \item For each idea $i = 1, \ldots, N$, observe $J$ data points indexed by $j$:
         \begin{align*}
-            x_{i,j} = \chi_i + e_{i,j}, \quad j = 1, ..., J, \qquad \Var(e_{i,j}) = \sigma^2
+            x_{i,j} = \underbrace{\chi_i}_{\substack{\text{true effect}\\\text{of idea }i}}
+            + \underbrace{e_{i,j}}_{\text{sampling noise}},
+            \qquad j = 1, \ldots, J, \qquad \Var(e_{i,j}) = \sigma^2
         \end{align*} \pause
-        \item Fix $h = 2.0$ and define $\muhat_i$ as the t-stat for $\chi_i$:
+        \item With $h = 2.0$, measured quality $\muhat_i$ is the t-statistic for idea $i$'s effect $\chi_i$:
         \begin{align*}
             \muhat_i = \frac{\bar{x}_i}{\sigma} \sqrt{J}
             = \underbrace{\frac{\sqrt{J}}{\sigma} \chi_i}_{\mu_i}

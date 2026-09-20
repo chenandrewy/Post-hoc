@@ -39,8 +39,22 @@ MATRED <- rgb(0.6350, 0.0780, 0.1840)
 
 #%% Functions ==============================================
 
+# Shared baseline for the Darwinian-selection and comparative-statics figures.
+# Monte Carlo sample sizes may differ without changing the economic model.
+illustration_parameters <- function(n_theorist = 100e3) {
+  tibble(
+    n_ideas = 100, n_theorist = n_theorist, Pr_good = 0.5,
+    mu_sig = 1, ep_sig = 1,
+    qbad = 0, qgood = 0.99,
+    h = 2
+  )
+}
+
 # Simulate fundamentals
-simulate_fund <- function(n_ideas, n_theorist, Pr_good, mu_sig, ep_sig, qbad, qgood, h = 2, return_fund = FALSE) {
+simulate_fund <- function(n_ideas, n_theorist, Pr_good, mu_sig, ep_sig, qbad, qgood, h = 2, return_fund = FALSE,
+                          k_good = NULL, k_bad = NULL) {
+  # k_good, k_bad: optional. If provided, theorists know the top k ideas (a fixed count)
+  #   instead of the top (1-q) fraction. Used for large-n_ideas comparative statics.
 
   # build a frame: note we simulate two literatures: one ap and one ph
   # (hopefully that's faster)
@@ -62,8 +76,18 @@ simulate_fund <- function(n_ideas, n_theorist, Pr_good, mu_sig, ep_sig, qbad, qg
   # theorists get signals depending on mu ranking and type
   setorder(fund, method, theorist, -mu)
   fund[ , mu_rank := 1:.N, by = c("method", "theorist")]
-  fund[type == "good", signal := 1 * (mu_rank <= ceiling(n_ideas * (1-qgood)))]
-  fund[type == "bad", signal := 1 * (mu_rank <= ceiling(n_ideas * (1-qbad)))]
+  count_from_quantile <- function(q) {
+    count <- n_ideas * (1 - q)
+    # Snap only floating-point roundoff near integers before rounding up.
+    if (abs(count - round(count)) <= 8 * .Machine$double.eps * max(1, n_ideas)) {
+      count <- round(count)
+    }
+    ceiling(count)
+  }
+  if (is.null(k_good)) k_good <- count_from_quantile(qgood)
+  if (is.null(k_bad)) k_bad <- count_from_quantile(qbad)
+  fund[type == "good", signal := 1 * (mu_rank <= k_good)]
+  fund[type == "bad", signal := 1 * (mu_rank <= k_bad)]
 
   # select ideas under ap
   fund[ , ap_noise := runif(ntot)] # noise to break ties
@@ -235,3 +259,107 @@ plot_histogram <- function(
 lsos <- function(..., n=10) {
   .ls.objects(..., order.by="Size", decreasing=TRUE, head=TRUE, n=n)
 }
+
+#%% Prop 2 plotting function ==============================================
+
+plot_basic <- function(plotme, xname, plotedits = list(), show_x0 = TRUE) {
+  # plots the basic stuff
+  # plotme is a df with cols [xname], dEmu_ph, slearn, ...
+  # xname is the name of the x-axis variable
+  # show_x0: mark observed equality or an interpolated crossing, if present.
+  x0 <- numeric(0)
+  if (show_x0) {
+    crossing_data <- plotme %>% arrange(.data[[xname]])
+    x <- crossing_data[[xname]]
+    gap <- crossing_data$slearn - crossing_data$dlearn
+    x0 <- x[is.finite(x) & is.finite(gap) & gap == 0]
+    if (length(x) > 1) {
+      left <- seq_len(length(x) - 1)
+      crosses <- is.finite(x[left]) & is.finite(x[left + 1]) &
+        is.finite(gap[left]) & is.finite(gap[left + 1]) &
+        gap[left] * gap[left + 1] < 0
+      i <- left[crosses]
+      x0 <- c(x0, x[i] - gap[i] * (x[i + 1] - x[i]) / (gap[i + 1] - gap[i]))
+    }
+  }
+
+  learn_aes <- tibble(
+    method = c("slearn", "dlearn"),
+    label = c("Statistical Learning", "Darwinian Learning"),
+    shape = c(16, 8),
+    color = c(MATBLUE, MATORANGE),
+    linetype = c("solid", "dashed")
+  )
+
+  theme_standard = theme(
+      panel.border = element_rect(color = "black", fill = NA, linewidth = 1),
+      panel.grid.major = element_blank(),
+      panel.grid.minor = element_blank(),
+      axis.ticks = element_line(color = "black"),
+      axis.ticks.length = unit(0.2, "cm"),
+      axis.title.x = element_text(size = 14),
+      axis.title.y = element_text(size = 14),
+      axis.text = element_text(size = 12),
+      legend.title = element_text(size = 12),
+      legend.text = element_text(size = 12),
+      legend.position = c(0.1, .9),
+      legend.justification = c(0, 1),
+      legend.background = element_rect(fill = alpha("white", 1), color = NA),
+      legend.box.margin = margin(0, 0, 0, 0)
+  )
+
+  minortextsize <- 12
+
+  p_dEmu <- plotme %>%
+    mutate(pct_delta_ph = 100 * (Emu_ph - Emu_ap) / Emu_ap) %>%
+    select(!!xname, pct_delta_ph) %>%
+    pivot_longer(cols = -!!xname) %>%
+    ggplot(aes(x = .data[[xname]], y = value)) +
+    # add a horizontal line at 0
+    geom_hline(yintercept = 0, color = "black", linetype = "solid") +
+    # add a vertical line at x0
+    geom_vline(xintercept = x0, color = "black", linetype = "dashed") +
+    # plot the line
+    geom_line(color = MATPURPLE) +
+    geom_point(color = MATPURPLE) +
+    theme_standard +
+    theme(
+      legend.position = "none",
+    ) +
+    ylab(expression(atop("Improvement from", "Post-Hoc Theorizing (%)"))) +
+    plotedits
+
+  p_prop2 <- plotme %>%
+    select(!!xname, slearn, dlearn) %>%
+    pivot_longer(cols = -!!xname) %>%
+    mutate(name = factor(name, levels = c("slearn", "dlearn"))) %>%
+    ggplot(aes(x = .data[[xname]], y = value, color = name, shape = name)) +
+    # add a vertical line at x0
+    geom_vline(xintercept = x0, color = "black", linetype = "dashed") +
+    # plot the lines
+    geom_line(aes(linetype = name)) +
+    geom_point() +
+    scale_color_manual(
+      values = setNames(learn_aes$color, learn_aes$method),
+      labels = setNames(learn_aes$label, learn_aes$method)
+    ) +
+    scale_shape_manual(
+      values = setNames(learn_aes$shape, learn_aes$method),
+      labels = setNames(learn_aes$label, learn_aes$method)
+    ) +
+    scale_linetype_manual(
+      values = setNames(learn_aes$linetype, learn_aes$method),
+      labels = setNames(learn_aes$label, learn_aes$method)
+    ) +
+    theme_standard +
+    theme(
+      legend.position = c(05, 99) / 100,
+      legend.title = element_blank()
+    ) +
+    ylab(expression(atop("Components of", "Proposition 2"))) +
+    plotedits
+
+  return(list(
+    dEmu = p_dEmu, prop2 = p_prop2
+  ))
+} # end plot_basics

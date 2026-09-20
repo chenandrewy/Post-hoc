@@ -1,9 +1,13 @@
 # %% Setup ==============================================
 
 # Andrew 2025 05
-# Simulates many het models
-# takes about 10 minutes
+# Run: Rscript Code/many_het_model.r (from the repo root; several minutes)
+# Inputs: Code/utils.r, including the shared illustration_parameters baseline.
+# Outputs: Results/many-par0-{ap,ph}.pdf, many-qgood.pdf, many-mu_sig.pdf,
+#          many-sd_muhat.pdf, and zzz-many-het.RData.
+# The large-M sweep is the sample-size companion to the primary large-N demo.
 
+pdf(NULL)
 rm(list = ls())
 
 library(here)
@@ -11,19 +15,8 @@ source(here("Code", "utils.r"))
 
 seed <- 1027
 
-# baseline ap optimal parameters
-# parameter order must match head (simulate_fund)
-# for n_theorist = 100e3, and 30 sims, takes 5 minutes
-par0 <- tibble(
-  # counts
-  n_ideas = 100, n_theorist = 100e3, Pr_good = 0.5,
-  # ideas
-  mu_sig = 0.5, ep_sig = 1,
-  # theorist heterogeneity
-  qbad = 0.01, qgood = 0.99,
-  # publication hurdle
-  h = 2
-)
+# Same economic baseline as many_n_ideas.r; more draws for smooth histograms.
+par0 <- illustration_parameters()
 
 # manysim settings
 NSIM_PER_XVAR <- 20
@@ -100,7 +93,8 @@ simulate_many <- function(par0, xname, xval) {
 
 # %% Define Prop2 Settings and Simulate ==========================
 
-# = Simulate many mu_sig =
+# = Simulate many mu_sig (large M, holding N and theory fixed) =
+# mu_sig / par0$mu_sig = sqrt(M / M0); the sweep covers M / M0 from 1 to 60.
 
 many1set <- list(
   xname = "mu_sig",
@@ -173,6 +167,11 @@ ANNOTATE_COLOR2 <- 'gray30'
 ANNOTATE_LINE_SIZE <- 1
 ANNOTATE_VJUST <- 2.0
 
+# Shared axes across methods, allowing for the common mu_sig = 1 baseline.
+muhat_limits <- c(floor(min(sim$litplus$muhat)), ceiling(max(sim$litplus$muhat)))
+published_mu <- sim$litplus$mu[sim$litplus$muhat > par0$h]
+mu_limits <- c(floor(min(published_mu)), ceiling(max(published_mu)))
+
 # = 1) muhat histograms =
 
 # Create plots for both methods
@@ -205,7 +204,7 @@ for (method_name in c("ap", "ph")) {
     ) +
     scale_x_continuous(breaks = seq(-20, 20, 2)) +
     scale_y_continuous(breaks = seq(0, 100, 2)) +
-    coord_cartesian(xlim = c(-3.5, +4.5), ylim = c(0, 12))
+    coord_cartesian(xlim = muhat_limits, ylim = c(0, 12))
 } # end for method_name
 
 # = 2) mu histograms =
@@ -242,7 +241,7 @@ for (method_name in c("ap", "ph")) {
     ) +
     scale_y_continuous(breaks = seq(0, 100, 5)) +
     scale_x_continuous(breaks = seq(-20, 20, 1)) +
-    coord_cartesian(xlim = c(-1, +2.2), ylim = c(0, 18))
+    coord_cartesian(xlim = mu_limits, ylim = c(0, 18))
 } # end for method_name
 
 # = save plots =
@@ -272,100 +271,7 @@ ggsave(here("Results", "many-par0-ph.pdf"),
 
 # %% Plot Proposition 2 ==============================
 
-## Define plotting function ====
-plot_basic <- function(plotme, xname, plotedits = list()) {
-  # plots the basic stuff
-  # plotme is a df with cols [xname], dEmu_ph, slearn, ...
-  # xname is the name of the x-axis variable
-
-  # where dlearn = slearn
-  x0 <- plotme %>%
-    arrange(abs(dlearn - slearn)) %>%
-    slice(1) %>%
-    pull(!!xname)
-
-  learn_aes <- tibble(
-    method = c("slearn", "dlearn"),
-    label = c("Statistical Learning", "Darwinian Learning"),
-    shape = c(16, 8),
-    color = c(MATBLUE, MATORANGE),
-    linetype = c("solid", "dashed")
-  )
-
-  theme_standard = theme(
-      panel.border = element_rect(color = "black", fill = NA, linewidth = 1),
-      panel.grid.major = element_blank(),
-      panel.grid.minor = element_blank(),
-      axis.ticks = element_line(color = "black"),
-      axis.ticks.length = unit(0.2, "cm"),
-      axis.title.x = element_text(size = 14),
-      axis.title.y = element_text(size = 14),
-      axis.text = element_text(size = 12),
-      legend.title = element_text(size = 12),
-      legend.text = element_text(size = 12),
-      legend.position = c(0.1, .9),
-      legend.justification = c(0, 1),
-      legend.background = element_rect(fill = alpha("white", 1), color = NA),
-      legend.box.margin = margin(0, 0, 0, 0)
-  )
-
-  minortextsize <- 12
-
-  p_dEmu <- plotme %>%
-    mutate(pct_delta_ph = 100 * (Emu_ph - Emu_ap) / Emu_ap) %>%
-    select(!!xname, pct_delta_ph) %>%
-    pivot_longer(cols = -!!xname) %>%
-    ggplot(aes(x = .data[[xname]], y = value)) +
-    # add a horizontal line at 0
-    geom_hline(yintercept = 0, color = "black", linetype = "solid") +
-    # add a vertical line at x0
-    geom_vline(xintercept = x0, color = "black", linetype = "dashed") +
-    # plot the line
-    geom_line(color = MATPURPLE) +
-    geom_point(color = MATPURPLE) +
-    theme_standard +
-    theme(
-      legend.position = "none",
-    ) +
-    ylab(expression(atop("Improvement from", "Post-Hoc Theorizing (%)"))) +
-    plotedits
-
-  p_prop2 <- plotme %>%
-    select(!!xname, slearn, dlearn) %>%
-    pivot_longer(cols = -!!xname) %>%
-    mutate(name = factor(name, levels = c("slearn", "dlearn"))) %>%
-    ggplot(aes(x = .data[[xname]], y = value, color = name, shape = name)) +
-    # add a vertical line at x0
-    geom_vline(xintercept = x0, color = "black", linetype = "dashed") +
-    # plot the lines
-    geom_line(aes(linetype = name)) +
-    geom_point() +
-    scale_color_manual(
-      values = setNames(learn_aes$color, learn_aes$method),
-      labels = setNames(learn_aes$label, learn_aes$method)
-    ) +
-    scale_shape_manual(
-      values = setNames(learn_aes$shape, learn_aes$method),
-      labels = setNames(learn_aes$label, learn_aes$method)
-    ) +
-    scale_linetype_manual(
-      values = setNames(learn_aes$linetype, learn_aes$method),
-      labels = setNames(learn_aes$label, learn_aes$method)
-    ) +
-    theme_standard +
-    theme(
-      legend.position = c(05, 99) / 100,
-      legend.title = element_blank()
-    ) +
-    ylab(expression(atop("Components of", "Proposition 2"))) +
-    plotedits
-
-  return(list(
-    dEmu = p_dEmu, prop2 = p_prop2
-  ))
-} # end plot_basics
-
-## Do actual plots ====
+## Do actual plots (plot_basic is in utils.r) ====
 
 plotedit1 <- list(
   xlab(expression(
@@ -378,6 +284,9 @@ plotedit2 <- list(
   xlab(expression("Heterogeneity of Theories"))
 )
 many2plot <- plot_basic(many2out$prop2, many2set$xname, plotedit2)
+# At this baseline the statistical-learning curve occupies the upper left.
+many2plot$prop2 <- many2plot$prop2 +
+  theme(legend.position = "top", legend.direction = "horizontal")
 
 # alternative version of many1plot
 many1altdat = many1out$prop2 %>%
@@ -385,7 +294,6 @@ many1altdat = many1out$prop2 %>%
 
 plotedit1alt <- list(
   xlab(expression("Standard Deviation of Measured Quality"))
-  , coord_cartesian(xlim = c(0.95, 4.05))
 )
 many1altplot <- plot_basic(many1altdat, "sd_muhat", plotedit1alt)
 
