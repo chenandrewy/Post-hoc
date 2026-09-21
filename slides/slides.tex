@@ -10,7 +10,7 @@
 
 \newif\ifanimate
 \animatetrue
-\animatefalse   % uncomment for handout (no overlays)
+% \animatefalse   % uncomment for handout (no overlays)
 
 \ifanimate
 \documentclass[xcolor=dvipsnames, onlymath, aspectratio=169]{beamer}
@@ -419,7 +419,6 @@
 %-SLIDE-09 Setup
 \begin{frame}[t]{Setup}
     \hl{make clearer, particularly $S$ def}
-    \hl{add slide mapping $\hat{\mu}$ and $\mu$ to CLZ}
     \begin{itemize}
         \item Ideas $i \in \{1, 2, ..., N\}$ with quality $\mu_i$ (unknown)
         \begin{itemize}
@@ -443,7 +442,61 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-10 Aside: Popper and HARKing
+%-SLIDE-10 Setup: mapping to Chen/Lopez-Lira/Zimmermann 2024
+\begin{frame}[t,label=clzmap]{Setup: mapping to Chen/Lopez-Lira/Zimmermann 2024}
+    \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+        \begin{itemize}
+            \item $i$ = a cross-sectional predictor \medskip \pause
+
+            \item $\muhat_i$ = \purple{original-sample return}
+            \begin{itemize}
+                \item what researchers see when choosing $\istar$
+                \item selection on $\muhat_i$ $\Rightarrow$ $E(\varepsilon_{\istar}) > 0$
+            \end{itemize} \medskip \pause
+
+            \item $\mu_i$ = \green{post-sample return}
+            \begin{itemize}
+                \item realized quality: $\varepsilon_i$ has washed out
+            \end{itemize} \medskip \pause
+
+            \item Gap between the two = $\varepsilon_{\istar}$
+            \begin{itemize}
+                \item $\approx 50\%$, published and data-mined alike
+                \item $\varepsilon$ also absorbs true changes in $\mu$ \hyperlink{deltamu}{\beamerbutton{Appendix}}
+            \end{itemize}
+        \end{itemize}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+        \centering
+        \onslide<1->  % undo the left column's pauses so the figure shows throughout
+        \begin{tikzpicture}
+            \node[anchor=south west, inner sep=0] (fig) at (0,0)
+                {\includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}};
+            % Coordinates are fractions of the image: zero line at x=0.635,
+            % plot area x in [0.135, 0.975], 100 bps line at y=0.78.
+            \begin{scope}[x={(fig.south east)}, y={(fig.north west)}]
+                \visible<2->{
+                    \fill[ChenPurple, opacity=0.12] (0.135,0.14) rectangle (0.635,0.97);
+                    \node[fill=white, draw=ChenPurple, thick, rounded corners, inner sep=3pt]
+                        at (0.40,0.54) {\purple{$\muhat_i$}};
+                }
+                \visible<3->{
+                    \fill[ChenGreen, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
+                    \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
+                        at (0.75,0.44) {\green{$\mu_i$}};
+                }
+                \visible<4->{
+                    \draw[ChenRed, ultra thick, {Bar}-{Bar}] (0.90,0.78) -- (0.90,0.50)
+                        node[midway, left=2pt, fill=white, inner sep=2pt] {\red{$\varepsilon_{\istar}$}};
+                }
+            \end{scope}
+        \end{tikzpicture}
+    \end{column}
+    \end{columns}
+\end{frame}
+
+%-SLIDE-11 Aside: Popper and HARKing
 \begin{frame}[t]{Aside: Popper and HARKing}
     \hl{improve all around. unify with next slide}
     \begin{itemize}
@@ -468,7 +521,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-11 Does finance seek falsifiable ideas?
+%-SLIDE-12 Does finance seek falsifiable ideas?
 \begin{frame}[t]{Does finance seek falsifiable ideas?}
     \vspace{-0.25em}
     \blue{\faQuoteLeft\ An editor's view of peer review}
@@ -500,7 +553,7 @@
     \red{Notably absent: whether the proposed explanation is falsifiable.}
 \end{frame}
 
-%-SLIDE-12 \emph{A priori} theorizing is the unbiased ideal
+%-SLIDE-13 \emph{A priori} theorizing is the unbiased ideal
 \begin{frame}[t]{\emph{A priori} theorizing is the unbiased ideal}
     \emph{A priori}: $i \sim \mathrm{Unif}(S)$, i.e., randomly selected from $S$
     \begin{align*}
@@ -519,7 +572,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-13 In practice, \emph{post hoc} theorizing is optimal
+%-SLIDE-14 In practice, \emph{post hoc} theorizing is optimal
 \begin{frame}[t]{In practice, \emph{post hoc} theorizing is optimal}
     \begin{itemize}
         \item Ideal world: estimate every idea \emph{a priori}, eventually find the best \pause
@@ -539,7 +592,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-14 Lemmas 1 and 2 in a simulation
+%-SLIDE-15 Lemmas 1 and 2 in a simulation
 \begin{frame}[t]{Lemmas 1 and 2 in a simulation}
     \hl{maybe: explore swapping y and x axes.}
     \begin{center}
@@ -551,7 +604,7 @@
     \blue{Dots closer to 45 degree line (unbiased)}, \red{stars further right (better ideas)}.
 \end{frame}
 
-%-SLIDE-15 Examples of Lemma 2
+%-SLIDE-16 Examples of Lemma 2
 \begin{frame}[t]{Examples of Lemma 2}
     \hl{add illustration of some sort}
     \begin{itemize}
@@ -571,7 +624,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-16 An irrelevance result
+%-SLIDE-17 An irrelevance result
 \begin{frame}[t]{An irrelevance result}
     \begin{itemize}
         \item The Fisherian ideal is impossible: \blue{readers have limited attention}
@@ -604,7 +657,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Endogenous, heterogeneous theories}
 
-%-SLIDE-17 Untitled
+%-SLIDE-18 Untitled
 \begin{frame}[noframenumbering]
     \vfill
     \begin{center}
@@ -613,7 +666,7 @@
     \vfill
 \end{frame}
 
-%-SLIDE-17 Setup: theory $=$ data input $+$ theory type
+%-SLIDE-18 Setup: theory $=$ data input $+$ theory type
 \begin{frame}[t]{Setup: theory $=$ data input $+$ theory type}
     \hl{clarify: spread out on two slides, show timing}
     \begin{itemize}
@@ -635,7 +688,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-18 Heterogeneous theories $\Rightarrow$ heterogeneous measured quality
+%-SLIDE-19 Heterogeneous theories $\Rightarrow$ heterogeneous measured quality
 \begin{frame}[t]{Heterogeneous theories $\Rightarrow$ heterogeneous measured quality}
     \hl{add slide show CLZ figure again to illustrate lemma}
     \begin{propositionblock}{Lemma 3}
@@ -658,7 +711,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-19 Darwinian selection of theories
+%-SLIDE-20 Darwinian selection of theories
 \begin{frame}[t]{Darwinian selection of theories}
     Force theorists to announce ideas before looking at data $\Rightarrow$ bad types can't hide behind data mining
     \pause
@@ -677,7 +730,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-20 Darwinian selection illustrated
+%-SLIDE-21 Darwinian selection illustrated
 \begin{frame}[t]{Darwinian selection illustrated}
     \vspace{-0.5em}
     \begin{columns}[T]
@@ -707,7 +760,7 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-21 Maher and KLS push further
+%-SLIDE-22 Maher and KLS push further
 \begin{frame}[t]{Maher and KLS push further}
     \hl{encrich slide. audience won't know these papers. add quotes or big picture of lit}
     \begin{itemize}
@@ -725,7 +778,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-22 Optimal \emph{post hoc} theory
+%-SLIDE-23 Optimal \emph{post hoc} theory
 \begin{frame}[t,label=prop2]{Optimal \emph{post hoc} theory}
     \hl{manually revisit. can we make this cleaner? this is the key result}
     \begin{propositionblock}{Proposition 2: Optimal Post Hoc Theory}
@@ -749,7 +802,7 @@
     \hyperlink{proof2}{\beamerbutton{Proof}}
 \end{frame}
 
-%-SLIDE-23 Two effects
+%-SLIDE-24 Two effects
 \begin{frame}[t]{Two effects}
     \hl{consider weaving medeleev vs planck throughout}
     \begin{itemize}
@@ -781,7 +834,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{When is post hoc theorizing optimal?}
 
-%-SLIDE-24 Untitled
+%-SLIDE-25 Untitled
 \begin{frame}[noframenumbering]
     \vfill
     \begin{center}
@@ -790,7 +843,7 @@
     \vfill
 \end{frame}
 
-%-SLIDE-24 Taking Proposition 2 to simulations
+%-SLIDE-25 Taking Proposition 2 to simulations
 \begin{frame}[t]{Taking Proposition 2 to simulations}
     \begin{itemize}
         \item Prop 2: \emph{post hoc} optimal iff \green{Statistical Learning} $>$ \red{Darwinian Learning}
@@ -818,7 +871,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-25 Heterogeneity of theories
+%-SLIDE-26 Heterogeneity of theories
 \begin{frame}[t]{Heterogeneity of theories}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -849,7 +902,7 @@
 \end{frame}
 
 \skipcount
-%-SLIDE-25 Big data: many candidate ideas
+%-SLIDE-26 Big data: many candidate ideas
 \begin{frame}[t,label=bigN]{Big data: many candidate ideas}
 
     \begin{columns}[T]
@@ -885,7 +938,7 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-26 Optimal theorizing in modern economics
+%-SLIDE-27 Optimal theorizing in modern economics
 \begin{frame}[t]{Optimal theorizing in modern economics}
     \hl{manually revisit. how can we make this argument more cleanly?}
     \begin{itemize}
@@ -919,7 +972,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusion}
 
-%-SLIDE-27 Conclusion
+%-SLIDE-28 Conclusion
 \begin{frame}[t]{Conclusion}
     \begin{itemize}
         \item Distrust of \emph{post hoc} theory is largely a relic of idealized, pre-modern statistics
@@ -955,7 +1008,7 @@
     ankel2025economics, sullivan1999data, harvey2016and, klamer2002attention,
     hempel1966philosophy, lakatos1970methodology, novy2025ai, barnes2008paradox
 }
-%-SLIDE-28 References
+%-SLIDE-29 References
 \begin{frame}[allowframebreaks]{References}
     \printbibliography[heading=none]
 \end{frame}
@@ -966,7 +1019,7 @@
 \appendix
 \backupbegin
 
-%-SLIDE-29 Untitled
+%-SLIDE-30 Untitled
 \begin{frame}[noframenumbering]
     \vfill
     \begin{center}
@@ -975,7 +1028,7 @@
     \vfill
 \end{frame}
 
-%-SLIDE-29 Proof of Proposition 2
+%-SLIDE-30 Proof of Proposition 2
 \begin{frame}[t,label=proof2]{Proof of Proposition 2}
     Let $\tilde{E}$, $\tilde{P}$ condition on $\muhat_{\istar} > h$. For $\Ical, \Ical' \in \{\Tcal, \Dcal\}$ define
     \begin{align*}
@@ -996,7 +1049,7 @@
     \backbutton{prop2}
 \end{frame}
 
-%-SLIDE-30 Big data as sample size: $\muhat_i$ as a t-statistic
+%-SLIDE-31 Big data as sample size: $\muhat_i$ as a t-statistic
 \begin{frame}[t,label=bigJ]{Big data as sample size: $\muhat_i$ as a t-statistic}
     \begin{itemize}
         \item For each idea $i = 1, \ldots, N$, observe $J$ data points indexed by $j$:
@@ -1020,7 +1073,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-31 Big data as sample size
+%-SLIDE-32 Big data as sample size
 \begin{frame}[t]{Big data as sample size}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1052,7 +1105,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-32 Few candidate ideas: a Darwinian Learning hump
+%-SLIDE-33 Few candidate ideas: a Darwinian Learning hump
 \begin{frame}[t,label=smallN]{Few candidate ideas: a Darwinian Learning hump}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1081,6 +1134,33 @@
     \end{column}
     \end{columns}
     \backbutton{bigN}
+\end{frame}
+
+%-SLIDE-34 What if $\mu$ changes post-sample?
+\begin{frame}[t,label=deltamu]{What if $\mu$ changes post-sample?}
+    \begin{itemize}
+        \item Arbitrage (McLean-Pontiff 2016) or secular decline: in-sample $= \mu_i + \Delta\mu_i + e_i$, post-sample $= \mu_i + \Delta\mu_i$ \smallskip \pause
+
+        \item Relabel $\tilde{\mu}_i \equiv \mu_i + \Delta\mu_i$ (post-sample quality), $\tilde{\varepsilon}_i \equiv e_i - \Delta\mu_i$:
+        \begin{align*}
+            \muhat_i = \tilde{\mu}_i + \tilde{\varepsilon}_i, \qquad E(\tilde{\varepsilon}_i) = -E(\Delta\mu_i)
+        \end{align*} \pause
+
+        \item A common $E(\Delta\mu) < 0$ is a constant shift of every $\tilde{\varepsilon}_i$
+        \begin{itemize}
+            \item Ranks of $\muhat_i$ unchanged $\Rightarrow$ $\istar$ unchanged, $E(\tilde{\mu}_{\istar})$ unchanged
+            \item Every comparison across theorizing strategies is unchanged
+        \end{itemize} \smallskip \pause
+
+        \item What changes: the \emph{level} of decay
+        \begin{itemize}
+            \item Selection bias is the decay in \emph{excess} of $-E(\Delta\mu)$
+            \item CLZ's calendar-matched data-mined benchmark differences out the common $\Delta\mu$
+        \end{itemize} \smallskip \pause
+
+        \item So $\varepsilon_i$ = everything between measured and realized quality; $E(\varepsilon_i) = 0$ is a normalization
+    \end{itemize}
+    \backbutton{clzmap}
 \end{frame}
 
 \backupend
