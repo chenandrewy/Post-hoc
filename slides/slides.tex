@@ -594,22 +594,27 @@
 
 %-SLIDE-16 Examples of Lemma 2
 \begin{frame}[t]{Examples of Lemma 2}
-    \hl{add illustration of some sort}
-    \begin{itemize}
-        \item \blue{Stock market anomalies}
-        \begin{itemize}
-            \item Time-constrained readers just want to know what will work best
-            \item Lemma 2: researchers \emph{should} mine the data, report what worked best
-            \item Reverse of conventional wisdom (Sullivan et al. 1999; Harvey et al. 2016)
-            \item In line with practice, and it performs well (Chen-Lopez'-Zimm' 2024)
-        \end{itemize} \medskip \pause
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.56\textwidth}
+            \blue{Stock market anomalies}
+            \begin{itemize}
+                \item Readers: which predictor works best?
+                \item Lemma 2: research \emph{should} mine the data
+            \end{itemize}
 
-        \item \blue{Large language models}
-        \begin{itemize}
-            \item Tuned to perform well on benchmarks (MMLU) $\Rightarrow$ biased upward (Lemma 1)
-            \item Nobody cares, as long as out-of-sample performance is strong (Lemma 2)
-        \end{itemize}
-    \end{itemize}
+            \vspace{0.6em}
+            \blue{AI benchmarks} (right: OpenAI Personal Finance)
+            \begin{itemize}
+                \item Each bar is one $\muhat_i$
+                \item Lemma 1: 82.5 overstates gpt-5.5-Pro's performance
+                \item Lemma 2: bias is unimportant, and targetting the benchmark leads to better real-world performance
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.42\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,height=0.90\textheight,keepaspectratio]{Personal-finance-benchmark-score.png}
+        \end{column}
+    \end{columns}
 \end{frame}
 
 %-SLIDE-17 An irrelevance result
