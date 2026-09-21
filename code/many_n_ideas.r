@@ -4,7 +4,7 @@
 # Big data as a large number of candidate ideas N (as opposed to many
 # observations M per idea, which is many_het_model.r's mu_sig sweep).
 #
-# Run:     Rscript Code/many_n_ideas.r   (from the repo root; ~30 s)
+# Run:     Rscript Code/many_n_ideas.r   (from the repo root; ~1 min on NCORES cores)
 # Inputs:  Code/helpers/setup.r, simulate.r (illustration_parameters), plot.r (plot_basic),
 #          integrate.r (integrate_fund: numerical integration, no Monte Carlo)
 # Outputs: Results/many-n_ideas.pdf        top-1% signal, mu_sig = 1.0
@@ -38,14 +38,22 @@ source(here("Code", "helpers", "integrate.r"))
 # Shared baseline with many_het_model.r
 par0 <- illustration_parameters()
 
-# Multiples of 100 make the intended top-1% set an integer number of ideas.
-NGRID <- c(100, 200, 500, 1000, 2000, 5000)
+# Multiples of 100 make the intended top-1% set an integer number of ideas
+# (below 100 the top 1% rounds up to one idea, i.e. the fixed-count spec).
+# Linear spacing so the crossing at N ~ 1000 sits near the right edge, like
+# the qgood sweep in many_het_model.r.
+NGRID <- seq(100, 1200, by = 100)
+NBREAKS <- seq(200, 1200, by = 200) # x-axis labels
+
+# Each integrate_fund call is independent (~2.5 s for the fraction spec,
+# regardless of N), so the sweep is parallelized with forked workers.
+NCORES <- 2
 
 # %% Integrate ==============================
 
 integrate_many_n <- function(par0, ngrid, k_good = NULL, k_bad = NULL) {
   # sweeps n_ideas over ngrid; returns prop2 with Emu and expected n by method
-  out <- lapply(ngrid, function(N) {
+  out <- parallel::mclapply(ngrid, mc.cores = NCORES, function(N) {
     print(paste0("n_ideas = ", N, ", mu_sig = ", par0$mu_sig,
       if (!is.null(k_good)) paste0(", k_good = ", k_good) else ""))
     temppar <- par0
@@ -72,7 +80,7 @@ save.image(here("Results", "zzz-many-n_ideas.RData"))
 
 plotedit_n <- list(
   xlab("Number of Candidate Ideas N"),
-  scale_x_log10(breaks = NGRID, labels = scales::comma)
+  scale_x_continuous(breaks = NBREAKS, labels = scales::comma)
 )
 
 tempwidth <- 6; tempheight <- 6; tempscale <- 0.9
@@ -80,6 +88,12 @@ tempwidth <- 6; tempheight <- 6; tempscale <- 0.9
 pfrac05 <- plot_basic(frac05, "n_ideas", plotedit_n)
 pfrac10 <- plot_basic(frac10, "n_ideas", plotedit_n)
 pfixed10 <- plot_basic(fixed10, "n_ideas", plotedit_n, show_x0 = FALSE)
+
+# On a linear N axis the curves occupy the upper left, so the legend goes lower right.
+legend_lower_right <- theme(legend.position = c(0.97, 0.05), legend.justification = c(1, 0))
+pfrac05$prop2 <- pfrac05$prop2 + legend_lower_right
+pfrac10$prop2 <- pfrac10$prop2 + legend_lower_right
+pfixed10$prop2 <- pfixed10$prop2 + legend_lower_right
 
 ggsave(here("Results", "many-n_ideas.pdf"),
   arrangeGrob(pfrac10$dEmu, pfrac10$prop2, ncol = 1),
