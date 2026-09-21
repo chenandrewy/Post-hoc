@@ -445,24 +445,13 @@
     \begin{columns}[T]
     \begin{column}{0.45\textwidth}
         \begin{itemize}
-            \item $i$ = a cross-sectional predictor \medskip \pause
+            \item $i$ = a stock return predictor \bigskip \pause
 
-            \item $\muhat_i$ = \purple{original-sample return}
-            \begin{itemize}
-                \item what researchers see when choosing $\istar$
-                \item selection on $\muhat_i$ $\Rightarrow$ $E(\varepsilon_{\istar}) > 0$
-            \end{itemize} \medskip \pause
+            \item $\muhat_i$ = \purple{original-sample return} \bigskip \pause
 
-            \item $\mu_i$ = \green{post-sample return}
-            \begin{itemize}
-                \item realized quality: $\varepsilon_i$ has washed out
-            \end{itemize} \medskip \pause
+            \item $\mu_i$ = \green{post-sample return} \bigskip \pause
 
-            \item Gap between the two = $\varepsilon_{\istar}$
-            \begin{itemize}
-                \item $\approx 50\%$, published and data-mined alike
-                \item $\varepsilon$ also absorbs true changes in $\mu$ \hyperlink{deltamu}{\beamerbutton{Appendix}}
-            \end{itemize}
+            \item $S$ = a subset of predictors that is consistent with theory (not shown)
         \end{itemize}
     \end{column}
     \begin{column}{0.55\textwidth}
@@ -477,16 +466,12 @@
                 \visible<2->{
                     \fill[ChenPurple, opacity=0.12] (0.135,0.14) rectangle (0.635,0.97);
                     \node[fill=white, draw=ChenPurple, thick, rounded corners, inner sep=3pt]
-                        at (0.40,0.54) {\purple{$\muhat_i$}};
+                        at (0.40,0.86) {\purple{$\muhat_i$}};
                 }
                 \visible<3->{
                     \fill[ChenGreen, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
                     \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
                         at (0.75,0.44) {\green{$\mu_i$}};
-                }
-                \visible<4->{
-                    \draw[ChenRed, ultra thick, {Bar}-{Bar}] (0.90,0.78) -- (0.90,0.50)
-                        node[midway, left=2pt, fill=white, inner sep=2pt] {\red{$\varepsilon_{\istar}$}};
                 }
             \end{scope}
         \end{tikzpicture}
