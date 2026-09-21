@@ -18,6 +18,8 @@
 \documentclass[xcolor=dvipsnames, onlymath, aspectratio=169, handout]{beamer}
 \fi
 
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}                        % Latin Modern: has sans bold-italic, so \emph survives inside \blue{}
 \usepackage{subfig}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -284,11 +286,11 @@
     \begin{columns}[T]
     \begin{column}{0.45\textwidth}
         \begin{itemize}
-            \item Representative response from seminar audience
+            \item Representative seminar comment
             \begin{itemize}
                 \item ``\emph{Only the CAPM is a real theory. The others were made after looking at the data}''
-            \end{itemize}
-
+            \end{itemize} \medskip
+        
             \item But does the order of theory and empirics matter?
             \begin{itemize}
                 \item The model in Chen-Lopez'-Zimm' (2024) implies it does not
@@ -310,29 +312,38 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-05 A paradox
-\begin{frame}[t]{A paradox}
-    \hl{unify with previous slides intro slides}
-    \begin{itemize}
-        \item \blue{\emph{Post hoc} theories are viewed with suspicion}
+
+%-SLIDE-05 Is this because the data are examined first?
+\begin{frame}[t]{Is this because the data are examined first?}
+    \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
         \begin{itemize}
-            \item ``HARKing'' (Kerr 1998); Harvey's (2017) AFA presidential address
-            \item Pre-analysis plans, pre-registration
+        \item Widespread view in finance: \emph{Post hoc} theories are suspicious
+        \begin{itemize}
+            \item Harvey 2017
+            \item Kerr 1998 (``HARKing'')
         \end{itemize} \medskip \pause
 
-        \item \blue{Yet some of the most successful theories were formed \emph{post hoc}}
+        \item \blue{Yet some of the most successful theories are \emph{post hoc}}
         \begin{itemize}
-            \item Gravity, quantum mechanics
-            \item Newton: \emph{``whatever is not deduced from the phenomena...
-                    ...[has] no place in experimental philosophy''}
+            \item Newtonian gravity
+            \item Quantum mechanics
         \end{itemize} \medskip \pause
 
         \item \red{Philosophers have debated this for centuries} (Barnes 2022)
         \begin{itemize}
-            \item Leibniz (1678), Newton (1726), Keynes (1921), ...
+            \item Leibniz 1678, Newton 1726, Keynes 1921, ...
         \end{itemize}
-    \end{itemize}
+
+        \end{itemize}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Fig_DecayVsModel_NamesMeans_relabel.pdf}%
+    \end{column}
+    \end{columns}
 \end{frame}
+
 
 %-SLIDE-06 This paper: a Bayesian model of the paradox
 \begin{frame}[t]{This paper: a Bayesian model of the paradox}
