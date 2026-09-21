@@ -1,7 +1,7 @@
 # Numerical integration replacement for simulate_fund()'s Proposition 2
 # summaries. See docs/journal/2026-09-19-numerical-integration.lyx.
 #
-# Run:     source(here("Code", "integrate.r")) after Code/utils.r
+# Run:     source(here("Code", "helpers", "integrate.r")) after helpers/setup.r and helpers/simulate.r
 # Inputs:  none (base R integrate(), dnorm(), pnorm(), qnorm(), qbeta())
 # Outputs: integrate_fund(), which returns the same prop2 / litplussum
 #          summaries as simulate_fund() but without Monte Carlo noise and
@@ -34,7 +34,7 @@ int1 <- function(f, lower, upper) {
 
 type_moments <- function(N, k, mu_sig, ep_sig, h, force_general = FALSE) {
   # returns tibble(method, P, M): publication probability and E[mu * published]
-  # force_general: skip the k = N shortcut (used by integrate_check.r)
+  # force_general: skip the k = N shortcut (used by tests/test_integrate.r)
   stopifnot(k >= 1, k <= N, mu_sig > 0, ep_sig > 0)
 
   sig_y <- sqrt(mu_sig^2 + ep_sig^2)

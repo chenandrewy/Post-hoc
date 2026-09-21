@@ -1,10 +1,10 @@
 # %% Setup ==============================================
 
 # Andrew 2026 09
-# Validates Code/integrate.r against closed forms and against simulate_fund().
+# Validates Code/helpers/integrate.r against closed forms and against simulate_fund().
 #
-# Run:     Rscript Code/integrate_check.r   (from the repo root; ~5 min)
-# Inputs:  Code/utils.r, Code/integrate.r
+# Run:     Rscript Code/tests/test_integrate.r   (from the repo root; ~5 min)
+# Inputs:  Code/helpers/{setup,simulate,integrate}.r
 # Outputs: console only. Section 1 stops on any failed identity; section 2
 #          prints integration vs simulation side by side with Monte Carlo
 #          standard errors so that differences can be judged. The standard
@@ -14,8 +14,9 @@
 pdf(NULL)
 rm(list = ls())
 library(here)
-source(here("Code", "utils.r"))
-source(here("Code", "integrate.r"))
+source(here("Code", "helpers", "setup.r"))
+source(here("Code", "helpers", "simulate.r"))
+source(here("Code", "helpers", "integrate.r"))
 options(width = 200)
 
 par0 <- illustration_parameters(n_theorist = 4000)
@@ -117,4 +118,4 @@ cat("\nz-scores (integration - simulation mean) / simulation se:\n")
 print(z %>% summarize(max_abs_z = max(abs(z), na.rm = TRUE), share_within_3 = mean(abs(z) < 3, na.rm = TRUE)))
 print(z %>% arrange(desc(abs(z))) %>% head(10) %>% mutate(across(where(is.numeric), ~ signif(.x, 4))))
 
-print("integrate_check.r complete")
+print("test_integrate.r complete")

@@ -2,7 +2,7 @@
 
 # Andrew 2025 05
 # Run: Rscript Code/many_het_model.r (from the repo root; several minutes)
-# Inputs: Code/utils.r, including the shared illustration_parameters baseline.
+# Inputs: Code/helpers/{setup,simulate,plot}.r, including the shared illustration_parameters baseline.
 # Outputs: Results/many-par0-{ap,ph}.pdf, many-qgood.pdf, many-mu_sig.pdf,
 #          many-sd_muhat.pdf, and zzz-many-het.RData.
 # The large-M sweep is the sample-size companion to the primary large-N demo.
@@ -11,7 +11,9 @@ pdf(NULL)
 rm(list = ls())
 
 library(here)
-source(here("Code", "utils.r")) 
+source(here("Code", "helpers", "setup.r"))
+source(here("Code", "helpers", "simulate.r"))
+source(here("Code", "helpers", "plot.r"))
 
 seed <- 1027
 
@@ -271,7 +273,7 @@ ggsave(here("Results", "many-par0-ph.pdf"),
 
 # %% Plot Proposition 2 ==============================
 
-## Do actual plots (plot_basic is in utils.r) ====
+## Do actual plots (plot_basic is in helpers/plot.r) ====
 
 plotedit1 <- list(
   xlab(expression(

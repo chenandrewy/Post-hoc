@@ -5,8 +5,8 @@
 # observations M per idea, which is many_het_model.r's mu_sig sweep).
 #
 # Run:     Rscript Code/many_n_ideas.r   (from the repo root; ~3 min)
-# Inputs:  Code/utils.r (plot_basic, illustration_parameters)
-#          Code/integrate.r (integrate_fund: numerical integration, no Monte Carlo)
+# Inputs:  Code/helpers/setup.r, simulate.r (illustration_parameters), plot.r (plot_basic),
+#          integrate.r (integrate_fund: numerical integration, no Monte Carlo)
 # Outputs: Results/many-n_ideas.pdf        top-1% signal, mu_sig = 1.0
 #          Results/many-n_ideas-par0.pdf   weak-signal comparison, mu_sig = 0.5
 #                                        (legacy filename; not the shared baseline)
@@ -14,7 +14,7 @@
 #          Results/zzz-many-n_ideas.RData  convenience save
 #
 # The summaries are computed by deterministic numerical integration
-# (Code/integrate.r) rather than by simulate_fund(); Code/integrate_check.r
+# (helpers/integrate.r) rather than by simulate_fund(); tests/test_integrate.r
 # validates the integrator against the simulation. n_ap and n_ph are expected
 # publication counts, n_theorist * Pr(published).
 #
@@ -30,8 +30,10 @@
 pdf(NULL)
 rm(list = ls())
 library(here)
-source(here("Code", "utils.r"))
-source(here("Code", "integrate.r"))
+source(here("Code", "helpers", "setup.r"))
+source(here("Code", "helpers", "simulate.r"))
+source(here("Code", "helpers", "plot.r"))
+source(here("Code", "helpers", "integrate.r"))
 
 # Shared baseline with many_het_model.r
 par0 <- illustration_parameters()
