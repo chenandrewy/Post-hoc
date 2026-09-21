@@ -598,27 +598,39 @@
     \blue{Dots closer to 45 degree line (unbiased)}, \red{stars further right (better ideas)}.
 \end{frame}
 
-%-SLIDE-16 Examples of Lemma 2
-\begin{frame}[t]{Examples of Lemmas 1 and 2}
+%-SLIDE-16 CLZ through the lens of Lemmas 1 and 2
+\begin{frame}[t]{CLZ through the lens of Lemmas 1 and 2}
     \begin{columns}[T,onlytextwidth]
         \begin{column}{0.46\textwidth}
-            \blue{Post-hoc theorizing with stock market anomalies}: 
             \begin{itemize}
-                
-                \item Lemma 1: FF1992's B/M return estimate is biased
-                \item Lemma 2: 
-            \end{itemize}
+                \item Lemma 1: if $\istar$ is chosen \emph{post hoc}, $\muhat_{\istar}$ is biased
+                \begin{itemize}
+                    \item \red{But few remember $\muhat_{\istar}$}
+                    \item What readers remember, and want, is the identity of the best $\mu_{\istar}$
+                \end{itemize} \smallskip \pause
 
-            \vspace{0.6em}
-            \blue{AI benchmarks}
-            \begin{itemize}
-                \item Lemma 1: SWE-bench, GPQA scores are upward biased
-                \item Lemma 2: fitting 
+                \item Lemma 2: $\mu_{\istar}$ is larger if $\istar$ is chosen \emph{post hoc}
+                \begin{itemize}
+                    \item \blue{To give readers what they want, we \emph{should} theorize \emph{post hoc}}
+                \end{itemize}
+
             \end{itemize}
         \end{column}
         \begin{column}{0.52\textwidth}
             \centering
-            \includegraphics[width=\linewidth]{Fig_DecayVsModel_NamesMeans_relabel.pdf}
+            \begin{tikzpicture}
+                \node[anchor=south west, inner sep=0] (fig) at (0,0)
+                    {\includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}};
+                % Same image coordinates as the clzmap slide
+                \begin{scope}[x={(fig.south east)}, y={(fig.north west)}]
+                    \fill[ChenPurple, opacity=0.12] (0.135,0.14) rectangle (0.635,0.97);
+                    \node[fill=white, draw=ChenPurple, thick, rounded corners, inner sep=3pt]
+                        at (0.40,0.86) {\purple{$\muhat_{\istar}$}};
+                    \fill[ChenGreen, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
+                    \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
+                        at (0.75,0.44) {\green{$\mu_{\istar}$}};
+                \end{scope}
+            \end{tikzpicture}
         \end{column}
     \end{columns}
 \end{frame}
@@ -754,9 +766,9 @@
     \begin{columns}[T]
     \begin{column}{0.52\textwidth}
         \begin{itemize}
-            \item Before: $\muhat_i$ = original, $\mu_i$ = post-sample
+            \item Lemmas 1--2: $\muhat_{\istar}$ = original sample, $\mu_{\istar}$ = post-sample
             \begin{itemize}
-                \item published $\istar$ chosen \emph{post hoc}
+                \item whether $\istar$ chosen \emph{post hoc} is unobserved
             \end{itemize} \smallskip \pause
 
             \item Now: post-sample $= \muhat_{\istar}$
@@ -781,9 +793,22 @@
             \node[anchor=south west, inner sep=0] (fig) at (0,0)
                 {\includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}};
             \begin{scope}[x={(fig.south east)}, y={(fig.north west)}]
+                % Overlay 1: the Lemmas 1-2 lens (same shading as the previous CLZ slide)
+                \ifanimate\visible<1>{
+                    \fill[ChenPurple, opacity=0.12] (0.135,0.14) rectangle (0.635,0.97);
+                    \node[fill=white, draw=ChenPurple, thick, rounded corners, inner sep=3pt]
+                        at (0.40,0.86) {\purple{$\muhat_{\istar}$}};
+                    \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
+                        at (0.75,0.44) {\green{$\mu_{\istar}$}};
+                }\fi
+                % Overlay 2+: post-sample is the measurement, and it was made a priori
                 \fill[ChenGreen, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
-                \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
-                    at (0.80,0.85) {\green{$\Tcal$}};
+                \visible<2->{
+                    \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
+                        at (0.75,0.44) {\green{$\muhat_{\istar}$}};
+                    \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
+                        at (0.80,0.85) {\green{$\Tcal$}};
+                }
             \end{scope}
         \end{tikzpicture}
     \end{column}
