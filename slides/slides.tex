@@ -1050,29 +1050,15 @@
     \end{itemize}
 \end{frame}
 
-% Citations on the slides are written by hand; \nocite makes them show up here.
-\nocite{
-    Mclean2016Does, chen2024does, fama1992cross, eisfeldt2013organization,
-    kerr1998harking, harvey2017presidential, barnes2022prediction,
-    leibniz1678letter, newton1726scholium, keynes1921treatise,
-    efron2001statistical, hedges1984estimation, andrews2019identification,
-    chen2020publication, jensen2023there, kasy2024optimal,
-    maher1988prediction, maher1990prediction, kahn1992novel, kahn1996positive,
-    barnes1996discussion, efron2012large, Popper1959, rubin2022costs,
-    ankel2025economics, sullivan1999data, harvey2016and, klamer2002attention,
-    hempel1966philosophy, lakatos1970methodology, novy2025ai, barnes2008paradox}
-%-SLIDE-30 References
-\begin{frame}[allowframebreaks]{References}
-    \printbibliography[heading=none]
-\end{frame}
+% Keep the conclusion as the final counted slide; appendix slides are backup.
+\backupbegin
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                              Appendix
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \appendix
-\backupbegin
 
-%-SLIDE-31 Untitled
+%-SLIDE-30 Untitled
 \begin{frame}
     \vfill
     \begin{center}
@@ -1082,7 +1068,7 @@
 \end{frame}
 \skipcount
 
-%-SLIDE-31 Does finance seek falsifiable ideas?
+%-SLIDE-30 Does finance seek falsifiable ideas?
 \begin{frame}[t,label=finance-falsifiability]{Does finance seek falsifiable ideas?}
     \vspace{-0.25em}
     \blue{\faQuoteLeft\ An editor's view of peer review}
@@ -1116,7 +1102,7 @@
 \end{frame}
 
 %-APPENDIX Kerr 1998 on HARKing
-%-SLIDE-32 Kerr (1998): HARKing $\neq$ unfalsifiable
+%-SLIDE-31 Kerr (1998): HARKing $\neq$ unfalsifiable
 \begin{frame}[t,label=kerr-harking]{Kerr (1998): HARKing $\neq$ unfalsifiable}
     \begin{itemize}
         \item Many equate \emph{post hoc} theorizing with unfalsifiability, likely because of Kerr (1998)
@@ -1139,7 +1125,7 @@
     \backbutton{falsifiability}
 \end{frame}
 
-%-SLIDE-33 Proof of Proposition 2
+%-SLIDE-32 Proof of Proposition 2
 \begin{frame}[t,label=proof2]{Proof of Proposition 2}
     Let $\tilde{E}$, $\tilde{P}$ condition on $\muhat_{\istar} > h$. For $\Ical, \Ical' \in \{\Tcal, \Dcal\}$ define
     \begin{align*}
@@ -1160,7 +1146,7 @@
     \backbutton{prop2}
 \end{frame}
 
-%-SLIDE-34 Big data as sample size: $\muhat_i$ as a t-statistic
+%-SLIDE-33 Big data as sample size: $\muhat_i$ as a t-statistic
 \begin{frame}[t,label=bigJ]{Big data as sample size: $\muhat_i$ as a t-statistic}
     \begin{itemize}
         \item For each idea $i = 1, \ldots, N$, observe $J$ data points indexed by $j$:
@@ -1184,7 +1170,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-35 Big data as sample size
+%-SLIDE-34 Big data as sample size
 \begin{frame}[t]{Big data as sample size}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1216,7 +1202,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-36 Few candidate ideas: a Darwinian Learning hump
+%-SLIDE-35 Few candidate ideas: a Darwinian Learning hump
 \begin{frame}[t,label=smallN]{Few candidate ideas: a Darwinian Learning hump}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1247,7 +1233,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-37 What if $\mu$ changes post-sample?
+%-SLIDE-36 What if $\mu$ changes post-sample?
 \begin{frame}[t,label=deltamu]{What if $\mu$ changes post-sample?}
     \begin{itemize}
         \item Arbitrage (McLean-Pontiff 2016) or secular decline: in-sample $= \mu_i + \Delta\mu_i + e_i$, post-sample $= \mu_i + \Delta\mu_i$ \smallskip \pause
