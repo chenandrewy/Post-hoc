@@ -5,7 +5,9 @@
 
 rm(list = ls())
 library(here)
-source(here("Code", "utils.r"))
+source(here("Code", "helpers", "setup.r"))
+source(here("Code", "helpers", "simulate.r"))
+source(here("Code", "helpers", "plot.r"))
 
 # simulation parameters
 n_theorist = 10000
@@ -30,7 +32,7 @@ set.seed(seed)
 sim <- simulate_fund(n_ideas, n_theorist, Pr_good, mu_sig, ep_sig, qbad, qgood, h)
 
 #%% Create histograms ====================
-source(here("Code", "utils.r")) # for easy plot edits
+source(here("Code", "helpers", "plot.r")) # for easy plot edits
 
 # = histogram plot edits =
 ANNOTATE_TEXT_SIZE = 5
