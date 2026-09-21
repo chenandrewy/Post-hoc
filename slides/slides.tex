@@ -414,13 +414,14 @@
 \section{A very simple model of research}
 
 %-SLIDE-09 Untitled
-\begin{frame}[noframenumbering]
+\begin{frame}
     \vfill
     \begin{center}
         {\Huge\blue{A very simple model of research}}
     \end{center}
     \vfill
 \end{frame}
+\skipcount
 
 %-SLIDE-09 Setup
 \begin{frame}[t]{Setup}
@@ -485,33 +486,35 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-11 Aside: Popper and HARKing
-\begin{frame}[t,label=falsifiability]{Aside: Popper and HARKing}
+%-SLIDE-11 Aside: \emph{post-hoc} theory is consistent with Popper
+\begin{frame}[t,label=falsifiability]{Aside: \emph{post-hoc} theory is consistent with Popper}
     \begin{itemize}
         \item I assume theories are \blue{falsifiable} (Popper 1959)
         \begin{itemize}
-            \item $S$ is well-defined, $S \neq \{1, ..., N\}$, and does not shift over time
-            \item Popper's Marxism example: \emph{ad hoc} revisions after refutations
-                amount to changing $S$
+            \item $S \neq \{1, ..., N\}$
+            \item $S$ does not change
             \item $\istar$ is eventually re-examined with post-research data ($\mu_{\istar}$)
         \end{itemize} \medskip \pause
 
-        \item \red{\emph{Post hoc} theorizing is consistent with Popper}
+        \item Model does \red{not} nest:
         \begin{itemize}
-            \item HARKed hypotheses lack an independent test \emph{at first}; later data can refute them
-            \item Kerr (1998) calls this a failure ``at least in a narrow, temporal sense'';
-                see Rubin (2022)
+            \item Freudianism: $S = \{1, ..., N\}$
+            \item Marxism: $S$ changes after Lenin, after Mao
+            \item Finance that does not aim for post-research performance
+        \end{itemize} \medskip
+
+        \item \red{Model $\Rightarrow$ \emph{Post hoc} theorizing is consistent with Popper}
+        \begin{itemize}
+            \item Nothing in Popper's framework says that theorists should ignore data            
+            \item Key is aiming for post-research re-evaluation $\mu_{\istar}$
+
         \end{itemize} \medskip \pause
 
-        \item If either assumption fails for economics (Ankel-Peters et al. 2025)...
-        \begin{itemize}
-            \item ...theories might as well be fairy tales
-            \item Whether fairy tales are better told \emph{a priori} or \emph{post hoc}
-                is beyond scope
-        \end{itemize}
+ 
     \end{itemize}
     \vfill
-    \hfill\hyperlink{finance-falsifiability}{\beamerbutton{Editor's view of peer review}}
+    \hfill\hyperlink{kerr-harking}{\beamerbutton{Kerr 1998 and ``HARKing''}}
+    \hyperlink{finance-falsifiability}{\beamerbutton{Finance editor's view on post-research performance}}
 \end{frame}
 
 %-SLIDE-12 \emph{A priori} theorizing is the unbiased ideal
@@ -623,13 +626,14 @@
 \section{Endogenous, heterogeneous theories}
 
 %-SLIDE-17 Untitled
-\begin{frame}[noframenumbering]
+\begin{frame}
     \vfill
     \begin{center}
         {\Huge\blue{Endogenous, heterogeneous theories}}
     \end{center}
     \vfill
 \end{frame}
+\skipcount
 
 %-SLIDE-17 Add to model: heterogeneous, endogenous theories
 \begin{frame}[t]{Add to model: heterogeneous, endogenous theories}
@@ -884,13 +888,14 @@
 \section{When is post hoc theorizing optimal?}
 
 %-SLIDE-26 Untitled
-\begin{frame}[noframenumbering]
+\begin{frame}
     \vfill
     \begin{center}
         {\Huge\blue{When is \emph{post hoc} theorizing optimal?}}
     \end{center}
     \vfill
 \end{frame}
+\skipcount
 
 %-SLIDE-26 Taking Proposition 2 to simulations
 \begin{frame}[t]{Taking Proposition 2 to simulations}
@@ -1068,13 +1073,14 @@
 \backupbegin
 
 %-SLIDE-31 Untitled
-\begin{frame}[noframenumbering]
+\begin{frame}
     \vfill
     \begin{center}
         {\Huge\blue{Appendix}}
     \end{center}
     \vfill
 \end{frame}
+\skipcount
 
 %-SLIDE-31 Does finance seek falsifiable ideas?
 \begin{frame}[t,label=finance-falsifiability]{Does finance seek falsifiable ideas?}
@@ -1109,7 +1115,31 @@
     \backbutton{falsifiability}
 \end{frame}
 
-%-SLIDE-32 Proof of Proposition 2
+%-APPENDIX Kerr 1998 on HARKing
+%-SLIDE-32 Kerr (1998): HARKing $\neq$ unfalsifiable
+\begin{frame}[t,label=kerr-harking]{Kerr (1998): HARKing $\neq$ unfalsifiable}
+    \begin{itemize}
+        \item Many equate \emph{post hoc} theorizing with unfalsifiability, likely because of Kerr (1998)
+        \item Kerr's section title: \blue{``HARKed Hypotheses Fail Popper's Criterion of Disconfirmability''}
+        \item But the text under the title says:
+    \end{itemize}
+    \begin{beamercolorbox}[wd=\textwidth,sep=0.6em,rounded=true]{editor quote}
+        \footnotesize
+        \emph{[A] HARKed hypothesis fails this criterion, \textbf{at least in a narrow, temporal sense}.
+        [...] Of course, this objection may be only immediate and temporary---such a HARKed
+        hypothesis could still be falsified through other observations (e.g., a new study).} (p.~206)
+    \end{beamercolorbox}
+    \begin{itemize}
+        \item The section title is not necessarily true, by Kerr's own account
+        \item Equally reasonable: HARKed hypotheses fail Popper's criterion
+            \red{\emph{only}} in a narrow, temporal sense
+        \item In the model: the ``new study'' is the post-research re-examination $\mu_{\istar}$
+        \item Errors like this are found throughout Kerr (1998); see Rubin (2022) for a thorough critique
+    \end{itemize}
+    \backbutton{falsifiability}
+\end{frame}
+
+%-SLIDE-33 Proof of Proposition 2
 \begin{frame}[t,label=proof2]{Proof of Proposition 2}
     Let $\tilde{E}$, $\tilde{P}$ condition on $\muhat_{\istar} > h$. For $\Ical, \Ical' \in \{\Tcal, \Dcal\}$ define
     \begin{align*}
@@ -1130,7 +1160,7 @@
     \backbutton{prop2}
 \end{frame}
 
-%-SLIDE-33 Big data as sample size: $\muhat_i$ as a t-statistic
+%-SLIDE-34 Big data as sample size: $\muhat_i$ as a t-statistic
 \begin{frame}[t,label=bigJ]{Big data as sample size: $\muhat_i$ as a t-statistic}
     \begin{itemize}
         \item For each idea $i = 1, \ldots, N$, observe $J$ data points indexed by $j$:
@@ -1154,7 +1184,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-34 Big data as sample size
+%-SLIDE-35 Big data as sample size
 \begin{frame}[t]{Big data as sample size}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1186,7 +1216,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-35 Few candidate ideas: a Darwinian Learning hump
+%-SLIDE-36 Few candidate ideas: a Darwinian Learning hump
 \begin{frame}[t,label=smallN]{Few candidate ideas: a Darwinian Learning hump}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1217,7 +1247,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-36 What if $\mu$ changes post-sample?
+%-SLIDE-37 What if $\mu$ changes post-sample?
 \begin{frame}[t,label=deltamu]{What if $\mu$ changes post-sample?}
     \begin{itemize}
         \item Arbitrage (McLean-Pontiff 2016) or secular decline: in-sample $= \mu_i + \Delta\mu_i + e_i$, post-sample $= \mu_i + \Delta\mu_i$ \smallskip \pause
