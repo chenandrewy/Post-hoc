@@ -50,6 +50,16 @@ illustration_parameters <- function(n_theorist = 100e3) {
   )
 }
 
+# Number of ideas a theorist knows when they know the top (1 - q) share of n_ideas
+count_from_quantile <- function(q, n_ideas) {
+  count <- n_ideas * (1 - q)
+  # Snap only floating-point roundoff near integers before rounding up.
+  if (abs(count - round(count)) <= 8 * .Machine$double.eps * max(1, n_ideas)) {
+    count <- round(count)
+  }
+  ceiling(count)
+}
+
 # Simulate fundamentals
 simulate_fund <- function(n_ideas, n_theorist, Pr_good, mu_sig, ep_sig, qbad, qgood, h = 2, return_fund = FALSE,
                           k_good = NULL, k_bad = NULL) {
@@ -76,16 +86,8 @@ simulate_fund <- function(n_ideas, n_theorist, Pr_good, mu_sig, ep_sig, qbad, qg
   # theorists get signals depending on mu ranking and type
   setorder(fund, method, theorist, -mu)
   fund[ , mu_rank := 1:.N, by = c("method", "theorist")]
-  count_from_quantile <- function(q) {
-    count <- n_ideas * (1 - q)
-    # Snap only floating-point roundoff near integers before rounding up.
-    if (abs(count - round(count)) <= 8 * .Machine$double.eps * max(1, n_ideas)) {
-      count <- round(count)
-    }
-    ceiling(count)
-  }
-  if (is.null(k_good)) k_good <- count_from_quantile(qgood)
-  if (is.null(k_bad)) k_bad <- count_from_quantile(qbad)
+  if (is.null(k_good)) k_good <- count_from_quantile(qgood, n_ideas)
+  if (is.null(k_bad)) k_bad <- count_from_quantile(qbad, n_ideas)
   fund[type == "good", signal := 1 * (mu_rank <= k_good)]
   fund[type == "bad", signal := 1 * (mu_rank <= k_bad)]
 

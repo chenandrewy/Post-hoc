@@ -4,13 +4,19 @@
 # Big data as a large number of candidate ideas N (as opposed to many
 # observations M per idea, which is many_het_model.r's mu_sig sweep).
 #
-# Run:     Rscript Code/many_n_ideas.r   (from the repo root; ~10 min)
-# Inputs:  Code/utils.r (simulate_fund, plot_basic)
+# Run:     Rscript Code/many_n_ideas.r   (from the repo root; ~3 min)
+# Inputs:  Code/utils.r (plot_basic, illustration_parameters)
+#          Code/integrate.r (integrate_fund: numerical integration, no Monte Carlo)
 # Outputs: Results/many-n_ideas.pdf        top-1% signal, mu_sig = 1.0
 #          Results/many-n_ideas-par0.pdf   weak-signal comparison, mu_sig = 0.5
 #                                        (legacy filename; not the shared baseline)
 #          Results/many-n_ideas-fixed.pdf  good theorists know the single best idea
 #          Results/zzz-many-n_ideas.RData  convenience save
+#
+# The summaries are computed by deterministic numerical integration
+# (Code/integrate.r) rather than by simulate_fund(); Code/integrate_check.r
+# validates the integrator against the simulation. n_ap and n_ph are expected
+# publication counts, n_theorist * Pr(published).
 #
 # Two ways for theorists' insight to scale with N:
 #   (1) fraction:    good theorists know the top (1-qgood) share of ideas [paper's spec]
@@ -25,41 +31,38 @@ pdf(NULL)
 rm(list = ls())
 library(here)
 source(here("Code", "utils.r"))
+source(here("Code", "integrate.r"))
 
-seed <- 1027
-
-# Shared baseline with many_het_model.r, except n_theorist is smaller so that
-# n_theorist * n_ideas * 2 rows fit in memory at the largest N
-par0 <- illustration_parameters(n_theorist = 4000)
+# Shared baseline with many_het_model.r
+par0 <- illustration_parameters()
 
 # Multiples of 100 make the intended top-1% set an integer number of ideas.
 NGRID <- c(100, 200, 500, 1000, 2000, 5000)
 
-# %% Simulate ==============================
+# %% Integrate ==============================
 
-simulate_many_n <- function(par0, ngrid, k_good = NULL, k_bad = NULL) {
-  # sweeps n_ideas over ngrid; returns prop2 with Emu and n by method
+integrate_many_n <- function(par0, ngrid, k_good = NULL, k_bad = NULL) {
+  # sweeps n_ideas over ngrid; returns prop2 with Emu and expected n by method
   out <- lapply(ngrid, function(N) {
     print(paste0("n_ideas = ", N, ", mu_sig = ", par0$mu_sig,
       if (!is.null(k_good)) paste0(", k_good = ", k_good) else ""))
     temppar <- par0
     temppar$n_ideas <- N
-    set.seed(seed)
-    sim <- do.call(simulate_fund, c(as.list(temppar), list(k_good = k_good, k_bad = k_bad)))
-    hs <- sim$litplussum %>% filter(hurdle == "h", type == "any") %>%
+    res <- do.call(integrate_fund, c(as.list(temppar), list(k_good = k_good, k_bad = k_bad)))
+    hs <- res$litplussum %>% filter(hurdle == "h", type == "any") %>%
       select(method, n, Emu, Pr_good) %>%
       pivot_wider(names_from = method, values_from = c(n, Emu, Pr_good))
-    bind_cols(tibble(n_ideas = N), sim$prop2, hs)
+    bind_cols(tibble(n_ideas = N), res$prop2, hs)
   })
   bind_rows(out) %>% mutate(setid = row_number()) %>% select(setid, everything())
 }
 
 # (1) fraction signal: primary shared baseline and a weak-signal comparison
-frac10 <- simulate_many_n(par0, NGRID)
-frac05 <- simulate_many_n(par0 %>% mutate(mu_sig = 0.5), NGRID)
+frac10 <- integrate_many_n(par0, NGRID)
+frac05 <- integrate_many_n(par0 %>% mutate(mu_sig = 0.5), NGRID)
 
 # (2) fixed count: good theorists know the single best idea, bad know nothing
-fixed10 <- simulate_many_n(par0, NGRID, k_good = 1, k_bad = Inf)
+fixed10 <- integrate_many_n(par0, NGRID, k_good = 1, k_bad = Inf)
 
 save.image(here("Results", "zzz-many-n_ideas.RData"))
 
