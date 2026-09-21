@@ -451,13 +451,19 @@
     \begin{columns}[T]
     \begin{column}{0.45\textwidth}
         \begin{itemize}
-            \item $i$ = a stock return predictor \bigskip \pause
+            \item $\istar$ = selected stock return predictor \bigskip \pause
 
-            \item $\muhat_i$ = \purple{original-sample return} \bigskip \pause
+            \item $\muhat_{\istar}$ = \purple{original-sample return} \bigskip \pause
 
-            \item $\mu_i$ = \green{post-sample return} \bigskip \pause
+            \item $\mu_{\istar}$ = \green{post-sample return} \bigskip \pause
 
-            \item $S$ = a subset of predictors that is consistent with theory (not shown)
+            \item Unobserved:
+            \begin{itemize}
+                \item $S=$  predictors consistent w/ theory 
+                \item whether $\istar$ is selected with knowledge of $\muhat_{\istar}$
+            \end{itemize}
+            
+            
         \end{itemize}
     \end{column}
     \begin{column}{0.55\textwidth}
@@ -583,7 +589,6 @@
 
 %-SLIDE-15 Lemmas 1 and 2 in a simulation
 \begin{frame}[t]{Lemmas 1 and 2 in a simulation}
-    \hl{maybe: explore swapping y and x axes.}
     \begin{center}
         \includegraphics[width=0.78\textwidth]{simple-scatter.pdf}
     \end{center}
@@ -594,26 +599,26 @@
 \end{frame}
 
 %-SLIDE-16 Examples of Lemma 2
-\begin{frame}[t]{Examples of Lemma 2}
+\begin{frame}[t]{Examples of Lemmas 1 and 2}
     \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.56\textwidth}
-            \blue{Stock market anomalies}
+        \begin{column}{0.46\textwidth}
+            \blue{Post-hoc theorizing with stock market anomalies}: 
             \begin{itemize}
-                \item Readers: which predictor works best?
-                \item Lemma 2: research \emph{should} mine the data
+                
+                \item Lemma 1: FF1992's B/M return estimate is biased
+                \item Lemma 2: 
             \end{itemize}
 
             \vspace{0.6em}
-            \blue{AI benchmarks} (right: OpenAI Personal Finance)
+            \blue{AI benchmarks}
             \begin{itemize}
-                \item Each bar is one $\muhat_i$
-                \item Lemma 1: 82.5 overstates gpt-5.5-Pro's performance
-                \item Lemma 2: bias is unimportant, and targetting the benchmark leads to better real-world performance
+                \item Lemma 1: SWE-bench, GPQA scores are upward biased
+                \item Lemma 2: fitting 
             \end{itemize}
         \end{column}
-        \begin{column}{0.42\textwidth}
+        \begin{column}{0.52\textwidth}
             \centering
-            \includegraphics[width=\linewidth,height=0.90\textheight,keepaspectratio]{Personal-finance-benchmark-score.png}
+            \includegraphics[width=\linewidth]{Fig_DecayVsModel_NamesMeans_relabel.pdf}
         \end{column}
     \end{columns}
 \end{frame}
