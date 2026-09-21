@@ -827,6 +827,9 @@
             \end{itemize} \smallskip \pause
 
             \item Big data as sample size $J$: similar \hyperlink{bigJ}{\beamerbutton{Appendix}}
+            \smallskip
+
+            \item Small $N$: Darwinian Learning hump \hyperlink{smallN}{\beamerbutton{Appendix}}
         \end{itemize}
     \end{column}
     \end{columns}
@@ -980,6 +983,37 @@
             \begin{itemize}
                 \item Chen-Zimmermann (2020); Jensen et al. (2023)
             \end{itemize}
+        \end{itemize}
+    \end{column}
+    \end{columns}
+    \backbutton{bigN}
+\end{frame}
+
+%-SLIDE-33 Few candidate ideas: a Darwinian Learning hump
+\begin{frame}[t,label=smallN]{Few candidate ideas: a Darwinian Learning hump}
+    \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+        \centering
+        \includegraphics[height=0.80\textheight]{many-n_ideas-small.pdf}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+        \begin{itemize}
+            \item Same model, extended to $N < 100$ (good types know at least one idea)
+            \smallskip \pause
+
+            \item \red{$N = 1$}: same idea for both types $\Rightarrow$ no Darwinian Learning
+            \smallskip \pause
+
+            \item \red{$N \uparrow$ to 100}: good types' best idea improves $\Rightarrow$ Darwinian $\uparrow$
+            \smallskip \pause
+
+            \item \blue{$N > 100$}: good types know several ideas
+            \begin{itemize}
+                \item \emph{Post hoc}, good types nearly always clear $h$
+                \item $h$ no longer screens types $\Rightarrow$ Darwinian $\downarrow$, then flat
+            \end{itemize} \smallskip \pause
+
+            \item Hump: $N$ large enough to find better ideas, small enough that $h$ screens
         \end{itemize}
     \end{column}
     \end{columns}
