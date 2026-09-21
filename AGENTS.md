@@ -1,11 +1,12 @@
 # Repository Instructions
 
-- Build the slide deck with `./build-slides.sh` from any directory. Do not invoke `pdflatex` or `biber` directly.
+- Build the slide deck with `./build-slides.sh` after any edits.
 
 # Current Focus
 
 - We're working on `slides/`
 - Updating `code/`
+- Assume user modifies slides between each turn.
 
 # Git usage
 

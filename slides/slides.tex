@@ -769,7 +769,7 @@
 \begin{frame}[t]{Darwinian selection of theories}
     Force theorists to announce ideas before looking at data $\Rightarrow$ bad types can't hide behind data mining
     \pause
-    \begin{propositionblock}{Proposition 1: Darwinian Selection}
+    \begin{propositionblock}{Proposition 1 (Maher / KLS): Darwinian Selection}
         \begin{align*}
             P(G \mid \Tcal, \muhat_{\istar} > h) - P(G \mid \Dcal, \muhat_{\istar} > h) > 0
         \end{align*}
@@ -778,7 +778,7 @@
         \item Proof: Bayes rule, Lemma 3, and bad types always pick the max \emph{post hoc} \medskip \pause
         \item Formalizes ``\emph{a priori} theory provides discipline,'' ``\emph{post hoc} is too easy''
         \begin{itemize}
-            \item Key insight of Maher (1988, 1990) and KLS (1992, 1996)
+            \item The core argument for \blue{predictivism} (Maher 1988, 1990; KLS 1992, 1996)
         \end{itemize} \medskip \pause
         \item A virtue of publication bias: $\muhat_{\istar} > h$ weeds out bad theory types
     \end{itemize}
@@ -786,56 +786,80 @@
 
 %-SLIDE-22 Darwinian selection illustrated
 \begin{frame}[t]{Darwinian selection illustrated}
-    \vspace{-0.5em}
-    \begin{columns}[T]
-    \begin{column}{0.68\textwidth}
+    \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
         \centering
         \small \emph{A priori} theorizing \\
-        \includegraphics[height=0.36\textheight]{many-par0-ap.pdf} \\[-0.3em]
-        \onslide<2->{
-        \small \emph{Post hoc} theorizing \\
-        \includegraphics[height=0.36\textheight]{many-par0-ph.pdf}
-        }
+        \includegraphics[width=\textwidth]{many-par0-ap.pdf}
     \end{column}
-    \begin{column}{0.30\textwidth}
-        \footnotesize
-        $N = 100$, $\mu_i \sim N(0, 1)$, $\varepsilon_i \sim N(0,1)$, $h = 2$, $P(G) = 50\%$.
-        Bad types weight all ideas equally; good types weight the best one.
-        \medskip
-
-        \onslide<1->{\blue{\emph{A priori}}: published ideas mostly from good types}
-        \medskip
-
-        \onslide<2->{\red{\emph{Post hoc}}: bad types check far more ideas, publish more, despite lower actual quality}
-        \medskip
-
-        \onslide<3->{$\Rightarrow$ \emph{a priori} wins here (dashed lines)}
+    \begin{column}{0.50\textwidth}
+        \small
+        \begin{itemize}
+            \item \blue{\emph{A priori}}: publication selects for good types (left), leads to high actual quality (right)
+        \end{itemize}
     \end{column}
     \end{columns}
+    \pause
+    \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+        \centering
+        \small \emph{Post hoc} theorizing \\
+        \includegraphics[width=\textwidth]{many-par0-ph.pdf}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+        \small
+        \begin{itemize}
+            \item \red{\emph{Post hoc}}: bad types actually publish \emph{more} (left), actual quality worse than \emph{a priori} (right vs top right)
+        \end{itemize}
+    \end{column}
+    \end{columns}
+    \vfill
+    {\footnotesize
+    Parameters:
+    $N = 100$, $\mu_i \sim N(0, 1)$, $\varepsilon_i \sim N(0,1)$, $h = 2$, $P(G) = 50\%$.
+    Bad types weight all ideas equally; good types weight the best one.}
 \end{frame}
 
-%-SLIDE-23 Maher and KLS push further
-\begin{frame}[t]{Maher and KLS push further}
-    \hl{encrich slide. audience won't know these papers. add quotes or big picture of lit}
-    \begin{itemize}
-        \item Maher / KLS: \emph{a priori} theorizing not only selects good types...
+%-SLIDE-23 Prop 1 is the predictivist argument
+\begin{frame}[t]{Prop 1 is the predictivist argument}
+    \vspace{-0.5em}
+    \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+        \centering
+        \small \emph{A priori} theorizing \\
+        \includegraphics[width=\textwidth]{many-par0-ap.pdf} \\[-0.3em]
+        \small \emph{Post hoc} theorizing \\
+        \includegraphics[width=\textwidth]{many-par0-ph.pdf}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+        \small
         \begin{itemize}
-            \item ...the resulting hypotheses are \emph{more likely to be true}
-            \item Analogue here: $\Tcal$ implies higher $\mu_{\istar}$
-        \end{itemize} \medskip \pause
+            \item Prop 1 is about the \blue{left panels}: \emph{a priori} selects good types
+            \smallskip \pause
 
-        \item \red{Not necessarily}
-        \begin{itemize}
-            \item Research wants good ideas, not just good theory types
-            \item Maher / KLS assume theorists don't learn from data
+            \item \blue{Predictivism}: \emph{a priori} theories are more likely to be true
+            \begin{itemize}
+                \item About the \blue{right panels}: $\Tcal \Rightarrow$ higher $\mu_{\istar}$
+                \item Maher (1988, 1990), KLS (1992, 1996): left $\Rightarrow$ right
+            \end{itemize}
+            \smallskip \pause
+
+            \item \red{Howson--Franklin (1991)}: this step is an error; seeing data can improve ideas
+            \begin{itemize}
+                \item Maher (1993) disagrees; debate stalls
+            \end{itemize}
+            \smallskip \pause
+
+            \item \blue{This model}: left $\Rightarrow$ right only if theorists don't learn from data (Prop 2, next)
         \end{itemize}
-    \end{itemize}
+    \end{column}
+    \end{columns}
 \end{frame}
 
 %-SLIDE-24 Optimal \emph{post hoc} theory
 \begin{frame}[t,label=prop2]{Optimal \emph{post hoc} theory}
     \hl{manually revisit. can we make this cleaner? this is the key result}
-    \begin{propositionblock}{Proposition 2: Optimal Post Hoc Theory}
+    \begin{propositionblock}{Proposition 2 (this paper): Optimal Post Hoc Theory}
         \begin{align*}
             E(\mu_{\istar} \mid \Dcal, \muhat_{\istar} > h) > E(\mu_{\istar} \mid \Tcal, \muhat_{\istar} > h)
             \quad \text{iff} \quad
@@ -863,13 +887,14 @@
         \begin{itemize}
             \item Ultimate effect of Darwinian selection (Prop 1)
             \item Only matters to the extent $G$ types find higher $\mu_{\istar}$ than $B$ types
+            \item Maher / KLS's mechanism
         \end{itemize} \medskip \pause
 
         \item \green{Statistical Learning}
         \begin{itemize}
             \item How $\mu_{\istar}$ improves when theorists see data ($\Dcal$)
             \item Like a Bayesian updating on new evidence
-            \item Ruled out by assumption in Maher / KLS
+            \item Howson--Franklin's intuition; ruled out by assumption in Maher / KLS
         \end{itemize} \medskip \pause
 
         \item \blue{No hard and fast rule}
