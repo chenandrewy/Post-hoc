@@ -4,7 +4,7 @@
 # Big data as a large number of candidate ideas N (as opposed to many
 # observations M per idea, which is many_het_model.r's mu_sig sweep).
 #
-# Run:     Rscript Code/many_n_ideas.r   (from the repo root; ~3 min)
+# Run:     Rscript Code/many_n_ideas.r   (from the repo root; ~30 s)
 # Inputs:  Code/helpers/setup.r, simulate.r (illustration_parameters), plot.r (plot_basic),
 #          integrate.r (integrate_fund: numerical integration, no Monte Carlo)
 # Outputs: Results/many-n_ideas.pdf        top-1% signal, mu_sig = 1.0

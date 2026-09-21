@@ -20,7 +20,9 @@
 # probabilities only after pooling.
 
 # = Integration settings =
-INT_TOL <- list(rel.tol = 1e-8, abs.tol = 1e-12, subdivisions = 200L)
+# rel.tol = 1e-4 reproduces 1e-8 results to ~7 digits at a fifth of the cost;
+# tests/test_integrate.r tightens these before checking identities.
+INT_TOL <- list(rel.tol = 1e-4, abs.tol = 1e-8, subdivisions = 200L)
 
 int1 <- function(f, lower, upper) {
   # thin wrapper: integrate() with the shared tolerances, value only

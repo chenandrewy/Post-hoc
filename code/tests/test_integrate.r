@@ -21,6 +21,7 @@ options(width = 200)
 
 par0 <- illustration_parameters(n_theorist = 4000)
 TOL <- 1e-6
+INT_TOL <- list(rel.tol = 1e-8, abs.tol = 1e-12, subdivisions = 200L) # tight, for identities
 
 check <- function(label, x, y = 0, tol = TOL) {
   err <- max(abs(x - y))
