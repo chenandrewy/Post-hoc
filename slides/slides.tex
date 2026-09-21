@@ -486,63 +486,35 @@
 \end{frame}
 
 %-SLIDE-11 Aside: Popper and HARKing
-\begin{frame}[t]{Aside: Popper and HARKing}
-    \hl{improve all around. unify with next slide}
+\begin{frame}[t,label=falsifiability]{Aside: Popper and HARKing}
     \begin{itemize}
         \item I assume theories are \blue{falsifiable} (Popper 1959)
         \begin{itemize}
-            \item $S$ is well-defined, $S \neq \{1, ..., N\}$
-            \item $\istar$ eventually re-examined with post-research data ($\mu_{\istar}$)
+            \item $S$ is well-defined, $S \neq \{1, ..., N\}$, and does not shift over time
+            \item Popper's Marxism example: \emph{ad hoc} revisions after refutations
+                amount to changing $S$
+            \item $\istar$ is eventually re-examined with post-research data ($\mu_{\istar}$)
         \end{itemize} \medskip \pause
 
-        \item \red{\emph{Post hoc} theorizing is entirely consistent with Popper}
+        \item \red{\emph{Post hoc} theorizing is consistent with Popper}
         \begin{itemize}
-            \item Kerr (1998): ``HARKed Hypotheses Fail Popper's Criterion'' (section title)
-            \item ...``at least in a narrow, temporal sense'' (text below the title)
-            \item See Rubin (2022) for a thorough critique
+            \item HARKed hypotheses lack an independent test \emph{at first}; later data can refute them
+            \item Kerr (1998) calls this a failure ``at least in a narrow, temporal sense'';
+                see Rubin (2022)
         \end{itemize} \medskip \pause
 
-        \item If economic theories are \emph{not} falsifiable (Ankel-Peters et al. 2025)...
+        \item If either assumption fails for economics (Ankel-Peters et al. 2025)...
         \begin{itemize}
-            \item ...they might as well be fairy tales
-            \item Whether fairy tales are better told \emph{a priori} or \emph{post hoc} is beyond scope
+            \item ...theories might as well be fairy tales
+            \item Whether fairy tales are better told \emph{a priori} or \emph{post hoc}
+                is beyond scope
         \end{itemize}
     \end{itemize}
+    \vfill
+    \hfill\hyperlink{finance-falsifiability}{\beamerbutton{Editor's view of peer review}}
 \end{frame}
 
-%-SLIDE-12 Does finance seek falsifiable ideas?
-\begin{frame}[t]{Does finance seek falsifiable ideas?}
-    \vspace{-0.25em}
-    \blue{\faQuoteLeft\ An editor's view of peer review}
-    \vspace{0.35em}
-
-    \begin{beamercolorbox}[wd=\textwidth,sep=0.75em,rounded=true]{editor quote}
-        \footnotesize
-        \emph{The paper's title implies that the goal is to explore the peer-review
-        research process, and the paper seems to interpret the results as impugning
-        the quality of the process. In my view, the goal of peer review is:}
-
-        \vspace{0.3em}
-        \begin{enumerate}
-            \setlength{\itemsep}{0.25em}
-            \item[(i)] to evaluate whether a proposed predictor is economically reasonable;
-            \item[(ii)] to make sure that the empirical tests are rigorous and well-documented;
-            \item[(iii)] to evaluate whether the pattern is sufficiently strong and pervasive
-                in the cross section to be interesting (and the results are not redundant
-                relative to prior work);
-            \item[(iv)] to make sure that there is an interesting, plausible story for the
-                results; and
-            \item[(v)] to make sure the paper doesn't have obvious errors or draw obviously
-                incorrect inferences.
-        \end{enumerate}
-    \end{beamercolorbox}
-
-    \vspace{0.4em}
-    \centering
-    \red{Notably absent: whether the proposed explanation is falsifiable.}
-\end{frame}
-
-%-SLIDE-13 \emph{A priori} theorizing is the unbiased ideal
+%-SLIDE-12 \emph{A priori} theorizing is the unbiased ideal
 \begin{frame}[t]{\emph{A priori} theorizing is the unbiased ideal}
     \emph{A priori}: $i \sim \mathrm{Unif}(S)$, i.e., randomly selected from $S$
     \begin{align*}
@@ -561,7 +533,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-14 In practice, \emph{post hoc} theorizing is optimal
+%-SLIDE-13 In practice, \emph{post hoc} theorizing is optimal
 \begin{frame}[t]{In practice, \emph{post hoc} theorizing is optimal}
     \begin{itemize}
         \item Ideal world: estimate every idea \emph{a priori}, eventually find the best \pause
@@ -581,7 +553,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-15 Lemmas 1 and 2 in a simulation
+%-SLIDE-14 Lemmas 1 and 2 in a simulation
 \begin{frame}[t]{Lemmas 1 and 2 in a simulation}
     \begin{center}
         \includegraphics[width=0.78\textwidth]{simple-scatter.pdf}
@@ -592,7 +564,7 @@
     \blue{Dots closer to 45 degree line (unbiased)}, \red{stars further right (better ideas)}.
 \end{frame}
 
-%-SLIDE-16 Examples of Lemma 2
+%-SLIDE-15 Examples of Lemma 2 (\emph{Post hoc} finds better ideas)
 \begin{frame}[t]{Examples of Lemma 2 (\emph{Post hoc} finds better ideas)}
     \begin{columns}[T,onlytextwidth]
         \begin{column}{0.56\textwidth}
@@ -617,7 +589,7 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-17 An irrelevance result
+%-SLIDE-16 An irrelevance result
 \begin{frame}[t]{An irrelevance result}
     \begin{itemize}
         \item The Fisherian ideal is impossible: \blue{readers have limited attention}
@@ -650,7 +622,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Endogenous, heterogeneous theories}
 
-%-SLIDE-18 Untitled
+%-SLIDE-17 Untitled
 \begin{frame}[noframenumbering]
     \vfill
     \begin{center}
@@ -659,7 +631,7 @@
     \vfill
 \end{frame}
 
-%-SLIDE-18 Add to model: heterogeneous, endogenous theories
+%-SLIDE-17 Add to model: heterogeneous, endogenous theories
 \begin{frame}[t]{Add to model: heterogeneous, endogenous theories}
     \begin{itemize}
         \item \blue{Theory type} $\theta \in \{G, B\}$ (unknown): good or bad \medskip
@@ -695,7 +667,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-19 Good theories and Bad theories
+%-SLIDE-18 Good theories and Bad theories
 \begin{frame}[t]{Good theories and Bad theories}
     \begin{itemize}
         \item Purposefully simple assumptions \medskip 
@@ -721,7 +693,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-20 Heterogeneous theories $\Rightarrow$ heterogeneous measured quality
+%-SLIDE-19 Heterogeneous theories $\Rightarrow$ heterogeneous measured quality
 \begin{frame}[t]{Heterogeneous theories $\Rightarrow$ heterogeneous measured quality}
     \begin{propositionblock}{Lemma 3: heterogeneous measured quality}
         \begin{align*}
@@ -743,7 +715,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-21 Reframing CLZ: a forced \emph{a priori} experiment
+%-SLIDE-20 Reframing CLZ: a forced \emph{a priori} experiment
 \begin{frame}[t]{Reframing CLZ: a forced \emph{a priori} experiment}
     \begin{columns}[T]
     \begin{column}{0.52\textwidth}
@@ -789,7 +761,7 @@
     \end{center}
 \end{frame}
 
-%-SLIDE-22 Darwinian selection of theories
+%-SLIDE-21 Darwinian selection of theories
 \begin{frame}[t]{Darwinian selection of theories}
     Force theorists to announce ideas before looking at data $\Rightarrow$ bad types can't hide behind data mining
     \pause
@@ -808,7 +780,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-23 Darwinian selection illustrated
+%-SLIDE-22 Darwinian selection illustrated
 \begin{frame}[t]{Darwinian selection illustrated}
     \vspace{-0.5em}
     \begin{columns}[T]
@@ -838,7 +810,7 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-24 Maher and KLS push further
+%-SLIDE-23 Maher and KLS push further
 \begin{frame}[t]{Maher and KLS push further}
     \hl{encrich slide. audience won't know these papers. add quotes or big picture of lit}
     \begin{itemize}
@@ -856,7 +828,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-25 Optimal \emph{post hoc} theory
+%-SLIDE-24 Optimal \emph{post hoc} theory
 \begin{frame}[t,label=prop2]{Optimal \emph{post hoc} theory}
     \hl{manually revisit. can we make this cleaner? this is the key result}
     \begin{propositionblock}{Proposition 2: Optimal Post Hoc Theory}
@@ -880,7 +852,7 @@
     \hyperlink{proof2}{\beamerbutton{Proof}}
 \end{frame}
 
-%-SLIDE-26 Two effects
+%-SLIDE-25 Two effects
 \begin{frame}[t]{Two effects}
     \begin{itemize}
         \item \red{Darwinian Learning}
@@ -911,7 +883,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{When is post hoc theorizing optimal?}
 
-%-SLIDE-27 Untitled
+%-SLIDE-26 Untitled
 \begin{frame}[noframenumbering]
     \vfill
     \begin{center}
@@ -920,7 +892,7 @@
     \vfill
 \end{frame}
 
-%-SLIDE-27 Taking Proposition 2 to simulations
+%-SLIDE-26 Taking Proposition 2 to simulations
 \begin{frame}[t]{Taking Proposition 2 to simulations}
     \begin{itemize}
         \item Prop 2: \emph{post hoc} optimal iff \green{Statistical Learning} $>$ \red{Darwinian Learning}
@@ -948,7 +920,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-28 Heterogeneity of theories
+%-SLIDE-27 Heterogeneity of theories
 \begin{frame}[t]{Heterogeneity of theories}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -979,7 +951,7 @@
 \end{frame}
 
 \skipcount
-%-SLIDE-28 Big data: many candidate ideas
+%-SLIDE-27 Big data: many candidate ideas
 \begin{frame}[t,label=bigN]{Big data: many candidate ideas}
 
     \begin{columns}[T]
@@ -1015,7 +987,7 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-29 Optimal theorizing in modern economics
+%-SLIDE-28 Optimal theorizing in modern economics
 \begin{frame}[t]{Optimal theorizing in modern economics}
     \hl{manually revisit. how can we make this argument more cleanly?}
     \begin{itemize}
@@ -1049,7 +1021,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusion}
 
-%-SLIDE-30 Conclusion
+%-SLIDE-29 Conclusion
 \begin{frame}[t]{Conclusion}
     \begin{itemize}
         \item Distrust of \emph{post hoc} theory is largely a relic of idealized, pre-modern statistics
@@ -1084,7 +1056,7 @@
     barnes1996discussion, efron2012large, Popper1959, rubin2022costs,
     ankel2025economics, sullivan1999data, harvey2016and, klamer2002attention,
     hempel1966philosophy, lakatos1970methodology, novy2025ai, barnes2008paradox}
-%-SLIDE-31 References
+%-SLIDE-30 References
 \begin{frame}[allowframebreaks]{References}
     \printbibliography[heading=none]
 \end{frame}
@@ -1095,13 +1067,46 @@
 \appendix
 \backupbegin
 
-%-SLIDE-32 Untitled
+%-SLIDE-31 Untitled
 \begin{frame}[noframenumbering]
     \vfill
     \begin{center}
         {\Huge\blue{Appendix}}
     \end{center}
     \vfill
+\end{frame}
+
+%-SLIDE-31 Does finance seek falsifiable ideas?
+\begin{frame}[t,label=finance-falsifiability]{Does finance seek falsifiable ideas?}
+    \vspace{-0.25em}
+    \blue{\faQuoteLeft\ An editor's view of peer review}
+    \vspace{0.35em}
+
+    \begin{beamercolorbox}[wd=\textwidth,sep=0.75em,rounded=true]{editor quote}
+        \footnotesize
+        \emph{The paper's title implies that the goal is to explore the peer-review
+        research process, and the paper seems to interpret the results as impugning
+        the quality of the process. In my view, the goal of peer review is:}
+
+        \vspace{0.3em}
+        \begin{enumerate}
+            \setlength{\itemsep}{0.25em}
+            \item[(i)] to evaluate whether a proposed predictor is economically reasonable;
+            \item[(ii)] to make sure that the empirical tests are rigorous and well-documented;
+            \item[(iii)] to evaluate whether the pattern is sufficiently strong and pervasive
+                in the cross section to be interesting (and the results are not redundant
+                relative to prior work);
+            \item[(iv)] to make sure that there is an interesting, plausible story for the
+                results; and
+            \item[(v)] to make sure the paper doesn't have obvious errors or draw obviously
+                incorrect inferences.
+        \end{enumerate}
+    \end{beamercolorbox}
+
+    \vspace{0.4em}
+    \centering
+    \red{Notably absent: whether the proposed explanation is falsifiable.}
+    \backbutton{falsifiability}
 \end{frame}
 
 %-SLIDE-32 Proof of Proposition 2
