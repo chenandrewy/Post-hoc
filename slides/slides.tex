@@ -18,6 +18,8 @@
 \documentclass[xcolor=dvipsnames, onlymath, aspectratio=169, handout]{beamer}
 \fi
 
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}                        % Latin Modern: has sans bold-italic, so \emph survives inside \blue{}
 \usepackage{subfig}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -237,7 +239,7 @@
 
             \item \red{Data-mined}: $\approx 50\%$ survives too 
             \begin{itemize}
-                \item [] Chen/Lopez-Lira/Zimmermann (2024)
+                \item [] Chen-Lopez'-Zimm' 2024
             \end{itemize}
             \medskip \pause
 
@@ -259,21 +261,23 @@
 %-SLIDE-03 Equilibrium theory does not seem to help
 \begin{frame}[t]{Equilibrium theory does not seem to help}
     \begin{columns}[T]
-    \begin{column}{0.45\textwidth}
+    \begin{column}{0.46\textwidth}
         \begin{itemize}
-            \item Most publications lack an equilibrium theory
+            \item Most pubs have little theory
             \begin{itemize}
                 \item e.g Fama--French 1992 (BMdec) is largely empirical
-            \end{itemize}
+            \end{itemize} \smallskip
 
-            \item Pubs with quantitiative equilibrium models do not produce higher post-sample returns, however
+            \item Theory $\not\Rightarrow$  higher post-sample returns
             \begin{itemize}
-                \item e.g. Eisfeldt--Papanikolaou's 2013 (OrgCap)
+                \item More structure $\approx$ lower post-sample returns
+                \item Quantitative dynamic equilibrium models $\approx$ lowest returns
+                \item [] e.g. Eisfeldt--Papanikolaou's 2013 model of organizational capital risk (OrgCap)
             \end{itemize}
 
         \end{itemize}
     \end{column}
-    \begin{column}{0.55\textwidth}
+    \begin{column}{0.54\textwidth}
         \centering
         \onslide<2->{
         \ifanimate
@@ -292,14 +296,14 @@
     \begin{columns}[T]
     \begin{column}{0.45\textwidth}
         \begin{itemize}
-            \item Representative response from seminar audience
+            \item Representative seminar comment
             \begin{itemize}
-                \item ``Only the CAPM is a real theory. The others were made after looking at the data''
-            \end{itemize}
-
+                \item ``\emph{Only the CAPM is a real theory. The others were made after looking at the data}''
+            \end{itemize} \medskip
+        
             \item But does the order of theory and empirics matter?
             \begin{itemize}
-                \item The model in Chen/Lopez-Lira/Zimmermann 2024 implies it does not
+                \item The model in Chen-Lopez'-Zimm' (2024) implies it does not
             \end{itemize}
 
         \end{itemize}
@@ -318,75 +322,77 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-05 A paradox
-\begin{frame}[t]{A paradox}
-    \hl{unify with previous slides intro slides}
-    \begin{itemize}
-        \item \blue{\emph{Post hoc} theories are viewed with suspicion}
+
+%-SLIDE-05 Is this because the data are examined first?
+\begin{frame}[t]{Is this because the data are examined first?}
+    \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
         \begin{itemize}
-            \item ``HARKing'' (Kerr 1998); Harvey's (2017) AFA presidential address
-            \item Pre-analysis plans, pre-registration
+        \item Widespread view in finance: \emph{Post hoc} theories are suspicious
+        \begin{itemize}
+            \item Harvey 2017
+            \item Kerr 1998 (``HARKing'')
         \end{itemize} \medskip \pause
 
-        \item \blue{Yet some of the most successful theories were formed \emph{post hoc}}
+        \item \blue{Yet some of the most successful theories are \emph{post hoc}}
         \begin{itemize}
-            \item Gravity, quantum mechanics
-            \item Newton: \emph{``whatever is not deduced from the phenomena...
-                    ...[has] no place in experimental philosophy''}
+            \item Newtonian gravity
+            \item Quantum mechanics
         \end{itemize} \medskip \pause
 
         \item \red{Philosophers have debated this for centuries} (Barnes 2022)
         \begin{itemize}
-            \item Leibniz (1678), Newton (1726), Keynes (1921), ...
+            \item Leibniz 1678, Newton 1726, Keynes 1921, ...
         \end{itemize}
-    \end{itemize}
+
+        \end{itemize}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Fig_DecayVsModel_NamesMeans_relabel.pdf}%
+    \end{column}
+    \end{columns}
 \end{frame}
+
 
 %-SLIDE-06 This paper: a Bayesian model of the paradox
 \begin{frame}[t]{This paper: a Bayesian model of the paradox}
-    \hl{unify with previous slides intro slides}    
     \begin{itemize}
         \item If the goal is \blue{unbiased estimates}: \emph{a priori} theory is optimal
         \begin{itemize}
-            \item ``100 years of unbiasedness'' (Efron 2001) $\Rightarrow$ no wonder we're suspicious
+            \item Statistics was obsessed with unbiasedness (Efron 2001) $\Rightarrow$ no wonder we're suspicious
         \end{itemize} \medskip \pause
 
-        \item If the goal is \blue{a good idea} (investment strategy, health intervention, a model...):
+        \item If the goal is \blue{a powerful idea}:
         \begin{itemize}
             \item Optimal method trades off two effects
             \item \red{Darwinian Learning}: \emph{a priori} theorizing weeds out bad theories
             \item \green{Statistical Learning}: theorists improve ideas after looking at data
         \end{itemize} \medskip \pause
 
-        \item \blue{Modern era}: mature theory, enormous datasets
+        \item \blue{Conjecture}: the modern era of mature theory, enormous datasets
         \begin{itemize}
-            \item Darwinian Learning has run its course, Statistical Learning is huge
-            \item $\Rightarrow$ \emph{post hoc} theorizing is typically optimal
+            \item [$\Rightarrow$] \emph{post hoc} theorizing is typically optimal
         \end{itemize}
     \end{itemize}
 \end{frame}
 
 %-SLIDE-07 Related literature
 \begin{frame}[t]{Related literature}
-    \hl{consider: explaning more of the philsophy lit, including Keynes. unify with prev slides}
     \begin{itemize}
-        \item \blue{Publication bias models}
+        \item \blue{Stats/Metrics: Publication bias models}
         \begin{itemize}
             \item Hedges (1984); Andrews-Kasy (2019); Chen-Zimmermann (2020); Jensen et al. (2023); Kasy (2024)
             \item Unclear whether \emph{post hoc} theory is harmful (an irrelevance result)
+            \item \blue{This paper: connect to philosophy lit, explain harm}
         \end{itemize} \medskip \pause
 
-        \item \blue{Philosophy: ``predictivism vs accommodation''}
+        \item \blue{Philosophy: formalize why post hoc is harmful}
         \begin{itemize}
-            \item Maher (1988, 1990); Kahn, Landsburg, Stockman (1992, 1996)
-            \item Heterogeneous theories $\Rightarrow$ selection effect $\Rightarrow$ \emph{a priori} optimal
+            \item Maher (1988, 1990); Kahn--Landsburg--Stockman (1992, BJPS; 1996, JET)
             \item ``the closest thing to an illuminating account of predictivism'' (Barnes 1996)
-        \end{itemize} \medskip \pause
-
-        \item \blue{This paper}
-        \begin{itemize}
-            \item Generalize Maher / KLS to allow Statistical Learning
-            \item Connect to publication bias and large-scale inference (Efron 2012)
+            \item \emph{Debate: Howson--Franklin (1991) critique; Maher (1993) reply}
+            \item \blue{This paper: reconcile debate, show when post hoc is net positive}
         \end{itemize}
     \end{itemize}
 \end{frame}
@@ -560,7 +566,7 @@
             \item Time-constrained readers just want to know what will work best
             \item Lemma 2: researchers \emph{should} mine the data, report what worked best
             \item Reverse of conventional wisdom (Sullivan et al. 1999; Harvey et al. 2016)
-            \item In line with practice, and it performs well (Chen-Lopez-Lira-Zimmermann 2024)
+            \item In line with practice, and it performs well (Chen-Lopez'-Zimm' 2024)
         \end{itemize} \medskip \pause
 
         \item \blue{Large language models}
@@ -644,14 +650,14 @@
         \end{align*}
     \end{propositionblock} \pause
     \begin{itemize}
-        \item A way to think about Chen-Lopez-Lira-Zimmermann (2024) ``peer review vs data mining''
+        \item A way to think about Chen-Lopez'-Zimm' (2024) ``peer review vs data mining''
         \begin{itemize}
             \item Post-publication returns $= \muhat_{\istar}$; nobody saw them $\Rightarrow$ $\Tcal$ for both
             \item Peer-reviewed ideas: $\istar \mid \theta, \Tcal$ \quad (don't know $\theta$)
             \item Data-mined ideas: $\istar \mid B, \Tcal$ \quad (anyone can add text; Novy-Marx-Velikov 2025)
         \end{itemize} \medskip \pause
 
-        \item CLZ is a test of whether $G$ theory types exist
+        \item Chen-Lopez'-Zimm' (2024) is a test of whether $G$ theory types exist
         \begin{itemize}
             \item Published strategies fail to outperform $\Rightarrow$ \red{$G$ theories are rare}
         \end{itemize}
