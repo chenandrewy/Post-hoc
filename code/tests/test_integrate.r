@@ -10,6 +10,8 @@
 #          standard errors so that differences can be judged. The standard
 #          errors come from a handful of seeds, so they are rough; a few |z| > 3
 #          is expected and the differences should still be tiny in levels.
+#          Section 3 checks that the histogram integrator's bin probabilities
+#          add up to type_moments() and track a simulated histogram.
 
 pdf(NULL)
 rm(list = ls())
@@ -118,5 +120,36 @@ z <- out %>%
 cat("\nz-scores (integration - simulation mean) / simulation se:\n")
 print(z %>% summarize(max_abs_z = max(abs(z), na.rm = TRUE), share_within_3 = mean(abs(z) < 3, na.rm = TRUE)))
 print(z %>% arrange(desc(abs(z))) %>% head(10) %>% mutate(across(where(is.numeric), ~ signif(.x, 4))))
+
+# %% 3. Histogram integrator ==============================
+# type_hist works on fixed grids, so its totals should match type_moments to
+# roughly the grid resolution (1e-4), not to the integrate() tolerance.
+HIST_TOL <- 1e-3
+for (k in c(1, 10, 100)) for (mu_sig in c(0.5, 1)) {
+  th <- type_hist(100, k, mu_sig, par0$ep_sig, par0$h, muhat_binwidth = 0.25, mu_binwidth = 0.1)
+  tm <- type_moments(100, k, mu_sig, par0$ep_sig, par0$h)
+  tot <- th %>% group_by(method, var) %>% summarize(P = sum(prob), M = sum(mid * prob), .groups = "drop")
+  lab <- sprintf("(k = %d, mu_sig = %.1f)", k, mu_sig)
+  check(paste("hist: muhat bins sum to one", lab), tot$P[tot$var == "muhat_all"], 1, HIST_TOL)
+  check(paste("hist: published mass = P", lab), tot$P[tot$var == "mu_pub"], tm$P, HIST_TOL)
+  check(paste("hist: binned E[mu 1{pub}] = M", lab), tot$M[tot$var == "mu_pub"], tm$M, HIST_TOL)
+}
+
+# bin-by-bin against one large simulation at the baseline
+par_hist <- illustration_parameters(n_theorist = 100e3)
+set.seed(1027)
+simh <- do.call(simulate_fund, as.list(par_hist))
+inth <- do.call(integrate_hist, as.list(par_hist))
+edge <- seq(-8, 8, 0.25)
+sim_bins <- simh$litplus %>%
+  mutate(mid = as.numeric(as.character(cut(muhat, edge, labels = (edge[-1] + edge[-length(edge)]) / 2)))) %>%
+  count(method, type, mid) %>%
+  group_by(method) %>% mutate(pct_sim = 100 * n / sum(n)) %>% ungroup()
+hist_cmp <- inth %>% filter(var == "muhat_all") %>% mutate(mid = round(mid, 6)) %>%
+  inner_join(sim_bins %>% mutate(mid = round(mid, 6)), by = c("method", "type", "mid"))
+cat(sprintf("\nmuhat histogram, %d bins with simulated mass: max |pct_int - pct_sim| = %.3f pct points\n",
+  nrow(hist_cmp), max(abs(hist_cmp$pct - hist_cmp$pct_sim))))
+# 100k draws => binomial se of a 5% bin is about 0.07 pct points
+check("hist: muhat bins within 0.5 pct points of simulation", hist_cmp$pct, hist_cmp$pct_sim, 0.5)
 
 print("test_integrate.r complete")

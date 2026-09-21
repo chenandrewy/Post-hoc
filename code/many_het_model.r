@@ -1,11 +1,14 @@
 # %% Setup ==============================================
 
 # Andrew 2025 05
-# Run: Rscript Code/many_het_model.r (from the repo root; several minutes)
-# Inputs: Code/helpers/{setup,simulate,plot}.r, including the shared illustration_parameters baseline.
+# Run: Rscript Code/many_het_model.r (from the repo root; ~1 min)
+# Inputs: Code/helpers/{setup,simulate,plot,integrate}.r, including the shared
+#         illustration_parameters baseline (simulate.r) and integrate_fund /
+#         integrate_hist (integrate.r: numerical integration, no Monte Carlo).
 # Outputs: Results/many-par0-{ap,ph}.pdf, many-qgood.pdf, many-mu_sig.pdf,
 #          many-sd_muhat.pdf, and zzz-many-het.RData.
 # The large-M sweep is the sample-size companion to the primary large-N demo.
+# n_ap and n_ph are expected publication counts, n_theorist * Pr(published).
 
 pdf(NULL)
 rm(list = ls())
@@ -14,109 +17,61 @@ library(here)
 source(here("Code", "helpers", "setup.r"))
 source(here("Code", "helpers", "simulate.r"))
 source(here("Code", "helpers", "plot.r"))
+source(here("Code", "helpers", "integrate.r"))
 
-seed <- 1027
-
-# Same economic baseline as many_n_ideas.r; more draws for smooth histograms.
+# Same economic baseline as many_n_ideas.r.
 par0 <- illustration_parameters()
 
-# manysim settings
-NSIM_PER_XVAR <- 20
-QGOOD_N_FACTOR <- 1
+# number of points in each comparative-statics sweep
+NPTS_PER_XVAR <- 20
 
-# %% Simulate par0 ==============================
+# %% Integrate par0 ==============================
 # par0 forms the baseline for the many other settings
 
-# simulate fundamentals and get litplus and litplussum
-set.seed(seed)
-sim <- do.call(simulate_fund, as.list(par0) %>% c(return_fund = FALSE))
+# Proposition 2 summaries and histogram bin probabilities at the baseline
+base <- do.call(integrate_fund, as.list(par0))
+basehist <- do.call(integrate_hist, as.list(par0) %>% c(muhat_binwidth = 0.25, mu_binwidth = 0.1))
 
-# %% Simulate many  ====================
+# %% Integrate many  ====================
 
-simulate_many <- function(par0, xname, xval) {
+integrate_many <- function(par0, xname, xval) {
   # starts with parameters in par0
   # changes xname to each value in xval
-  # outputs litplussum and prop2
+  # outputs prop2 with Emu and expected n by method
 
-  # simulate for each set
-  litplussum_list <- list()
-  prop2_list <- list()
-
-  # Start timing
-  start_time <- Sys.time()
-
-  for (i in seq_along(xval)) {
-    # Calculate elapsed time and estimate remaining time
-    elapsed_time <- as.numeric(difftime(Sys.time(), start_time, units = "mins"))
-    avg_time_per_iter <- elapsed_time / (i - 1)
-    remaining_time <- avg_time_per_iter * (length(xval) - i)
-
-    print(paste0(
-      "iteration: ", i, " of ", length(xval), ", ", xname,
-      " = ", round(xval[i], 2),
-      " (Est. remaining: ", round(remaining_time, 1), " mins)"
-    ))
-
-    # Add parameters from manyset
+  out <- lapply(seq_along(xval), function(i) {
+    print(paste0("iteration: ", i, " of ", length(xval), ", ", xname, " = ", round(xval[i], 2)))
     temppar <- par0
     temppar[1, xname] <- xval[i]
+    res <- do.call(integrate_fund, as.list(temppar))
+    hs <- res$litplussum %>% filter(hurdle == "h", type == "any") %>%
+      select(method, n, Emu) %>%
+      pivot_wider(names_from = method, values_from = c(n, Emu))
+    bind_cols(tibble(setid = i, !!xname := xval[i]), res$prop2, hs)
+  })
+  bind_rows(out)
+} # end of integrate_many
 
-    # Call simulate_fund with all parameters
-    set.seed(seed)
-    sim <- do.call(simulate_fund, as.list(temppar))
+# %% Define Prop2 Settings and Integrate ==========================
 
-    litplussum_list[[i]] <- sim$litplussum %>% mutate(setid = i)
-    prop2_list[[i]] <- sim$prop2 %>% mutate(setid = i)
-  } # end for i
-
-  # = Combine and clean =
-  litplussum <- bind_rows(litplussum_list)
-  prop2 <- bind_rows(prop2_list)
-
-  # add parameters to prop2 and litplussum
-  prop2 <- prop2 %>%
-    mutate(!!xname := xval[setid]) %>%
-    select(setid, !!xname, everything())
-  litplussum <- litplussum %>%
-    mutate(!!xname := xval[setid]) %>%
-    select(setid, !!xname, everything())
-
-  # add a few items to prop2
-  prop2 <- prop2 %>%
-    left_join(
-      litplussum %>% filter(hurdle == "h", type == "any") %>%
-        select(setid, method, n, Emu) %>%
-        pivot_wider(names_from = method, values_from = c(n, Emu)),
-      by = "setid"
-    )
-
-  return(list(litplussum = litplussum, prop2 = prop2))
-} # end of simulate_many
-
-# %% Define Prop2 Settings and Simulate ==========================
-
-# = Simulate many mu_sig (large M, holding N and theory fixed) =
+# = many mu_sig (large M, holding N and theory fixed) =
 # mu_sig / par0$mu_sig = sqrt(M / M0); the sweep covers M / M0 from 1 to 60.
 
 many1set <- list(
   xname = "mu_sig",
-  xval = seq(par0$mu_sig, sqrt(60) * par0$mu_sig, length.out = NSIM_PER_XVAR)
+  xval = seq(par0$mu_sig, sqrt(60) * par0$mu_sig, length.out = NPTS_PER_XVAR)
 )
 
-many1out <- simulate_many(par0, many1set$xname, many1set$xval)
+many1dat <- integrate_many(par0, many1set$xname, many1set$xval)
 
-# = Simulate many qgood =
-
-# increase n_theorist for qgood (it's noiser if it's small)
-temppar <- par0
-temppar$n_theorist = par0$n_theorist * QGOOD_N_FACTOR
+# = many qgood =
 
 many2set <- list(
   xname = "qgood",
-  xval = seq(temppar$qbad, temppar$qgood, length.out = NSIM_PER_XVAR)
+  xval = seq(par0$qbad, par0$qgood, length.out = NPTS_PER_XVAR)
 )
 
-many2out <- simulate_many(temppar, many2set$xname, many2set$xval)
+many2dat <- integrate_many(par0, many2set$xname, many2set$xval)
 
 # %% Convenience Save ==============================
 
@@ -130,38 +85,6 @@ load(here("Results", "zzz-many-het.RData"))
 # outputs many-par0-ap.pdf and many-par0-ph.pdf
 # histgrams that illustrate darwinian selection
 
-# Helper function to create histogram data
-create_histogram_data <- function(data, varname, binwidth = 0.5) {
-  # get bins
-  binlimit <- data %>%
-    pull(get(varname)) %>%
-    range()
-  binlimit[1] <- floor(binlimit[1] / binwidth) * binwidth
-  binlimit[2] <- ceiling(binlimit[2] / binwidth) * binwidth
-  edge <- seq(binlimit[1], binlimit[2], by = binwidth)
-  mid <- (edge[-1] + edge[-length(edge)]) / 2
-
-  # count
-  histc <- data %>%
-    group_by(method, type) %>%
-    count(
-      mid = cut(get(varname), edge, labels = mid),
-      name = "n"
-    ) %>%
-    ungroup() %>%
-    mutate(
-      mid = as.numeric(as.character(mid)),
-      prop = n / sum(n),
-      pct = 100 * prop
-    )
-  return(list(
-    data = histc,
-    binlimit = binlimit,
-    prop_range = histc %>% pull(prop) %>% range(),
-    pct_range = histc %>% pull(pct) %>% range()
-  ))
-} # end create_histogram_data
-
 # = histogram plot edits =
 ANNOTATE_TEXT_SIZE <- 4
 ANNOTATE_COLOR <- MATRED
@@ -169,25 +92,23 @@ ANNOTATE_COLOR2 <- 'gray30'
 ANNOTATE_LINE_SIZE <- 1
 ANNOTATE_VJUST <- 2.0
 
-# Shared axes across methods, allowing for the common mu_sig = 1 baseline.
-muhat_limits <- c(floor(min(sim$litplus$muhat)), ceiling(max(sim$litplus$muhat)))
-published_mu <- sim$litplus$mu[sim$litplus$muhat > par0$h]
-mu_limits <- c(floor(min(published_mu)), ceiling(max(published_mu)))
+# Shared axes across methods: the range of bins with non-negligible mass
+# (comparable to the range of 100k Monte Carlo draws).
+hist_limits <- function(histdat, minprob = 1e-5) {
+  mid <- histdat %>% filter(prob > minprob) %>% pull(mid)
+  c(floor(min(mid)), ceiling(max(mid)))
+}
+muhat_limits <- hist_limits(basehist %>% filter(var == "muhat_all"))
+mu_limits <- hist_limits(basehist %>% filter(var == "mu_pub"))
 
 # = 1) muhat histograms =
 
 # Create plots for both methods
 p_all <- list()
 for (method_name in c("ap", "ph")) {
-  # Create histogram data
-  histall <- create_histogram_data(
-    sim$litplus %>% filter(method == method_name),
-    "muhat",
-    binwidth = 0.25
-  )
-
-  p_all[[method_name]] <- histall$data %>%
-    plot_histogram(xlimnum = histall$binlimit, ylimnum = histall$pct_range) +
+  p_all[[method_name]] <- basehist %>%
+    filter(method == method_name, var == "muhat_all") %>%
+    plot_histogram() +
     xlab(expression("Measured Quality " * hat(mu)[paste("i*")] * " (All)")) +
     # publication hurdle
     geom_vline(xintercept = par0$h, color = ANNOTATE_COLOR, size = ANNOTATE_LINE_SIZE) +
@@ -214,21 +135,14 @@ for (method_name in c("ap", "ph")) {
 # Create plots for both methods
 p_pub <- list()
 for (method_name in c("ap", "ph")) {
-  # Create histogram data
-  histpub <- create_histogram_data(
-    sim$litplus %>% filter(method == method_name, muhat > par0$h),
-    "mu",
-    binwidth = 0.1
-  )
-  
   # find mean actual quality
-  tempEmu <- sim$litplussum %>%
+  tempEmu <- base$litplussum %>%
     filter(hurdle == "h", method == method_name, type == "any") %>%
     pull(Emu)
 
-  p_pub[[method_name]] <- histpub$data %>%
-    filter(method == method_name) %>%
-    plot_histogram(xlimnum = histpub$binlimit, ylimnum = histpub$pct_range) +
+  p_pub[[method_name]] <- basehist %>%
+    filter(method == method_name, var == "mu_pub") %>%
+    plot_histogram() +
     theme(legend.position = c(7, 9) / 10) +
     xlab(expression("Actual Quality " * mu[paste("i*")] * " (Published)")) +
     # mean actual quality
@@ -280,18 +194,18 @@ plotedit1 <- list(
     "Standard Deviation of Actual Quality"
   ))
 )
-many1plot <- plot_basic(many1out$prop2, many1set$xname, plotedit1)
+many1plot <- plot_basic(many1dat, many1set$xname, plotedit1)
 
 plotedit2 <- list(
   xlab(expression("Heterogeneity of Theories"))
 )
-many2plot <- plot_basic(many2out$prop2, many2set$xname, plotedit2)
+many2plot <- plot_basic(many2dat, many2set$xname, plotedit2)
 # At this baseline the statistical-learning curve occupies the upper left.
 many2plot$prop2 <- many2plot$prop2 +
   theme(legend.position = "top", legend.direction = "horizontal")
 
 # alternative version of many1plot
-many1altdat = many1out$prop2 %>%
+many1altdat = many1dat %>%
   mutate(sd_muhat = sqrt(mu_sig^2 + par0$ep_sig^2)) 
 
 plotedit1alt <- list(

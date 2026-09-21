@@ -5,7 +5,9 @@
 # Inputs:  none (base R integrate(), dnorm(), pnorm(), qnorm(), qbeta())
 # Outputs: integrate_fund(), which returns the same prop2 / litplussum
 #          summaries as simulate_fund() but without Monte Carlo noise and
-#          without building an n_theorist x n_ideas table.
+#          without building an n_theorist x n_ideas table;
+#          integrate_hist(), which returns histogram bin probabilities for the
+#          chosen idea's muhat (all) and mu (published) by method and type.
 #
 # Model (same as simulate_fund): mu ~ N(0, mu_sig^2), muhat = mu + ep with
 # ep ~ N(0, ep_sig^2), N = n_ideas per theorist. A theorist of a given type
@@ -186,3 +188,122 @@ integrate_fund <- function(n_ideas, n_theorist, Pr_good, mu_sig, ep_sig, qbad, q
 
   list(litplussum = litplussum, prop2 = prop2)
 } # end integrate_fund
+
+# = Histogram bin probabilities for the Darwinian-selection figures =
+
+type_hist <- function(N, k, mu_sig, ep_sig, h, muhat_binwidth, mu_binwidth,
+                      nsub = 10L, nv = 400L) {
+  # For one type with k of N admissible ideas, returns tibble(method, var, mid, prob):
+  #   muhat_all: distribution of the chosen idea's muhat (before the hurdle)
+  #   mu_pub:    distribution of the chosen idea's mu jointly with muhat > h,
+  #              so its probabilities sum to Pr(published), not to one.
+  # Conditions on the threshold t as in type_moments, but evaluates the
+  # conditional densities on fine grids (nsub cells per histogram bin) and
+  # averages over nv midpoint nodes in v. The y-integrals become sums and the
+  # x-by-y Gaussian kernel is one matrix product per node, so this is fast
+  # enough to run at every node without adaptive quadrature.
+  stopifnot(k >= 1, k <= N, mu_sig > 0, ep_sig > 0)
+  sig_y <- sqrt(mu_sig^2 + ep_sig^2)
+  shrink <- mu_sig^2 / sig_y^2
+  sd_post <- sqrt(mu_sig^2 * ep_sig^2 / sig_y^2)
+  clamp01 <- function(z) pmin(pmax(z, 0), 1)
+
+  # grids: bins cover the support of the chosen idea's mu and muhat
+  R <- mu_sig * sqrt(2 * log(N)) + 5 * sig_y
+  make_grid <- function(bw) {
+    edge <- seq(floor(-R / bw) * bw, ceiling(R / bw) * bw, by = bw)
+    d <- bw / nsub
+    nbin <- length(edge) - 1
+    list(
+      edge = edge, mid = (edge[-1] + edge[-nbin - 1]) / 2, d = d,
+      pts = edge[1] + d * (seq_len(nbin * nsub) - 0.5),
+      bin = rep(seq_len(nbin), each = nsub), nbin = nbin
+    )
+  }
+  gx <- make_grid(mu_binwidth) # mu
+  gy <- make_grid(muhat_binwidth) # muhat
+  x <- gx$pts; dx <- gx$d
+  y <- gy$pts; dy <- gy$d
+  Kxy <- dnorm(outer(x, y, "-"), 0, ep_sig) # phi_ep(y - x), nx by ny
+  wy_h <- clamp01((y + dy / 2 - h) / dy) # share of each y cell above h
+  Sh_x <- pnorm(h, x, ep_sig, lower.tail = FALSE) # P(published | mu = x)
+  cumtrapz <- function(f, d) c(0, cumsum((f[-1] + f[-length(f)]) / 2 * d))
+  to_bins <- function(dens, g) as.vector(rowsum(dens * g$d, g$bin))
+
+  acc <- list(
+    muhat_ap = numeric(gy$nbin), muhat_ph = numeric(gy$nbin),
+    mu_ap = numeric(gx$nbin), mu_ph = numeric(gx$nbin)
+  )
+  v <- (seq_len(nv) - 0.5) / nv
+  tvec <- qnorm(qbeta(v, k, N - k + 1, lower.tail = FALSE), 0, mu_sig, lower.tail = FALSE)
+  for (t in tvec) {
+    # boundary idea: mu = t, muhat ~ N(t, ep_sig)
+    phiB <- dnorm(y, t, ep_sig)
+    PhiB <- pnorm(y, t, ep_sig)
+    # upper draws: mu | mu > t; muhat density g and cdf G (see type_moments)
+    logFbar <- pnorm(t, 0, mu_sig, lower.tail = FALSE, log.p = TRUE)
+    g <- exp(dnorm(y, 0, sig_y, log = TRUE) +
+      pnorm((t - shrink * y) / sd_post, lower.tail = FALSE, log.p = TRUE) - logFbar)
+    G <- clamp01(cumtrapz(g, dy))
+    Gk1 <- G^(k - 1)
+    Gk2 <- if (k >= 2) G^(k - 2) else 0 * G
+    # density of mu | mu > t on the x grid (partial weight for the cell containing t)
+    f_tr <- exp(dnorm(x, 0, mu_sig, log = TRUE) - logFbar) * clamp01((x + dx / 2 - t) / dx)
+
+    # muhat of the chosen idea: uniform over the k ideas (ap) or their max (ph)
+    d_ap_y <- (phiB + (k - 1) * g) / k
+    d_ph_y <- phiB * Gk1 + (k - 1) * g * Gk2 * PhiB
+    # mu of the chosen idea when an upper draw is chosen and published
+    d_ap_x <- (k - 1) / k * f_tr * Sh_x
+    d_ph_x <- (k - 1) * f_tr * as.vector(Kxy %*% (wy_h * Gk2 * PhiB * dy))
+    # point mass at mu = t when the boundary idea is chosen and published
+    m_ap <- pnorm(h, t, ep_sig, lower.tail = FALSE) / k
+    m_ph <- sum(phiB * Gk1 * wy_h) * dy
+    ib <- findInterval(t, gx$edge)
+
+    acc$muhat_ap <- acc$muhat_ap + to_bins(d_ap_y, gy) / nv
+    acc$muhat_ph <- acc$muhat_ph + to_bins(d_ph_y, gy) / nv
+    acc$mu_ap <- acc$mu_ap + to_bins(d_ap_x, gx) / nv
+    acc$mu_ph <- acc$mu_ph + to_bins(d_ph_x, gx) / nv
+    if (ib >= 1 && ib <= gx$nbin) {
+      acc$mu_ap[ib] <- acc$mu_ap[ib] + m_ap / nv
+      acc$mu_ph[ib] <- acc$mu_ph[ib] + m_ph / nv
+    }
+  }
+
+  bind_rows(
+    tibble(method = "ap", var = "muhat_all", mid = gy$mid, prob = acc$muhat_ap),
+    tibble(method = "ph", var = "muhat_all", mid = gy$mid, prob = acc$muhat_ph),
+    tibble(method = "ap", var = "mu_pub", mid = gx$mid, prob = acc$mu_ap),
+    tibble(method = "ph", var = "mu_pub", mid = gx$mid, prob = acc$mu_ph)
+  )
+} # end type_hist
+
+integrate_hist <- function(n_ideas, n_theorist, Pr_good, mu_sig, ep_sig, qbad, qgood, h = 2,
+                           muhat_binwidth = 0.25, mu_binwidth = 0.1, k_good = NULL, k_bad = NULL, ...) {
+  # Same leading arguments as simulate_fund so that do.call(integrate_hist, as.list(par0))
+  # works; n_theorist and extra arguments are ignored.
+  # Returns tibble(method, var, type, mid, prob, prop, pct) in the shape that
+  # plot_histogram() takes: prob is the unconditional probability of (type, bin)
+  # and prop / pct normalize within (method, var), i.e. over all chosen ideas for
+  # muhat_all and over published ideas for mu_pub.
+  if (mu_sig <= 0 || ep_sig <= 0) {
+    stop("integrate_hist needs mu_sig > 0 and ep_sig > 0")
+  }
+  if (is.null(k_good)) k_good <- count_from_quantile(qgood, n_ideas)
+  if (is.null(k_bad)) k_bad <- count_from_quantile(qbad, n_ideas)
+  k_good <- min(k_good, n_ideas)
+  k_bad <- min(k_bad, n_ideas)
+
+  bind_rows(
+    type_hist(n_ideas, k_good, mu_sig, ep_sig, h, muhat_binwidth, mu_binwidth) %>%
+      mutate(type = "good", prob = Pr_good * prob),
+    type_hist(n_ideas, k_bad, mu_sig, ep_sig, h, muhat_binwidth, mu_binwidth) %>%
+      mutate(type = "bad", prob = (1 - Pr_good) * prob)
+  ) %>%
+    mutate(type = factor(type, levels = c("good", "bad"))) %>%
+    group_by(method, var) %>%
+    mutate(prop = prob / sum(prob), pct = 100 * prop) %>%
+    ungroup() %>%
+    select(method, var, type, mid, prob, prop, pct)
+} # end integrate_hist
