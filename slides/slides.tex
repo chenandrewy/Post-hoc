@@ -418,26 +418,24 @@
 
 %-SLIDE-09 Setup
 \begin{frame}[t]{Setup}
-    \hl{make clearer, particularly $S$ def}
     \begin{itemize}
-        \item Ideas $i \in \{1, 2, ..., N\}$ with quality $\mu_i$ (unknown)
+        \item Ideas $\{1, 2, ..., N\}$, each with quality $\mu_i$ (unknown)
         \begin{itemize}
-            \item $i$ = investment strategy, model of obesity, ...
+            \item e.g. a set of investment strategies, or a set of obesity models
             \item $\mu_i$ = realized quality, \emph{post-research}
         \end{itemize} \pause
-        \item Researchers observe measured quality
+        \item \blue{Theory} rules out some ideas. Theory-consistent set:
+        \begin{align*}
+            S \subset \{1, 2, ..., N\}
+        \end{align*} \pause
+        \item \blue{Measurement} is noisy. Researchers observe
         \begin{align*}
             \muhat_i = \mu_i + \varepsilon_i, \qquad E(\varepsilon_i) = 0
         \end{align*} \pause
-        \item Theory rules out some ideas
-        \begin{align*}
-            i \text{ is consistent with theory if } i \in S \subset \{1, 2, ..., N\}
-        \end{align*} \pause
-        \item ``Theorizing'' turns $S$ into a selected idea $\istar$
+        \item ``Theorizing'' combines theory and measurement into a selected idea $\istar$
         \begin{itemize}
-            \item \blue{\emph{a priori}}: $\istar$ randomly selected from $S$
-            \item \blue{\emph{post hoc}}: observe $\{\muhat_1, ..., \muhat_N\}$ first, then
-                $\istar = \arg\max_{i \in S} \muhat_i$
+            \item \blue{\emph{a priori}}: use theory only. $\istar$ randomly selected from $S$
+            \item \blue{\emph{post hoc}}: use theory and measurement. $\istar = \arg\max_{i \in S} \muhat_i$
         \end{itemize}
     \end{itemize}
 \end{frame}
