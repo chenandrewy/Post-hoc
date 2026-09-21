@@ -713,8 +713,7 @@
 
 %-SLIDE-20 Heterogeneous theories $\Rightarrow$ heterogeneous measured quality
 \begin{frame}[t]{Heterogeneous theories $\Rightarrow$ heterogeneous measured quality}
-    \hl{add slide show CLZ figure again to illustrate lemma}
-    \begin{propositionblock}{Lemma 3}
+    \begin{propositionblock}{Lemma 3: heterogeneous measured quality}
         \begin{align*}
             P(\muhat_{\istar} > h \mid G, \Tcal) > P(\muhat_{\istar} > h \mid B, \Tcal)
         \end{align*}
@@ -734,7 +733,53 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-21 Darwinian selection of theories
+%-SLIDE-21 Reframing CLZ: a forced \emph{a priori} experiment
+\begin{frame}[t]{Reframing CLZ: a forced \emph{a priori} experiment}
+    \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+        \begin{itemize}
+            \item Before: $\muhat_i$ = original, $\mu_i$ = post-sample
+            \begin{itemize}
+                \item published $\istar$ chosen \emph{post hoc}
+            \end{itemize} \smallskip \pause
+
+            \item Now: post-sample $= \muhat_{\istar}$
+            \begin{itemize}
+                \item nobody saw it $\Rightarrow$ $\Tcal$ for everyone
+                \item CLZ forces \emph{a priori} theory on the literature
+            \end{itemize} \smallskip \pause
+
+            \item \blue{Published} $= \muhat_{\istar} \mid \theta, \Tcal$
+            \item \red{Data-mined} $= \muhat_{\istar} \mid B, \Tcal$ \medskip \pause
+
+            \item Lemma 3: \blue{blue} above \red{red} iff $G$ exists
+            \begin{itemize}
+                \item They coincide $\Rightarrow$ \red{$G$ is rare}
+            \end{itemize}
+        \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+        \centering
+        \onslide<1->
+        \begin{tikzpicture}
+            \node[anchor=south west, inner sep=0] (fig) at (0,0)
+                {\includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}};
+            \begin{scope}[x={(fig.south east)}, y={(fig.north west)}]
+                \fill[ChenGreen, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
+                \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
+                    at (0.80,0.85) {\green{$\Tcal$}};
+            \end{scope}
+        \end{tikzpicture}
+    \end{column}
+    \end{columns}
+    \pause
+    \medskip
+    \begin{center}
+        CLZ measures \green{theory heterogeneity}. \emph{Post hoc} vs \emph{a priori} theorizing is secondary.
+    \end{center}
+\end{frame}
+
+%-SLIDE-22 Darwinian selection of theories
 \begin{frame}[t]{Darwinian selection of theories}
     Force theorists to announce ideas before looking at data $\Rightarrow$ bad types can't hide behind data mining
     \pause
@@ -753,7 +798,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-22 Darwinian selection illustrated
+%-SLIDE-23 Darwinian selection illustrated
 \begin{frame}[t]{Darwinian selection illustrated}
     \vspace{-0.5em}
     \begin{columns}[T]
@@ -783,7 +828,7 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-23 Maher and KLS push further
+%-SLIDE-24 Maher and KLS push further
 \begin{frame}[t]{Maher and KLS push further}
     \hl{encrich slide. audience won't know these papers. add quotes or big picture of lit}
     \begin{itemize}
@@ -801,7 +846,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-24 Optimal \emph{post hoc} theory
+%-SLIDE-25 Optimal \emph{post hoc} theory
 \begin{frame}[t,label=prop2]{Optimal \emph{post hoc} theory}
     \hl{manually revisit. can we make this cleaner? this is the key result}
     \begin{propositionblock}{Proposition 2: Optimal Post Hoc Theory}
@@ -825,7 +870,7 @@
     \hyperlink{proof2}{\beamerbutton{Proof}}
 \end{frame}
 
-%-SLIDE-25 Two effects
+%-SLIDE-26 Two effects
 \begin{frame}[t]{Two effects}
     \hl{consider weaving medeleev vs planck throughout}
     \begin{itemize}
@@ -857,7 +902,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{When is post hoc theorizing optimal?}
 
-%-SLIDE-26 Untitled
+%-SLIDE-27 Untitled
 \begin{frame}[noframenumbering]
     \vfill
     \begin{center}
@@ -866,7 +911,7 @@
     \vfill
 \end{frame}
 
-%-SLIDE-26 Taking Proposition 2 to simulations
+%-SLIDE-27 Taking Proposition 2 to simulations
 \begin{frame}[t]{Taking Proposition 2 to simulations}
     \begin{itemize}
         \item Prop 2: \emph{post hoc} optimal iff \green{Statistical Learning} $>$ \red{Darwinian Learning}
@@ -894,7 +939,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-27 Heterogeneity of theories
+%-SLIDE-28 Heterogeneity of theories
 \begin{frame}[t]{Heterogeneity of theories}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -925,7 +970,7 @@
 \end{frame}
 
 \skipcount
-%-SLIDE-27 Big data: many candidate ideas
+%-SLIDE-28 Big data: many candidate ideas
 \begin{frame}[t,label=bigN]{Big data: many candidate ideas}
 
     \begin{columns}[T]
@@ -961,7 +1006,7 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-28 Optimal theorizing in modern economics
+%-SLIDE-29 Optimal theorizing in modern economics
 \begin{frame}[t]{Optimal theorizing in modern economics}
     \hl{manually revisit. how can we make this argument more cleanly?}
     \begin{itemize}
@@ -995,7 +1040,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusion}
 
-%-SLIDE-29 Conclusion
+%-SLIDE-30 Conclusion
 \begin{frame}[t]{Conclusion}
     \begin{itemize}
         \item Distrust of \emph{post hoc} theory is largely a relic of idealized, pre-modern statistics
@@ -1031,7 +1076,7 @@
     ankel2025economics, sullivan1999data, harvey2016and, klamer2002attention,
     hempel1966philosophy, lakatos1970methodology, novy2025ai, barnes2008paradox
 }
-%-SLIDE-30 References
+%-SLIDE-31 References
 \begin{frame}[allowframebreaks]{References}
     \printbibliography[heading=none]
 \end{frame}
@@ -1042,7 +1087,7 @@
 \appendix
 \backupbegin
 
-%-SLIDE-31 Untitled
+%-SLIDE-32 Untitled
 \begin{frame}[noframenumbering]
     \vfill
     \begin{center}
@@ -1051,7 +1096,7 @@
     \vfill
 \end{frame}
 
-%-SLIDE-31 Proof of Proposition 2
+%-SLIDE-32 Proof of Proposition 2
 \begin{frame}[t,label=proof2]{Proof of Proposition 2}
     Let $\tilde{E}$, $\tilde{P}$ condition on $\muhat_{\istar} > h$. For $\Ical, \Ical' \in \{\Tcal, \Dcal\}$ define
     \begin{align*}
@@ -1072,7 +1117,7 @@
     \backbutton{prop2}
 \end{frame}
 
-%-SLIDE-32 Big data as sample size: $\muhat_i$ as a t-statistic
+%-SLIDE-33 Big data as sample size: $\muhat_i$ as a t-statistic
 \begin{frame}[t,label=bigJ]{Big data as sample size: $\muhat_i$ as a t-statistic}
     \begin{itemize}
         \item For each idea $i = 1, \ldots, N$, observe $J$ data points indexed by $j$:
@@ -1096,7 +1141,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-33 Big data as sample size
+%-SLIDE-34 Big data as sample size
 \begin{frame}[t]{Big data as sample size}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1128,7 +1173,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-34 Few candidate ideas: a Darwinian Learning hump
+%-SLIDE-35 Few candidate ideas: a Darwinian Learning hump
 \begin{frame}[t,label=smallN]{Few candidate ideas: a Darwinian Learning hump}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1159,7 +1204,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-35 What if $\mu$ changes post-sample?
+%-SLIDE-36 What if $\mu$ changes post-sample?
 \begin{frame}[t,label=deltamu]{What if $\mu$ changes post-sample?}
     \begin{itemize}
         \item Arbitrage (McLean-Pontiff 2016) or secular decline: in-sample $= \mu_i + \Delta\mu_i + e_i$, post-sample $= \mu_i + \Delta\mu_i$ \smallskip \pause
