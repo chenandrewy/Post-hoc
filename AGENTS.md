@@ -11,3 +11,8 @@
 # Git usage
 
 - worktrees go in `.wt/` at the repo root,  e.g. `.wt/feature-branch`
+
+# Do not edit files until user gives the OK.
+
+- The user often wants to discuss ideas before editing. 
+- "thoughts?" "what do you think?" or just ending with a "?" implies that that files should not be edited.
