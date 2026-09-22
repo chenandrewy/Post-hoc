@@ -231,7 +231,7 @@
         \begin{itemize}
             \item Compare cross-sectional predictors
             \begin{itemize}
-                \item \blue{Published in top finance journals}
+                \item \blue{Published in finance journals}
                 \item [] \hphantom{\blue{Published in }}vs 
                 \item \red{Found by searching 29,000 accounting ratios for $|t| > 2$}
             \end{itemize} \medskip \pause
@@ -362,7 +362,7 @@
             \item Statistics was obsessed with unbiasedness (Efron 2001) $\Rightarrow$ no wonder we're suspicious
         \end{itemize} \medskip \pause
 
-        \item If the goal is the most \blue{ performant idea}:
+        \item If the goal is the \blue{ highest quality idea}:
         \begin{itemize}
             \item Optimal method trades off two effects
             \item \red{Darwinian Learning}: \emph{a priori} theorizing weeds out bad theories
@@ -442,7 +442,7 @@
         \begin{itemize}
             \item $\varepsilon_i \perp \mu_i$, ideas independent, and the $\mu_i$ share a common mean $E(\mu_i) = \bar\mu$
         \end{itemize} \pause
-        \item ``Theorizing'' combines theory and measurement into a selected idea $\istar$
+        \item ``Theorizing'' selects an idea $\istar$
         \begin{itemize}
             \item \blue{\emph{a priori}}: use theory only. $\istar$ randomly selected from $S$
             \item \blue{\emph{post hoc}}: use theory and measurement. $\istar = \arg\max_{i \in S} \muhat_i$
@@ -524,7 +524,7 @@
     \vspace{-0.5em}
     \begin{itemize}
         \item \blue{a priori} estimates are unbiased (around 45 deg line) \pause
-        \item \red{post hoc} ideas are more performant (further to the right)
+        \item \red{post hoc} ideas have higher quality (further to the right)
     \end{itemize}
 \end{frame}
 
@@ -595,7 +595,7 @@
         ]
             \node[box] (n1) {Nature draws\\ $\mu_i$, $\varepsilon_i$, $\theta$};
             \node[box, right=of n1] (n2) {Theorist gets info set\\ $\Ical \in \{\Tcal, \Dcal\}$};
-            \node[box, right=of n2] (n3) {Theory picks\\ $\istar \mid \theta, \Ical$};
+            \node[box, right=of n2] (n3) {Theorist picks\\ $\istar \mid \theta, \Ical$};
             \node[box, right=of n3] (n4) {Readers see $\muhat_{\istar}$\\ publish or not};
             \draw[arr] (n1) -- (n2);
             \draw[arr] (n2) -- (n3);
@@ -742,8 +742,8 @@
 %-SLIDE-18 Untitled
 \begin{frame}[t,label=prop2]
     \optimalposthocblock
-    \begin{itemize}
-        \item (1) means: \emph{post hoc} theory finds higher quality ideas
+    \begin{itemize} \pause
+        \item (1) means: \emph{post hoc} theory finds higher quality ideas \pause
         \item Prop 2: (1) holds depending on a tradeoff between two types of learning
     \end{itemize}
     \hyperlink{proof2}{\beamerbutton{Proof}}
@@ -753,7 +753,7 @@
 \begin{frame}[t]
     \optimalposthocblock
     \begin{itemize}
-        \item (1) \red{Darwinian Learning}: The Maher / KLS selection mechanism
+        \item (1) \red{Darwinian Learning}: The Maher / Kahn-Lands'-Stock' selection mechanism \pause
         \item (2) \green{Statistical Learning}: Ideas improve after observing the data
     \end{itemize}
     \hyperlink{proof2}{\beamerbutton{Proof}}
@@ -764,8 +764,8 @@
 \begin{frame}[t]
     \optimalposthocblock
     \begin{itemize}
-        \item No hard and fast rule on whether \emph{a priori} or \emph{post hoc} is optimal
-        \item Consistent w/ history: some of the best ideas emerged \emph{post hoc} (quantum mechanics)
+        \item No hard and fast rule on whether \emph{a priori} or \emph{post hoc} is optimal \pause
+        \item Consistent w/ history: \red{some great ideas emerged \emph{post hoc} (quantum mechanics)}
     \end{itemize}
     \hyperlink{proof2}{\beamerbutton{Proof}}
 \end{frame}
@@ -1026,7 +1026,7 @@
         \end{propositionblock}
         \end{minipage} \smallskip \pause
         \begin{itemize}
-            \item [$\Rightarrow$] \emph{post hoc} theory is optimal
+            \item [$\Rightarrow$] \blue{\emph{post hoc} theory is optimal}
         \end{itemize}
     \end{column}
     \end{columns}
@@ -1035,27 +1035,40 @@
 %-SLIDE-25 Is cross-sectional asset pricing an outlier?
 \begin{frame}[t]{Is cross-sectional asset pricing an outlier?}
     \begin{columns}[T]
-    \begin{column}{0.52\textwidth}
+    \begin{column}{0.54\textwidth}
         \begin{itemize}
-            \item Common response to Chen-Lopez'-Zimm': \\
-            \emph{We all knew asset pricing is problematic} \medskip
+            \onslide<1->{
+            \item Common response to Chen-Lopez'-Zimm': \\ \vspace{0.5ex}
+            \emph{We all knew asset pricing is problematic} \medskip}
 
-            \item But are other fields different? \medskip
+            \onslide<2->{\item But are other fields different? \medskip}
 
+            \onslide<3->{
             \item \blue{Preliminary finding: Muravyev (2026)}
             \begin{itemize}
+                \onslide<4->{
                 \item Replicates every feasible JF/JFE/RFS paper, 2000--2020
+                }
             \end{itemize} \medskip
+            }
 
-            \item \red{Most fields have similar post-sample decay} \medskip
+            \onslide<5->{\item \red{Most fields have similar post-samp decay} \medskip}
             
-            \item Perhaps, in other fields, \emph{post hoc} theory is also optimal
+            \onslide<6->{
+                \item Perhaps, in most fields,
+                \begin{itemize}
+                    \item Theories are homogeneous in quality
+                    \item Data is abundant
+                    \item \blue{\emph{post hoc} theory is optimal}
+                \end{itemize}
+            }
         \end{itemize}
     \end{column}
     \begin{column}{0.46\textwidth}
         \centering
         \vspace{0.5em}
         \renewcommand{\arraystretch}{1.3}
+        \onslide<1->{
         \begin{tabular}{lcc}
             \toprule
             & \multicolumn{2}{c}{\shortstack{Replicated Coeff\\ / Published Coeff}} \\
@@ -1070,6 +1083,7 @@
             Household / other  & 0.98 & \red{0.82} \\
             \bottomrule
         \end{tabular}
+        }
 
     \end{column}
     \end{columns}
@@ -1083,20 +1097,24 @@
 %-SLIDE-26 Conclusion
 \begin{frame}[t]{Conclusion}
     \begin{itemize}
+        \setlength{\itemsep}{1.4em}
         \item \emph{Post hoc} theory is viewed with suspicion
         \begin{itemize}
             \item Yet, some of the best ideas in science were formed \emph{post hoc}
-        \end{itemize} \medskip \pause
+        \end{itemize} \pause
 
         \item \blue{This paper: a model for understanding this ``paradox''}
         \begin{itemize}
+            \setlength{\itemsep}{0.6em}
             \item \emph{post hoc} theory is biased, but performance is often more important \pause
             \item If performance is the goal, then optimal theorizing trades off
             \begin{itemize}
+                \small
+                \setlength{\itemsep}{0.6em}
                 \item \red{Darwinian Learning: weeding out bad theories}
                 \item \green{Statistical Learning: improving ideas with data}
             \end{itemize}
-        \end{itemize} \medskip \pause
+        \end{itemize} \pause
 
         \item \emph{Conjecture: with mature theories and enormous datasets, \emph{post hoc} is typically optimal}
     \end{itemize}
@@ -1147,9 +1165,7 @@
         \end{enumerate}
     \end{beamercolorbox}
 
-    \vspace{0.4em}
-    \centering
-    \red{Notably absent: whether the proposed explanation is falsifiable.}
+
     \backbutton{falsifiability}
 \end{frame}
 
