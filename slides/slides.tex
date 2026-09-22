@@ -10,7 +10,7 @@
 
 \newif\ifanimate
 \animatetrue
-\animatefalse   % uncomment for handout (no overlays)
+% \animatefalse   % uncomment for handout (no overlays)
 
 \ifanimate
 \documentclass[xcolor=dvipsnames, onlymath, aspectratio=169]{beamer}
@@ -852,70 +852,72 @@
 %-SLIDE-23 Darwinian selection illustrated
 \begin{frame}[t]{Darwinian selection illustrated}
     \begin{columns}[c]
-    \begin{column}{0.48\textwidth}
+    \begin{column}{0.60\textwidth}
         \centering
         \small \emph{A priori} theorizing \\
         \includegraphics[width=\textwidth]{many-par0-ap.pdf}
     \end{column}
-    \begin{column}{0.50\textwidth}
-        \small
+    \begin{column}{0.40\textwidth}
         \begin{itemize}
-            \item \blue{\emph{A priori}}: publication selects for good types (left), leads to high actual quality (right)
+            \item \blue{\emph{A priori}}: 
+            \begin{itemize}
+                \item Good types are more likely to clear the hurdle (left)
+                \item Published ideas have high actual quality (right)
+            \end{itemize}
         \end{itemize}
     \end{column}
     \end{columns}
     \pause
     \begin{columns}[c]
-    \begin{column}{0.48\textwidth}
+    \begin{column}{0.60\textwidth}
         \centering
         \small \emph{Post hoc} theorizing \\
         \includegraphics[width=\textwidth]{many-par0-ph.pdf}
     \end{column}
-    \begin{column}{0.50\textwidth}
-        \small
+    \begin{column}{0.40\textwidth}
         \begin{itemize}
-            \item \red{\emph{Post hoc}}: bad types actually publish \emph{more} (left), actual quality worse than \emph{a priori} (right vs top right)
+            \item \red{\emph{Post hoc}}: 
+            \begin{itemize}
+                \item Bad types publish more (left)
+                \item Actual quality is lower than under \emph{a priori} theorizing (right)
+            \end{itemize}
         \end{itemize}
     \end{column}
     \end{columns}
     \vfill
-    {\footnotesize
-    Parameters:
-    $N = 100$, $\mu_i \sim N(0, 1)$, $\varepsilon_i \sim N(0,1)$, $h = 2$, $P(G) = 50\%$.
-    Bad types weight all ideas equally; good types weight the best one.}
+    % \vspace{+0.5ex}
+    % {\tiny
+    % Parameters:
+    % $N = 100$, $\mu_i \sim N(0, 1)$, $\varepsilon_i \sim N(0,1)$, $h = 2$, $P(G) = 50\%$.
+    % Bad types weight all ideas equally; good types weight the best one.}
 \end{frame}
 
 %-SLIDE-24 Prop 1 is the predictivist argument
 \begin{frame}[t]{Prop 1 is the predictivist argument}
-    \vspace{-0.5em}
+    \vspace{-0.8em}
     \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
+    \begin{column}{0.60\textwidth}
         \centering
         \small \emph{A priori} theorizing \\
-        \includegraphics[width=\textwidth]{many-par0-ap.pdf} \\[-0.3em]
+        \includegraphics[width=\textwidth]{many-par0-ap.pdf} \\[-0.6em]
         \small \emph{Post hoc} theorizing \\
         \includegraphics[width=\textwidth]{many-par0-ph.pdf}
     \end{column}
-    \begin{column}{0.50\textwidth}
-        \small
+    \begin{column}{0.40\textwidth}
         \begin{itemize}
-            \item Prop 1 is about the \blue{left panels}: \emph{a priori} selects good types
-            \smallskip \pause
-
-            \item \blue{Predictivism}: \emph{a priori} theories are more likely to be true
+            \item Prop 1 (Maher / KLS) is about the \blue{left panels}
             \begin{itemize}
-                \item About the \blue{right panels}: $\Tcal \Rightarrow$ higher $\mu_{\istar}$
-                \item Maher (1988, 1990), KLS (1992, 1996): left $\Rightarrow$ right
-            \end{itemize}
-            \smallskip \pause
+                \item \blue{Good types} are selected under \emph{a priori} theorizing
+            \end{itemize} \vspace{8ex}
+            \pause
 
-            \item \red{Howson--Franklin (1991)}: this step is an error; seeing data can improve ideas
+            \item The optimality of \emph{a priori} theory is about \red{right panels}
             \begin{itemize}
-                \item Maher (1993) disagrees; debate stalls
+                \item Prop 1 $\not \Rightarrow$ published $\mu_{\istar}$ is under \emph{a priori} theorizing
+                \item \red{Bad types} can still produce quality ideas if they learn from the data
             \end{itemize}
-            \smallskip \pause
 
-            \item \blue{This model}: left $\Rightarrow$ right only if theorists don't learn from data (Prop 2, next)
+        
         \end{itemize}
     \end{column}
     \end{columns}
