@@ -1104,20 +1104,23 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-28 Conjecture from CLZ: Post-hoc theory is now optimal
-\begin{frame}[t]{Conjecture from CLZ: Post-hoc theory is now optimal}
+%-SLIDE-28 The tradeoff, based on Chen-Lopez'-Zimm' 2024
+\begin{frame}[t]{The tradeoff, based on Chen-Lopez'-Zimm' 2024}
     \begin{columns}[T]
     \begin{column}{0.56\textwidth}
         \begin{itemize}
-            \item Reframed CLZ: \blue{published} $\approx$ \red{data-mined}
+            \item Theories are homogeneous
             \begin{itemize}
-                \item Lemma 3: $G$ and $B$ are (now) similar
-                \item \red{Theories are homogeneous} $\Rightarrow$ Darwinian Learning is (now) small
+                \item Data-mined theories are $B$ type
+                \item Lack of outpeformance by published $\Rightarrow$ $G$ theories are rare (Lemma 3)
+                \item \red{Darwinian Learning is small}
             \end{itemize} \medskip \pause
 
-            \item We are in a \green{big data} world: 29,000 candidate ratios $\gg 1{,}000$
+            \item Data is huge
+            
             \begin{itemize}
-                \item $\Rightarrow$ Statistical Learning is large
+                \item Here, 29,000 accounting ratios
+                \item \blue{Statistical Learning is large}
             \end{itemize} \medskip \pause
 
             \item Prop 2 $\Rightarrow$ \blue{\emph{post hoc} theory is optimal}
@@ -1149,7 +1152,9 @@
                 \item Replicates every feasible JF/JFE/RFS paper, 2000--2020
             \end{itemize} \medskip
 
-            \item \red{Most fields have similar post-sample decay}
+            \item \red{Most fields have similar post-sample decay} \medskip
+            
+            \item Perhaps, in other fields, \emph{post hoc} theory is also optimal
         \end{itemize}
     \end{column}
     \begin{column}{0.46\textwidth}
@@ -1183,24 +1188,22 @@
 %-SLIDE-30 Conclusion
 \begin{frame}[t]{Conclusion}
     \begin{itemize}
-        \item Distrust of \emph{post hoc} theory is largely a relic of idealized, pre-modern statistics
+        \item \emph{Post hoc} theory is viewed with suspicion
         \begin{itemize}
-            \item Limited time $+$ focus on results $\Rightarrow$ \emph{a priori} theory not always superior
+            \item Yet, some of the best ideas in science were formed \emph{post hoc}
         \end{itemize} \medskip \pause
 
-        \item Trade-off: \red{Darwinian Learning} vs \green{Statistical Learning}
+        \item \blue{This paper}: a model for understanding this ``paradox''
         \begin{itemize}
-            \item Modern data and computing: Statistical Learning is clearly significant
-            \item Mature theories: unclear Darwinian Learning still matters
+            \item \emph{post hoc} theory is biased, but performance is often more important \pause
+            \item If performance is the goal, then optimal theorizing trades off
+            \begin{itemize}
+                \item \red{Darwinian Learning}: weeding out bad theories
+                \item \green{Statistical Learning}: improving ideas with data
+            \end{itemize}
         \end{itemize} \medskip \pause
 
-        \item Caveats
-        \begin{itemize}
-            \item Prediction contests are democratic; peer review is inscrutable (Barnes 2008)
-            \item None of this matters if theories are never tested with post-research data
-        \end{itemize} \medskip \pause
-
-        \item Paper and code: \href{https://github.com/chenandrewy/Post-hoc/}{\blue{\texttt{github.com/chenandrewy/Post-hoc}}}
+        \item Conjecture: with mature theories and enormous datasets, \emph{post hoc} is typically optimal
     \end{itemize}
 \end{frame}
 
