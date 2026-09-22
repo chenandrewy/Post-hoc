@@ -1047,27 +1047,72 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-29 Optimal theorizing in modern economics
-\begin{frame}[t]{Optimal theorizing in modern economics}
-    \hl{manually revisit. how can we make this argument more cleanly?}
+%-SLIDE-29 Conjecture from CLZ: Darwinian Learning is used up
+\begin{frame}[t]{Conjecture from CLZ: Darwinian Learning is used up}
+    \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+        \begin{itemize}
+            \item Reframed CLZ: \blue{published} $\approx$ \red{data-mined}
+            \begin{itemize}
+                \item Lemma 3: $G$ and $B$ are similar
+                \item \red{Theories are homogeneous} $\Rightarrow$ Darwinian Learning is small
+            \end{itemize} \medskip \pause
+
+            \item We are in a \green{big data} world: 29,000 candidate ratios $\gg 1{,}000$
+            \begin{itemize}
+                \item $\Rightarrow$ Statistical Learning is large
+            \end{itemize} \medskip \pause
+
+            \item Prop 2 $\Rightarrow$ \blue{\emph{post hoc} theory is optimal in asset pricing}
+            \begin{itemize}
+                \item A conjecture, based on CLZ
+            \end{itemize}
+        \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+        \centering
+        \onslide<1->
+        \begin{tikzpicture}
+            \node[anchor=south west, inner sep=0] (fig) at (0,0)
+                {\includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}};
+            \begin{scope}[x={(fig.south east)}, y={(fig.north west)}]
+                \fill[ChenGreen, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
+                \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
+                    at (0.80,0.85) {\green{gap $\approx 0$}};
+            \end{scope}
+        \end{tikzpicture}
+
+    \end{column}
+    \end{columns}
+\end{frame}
+
+%-SLIDE-30 A broader lesson?
+\begin{frame}[t]{A broader lesson?}
+    \hl{placeholder. merge the ideas below; clean up}
+    \scriptsize
     \begin{itemize}
+        \item Dima Muravyev's recent paper hints that this is a broader lesson
+        \begin{itemize}
+            \item \hl{cite, summarize, connect to Darwinian Learning being small}
+        \end{itemize} \medskip
+
         \item \red{Darwinian Learning is small}: economic theory is mature
         \begin{itemize}
             \item Wild variety before the 1950s; solidified with Arrow, Samuelson
             \item Basic structure stable since the 1980s $\Rightarrow$ theories homogeneous in quality
-        \end{itemize} \medskip \pause
+        \end{itemize} \medskip
 
         \item \green{Statistical Learning is large}: huge datasets, enormous computing power
-        \medskip \pause
+        \medskip
 
         \item $\Rightarrow$ \blue{\emph{Post hoc} theory is typically optimal in modern economics}
-        \medskip \pause
+        \medskip
 
         \item Surprising implications (if the goal is the best ideas, not unbiasedness)
         \begin{itemize}
             \item Pre-analysis plans should \emph{not} be followed
             \item Journals should \emph{favor} theories that accommodate the data
-        \end{itemize} \medskip \pause
+        \end{itemize} \medskip
 
         \item This is precisely what computer science does
         \begin{itemize}
@@ -1081,7 +1126,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusion}
 
-%-SLIDE-30 Conclusion
+%-SLIDE-31 Conclusion
 \begin{frame}[t]{Conclusion}
     \begin{itemize}
         \item Distrust of \emph{post hoc} theory is largely a relic of idealized, pre-modern statistics
@@ -1116,7 +1161,7 @@
     barnes1996discussion, efron2012large, Popper1959, rubin2022costs,
     ankel2025economics, sullivan1999data, harvey2016and, klamer2002attention,
     hempel1966philosophy, lakatos1970methodology, novy2025ai, barnes2008paradox}
-%-SLIDE-31 References
+%-SLIDE-32 References
 \begin{frame}[allowframebreaks]{References}
     \printbibliography[heading=none]
 \end{frame}
@@ -1127,7 +1172,7 @@
 \appendix
 \backupbegin
 
-%-SLIDE-32 Untitled
+%-SLIDE-33 Untitled
 \begin{frame}[noframenumbering]
     \vfill
     \begin{center}
@@ -1136,7 +1181,7 @@
     \vfill
 \end{frame}
 
-%-SLIDE-32 Proof of Proposition 2
+%-SLIDE-33 Proof of Proposition 2
 \begin{frame}[t,label=proof2]{Proof of Proposition 2}
     Let $\tilde{E}$, $\tilde{P}$ condition on $\muhat_{\istar} > h$. For $\Ical, \Ical' \in \{\Tcal, \Dcal\}$ define
     \begin{align*}
@@ -1157,7 +1202,7 @@
     \backbutton{prop2}
 \end{frame}
 
-%-SLIDE-33 Big data as sample size: $\muhat_i$ as a t-statistic
+%-SLIDE-34 Big data as sample size: $\muhat_i$ as a t-statistic
 \begin{frame}[t,label=bigJ]{Big data as sample size: $\muhat_i$ as a t-statistic}
     \begin{itemize}
         \item For each idea $i = 1, \ldots, N$, observe $J$ data points indexed by $j$:
@@ -1181,7 +1226,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-34 Big data as sample size
+%-SLIDE-35 Big data as sample size
 \begin{frame}[t]{Big data as sample size}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1213,7 +1258,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-35 Few candidate ideas: a Darwinian Learning hump
+%-SLIDE-36 Few candidate ideas: a Darwinian Learning hump
 \begin{frame}[t,label=smallN]{Few candidate ideas: a Darwinian Learning hump}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1244,7 +1289,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-36 What if $\mu$ changes post-sample?
+%-SLIDE-37 What if $\mu$ changes post-sample?
 \begin{frame}[t,label=deltamu]{What if $\mu$ changes post-sample?}
     \begin{itemize}
         \item Arbitrage (McLean-Pontiff 2016) or secular decline: in-sample $= \mu_i + \Delta\mu_i + e_i$, post-sample $= \mu_i + \Delta\mu_i$ \smallskip \pause
