@@ -452,13 +452,19 @@
     \begin{columns}[T]
     \begin{column}{0.45\textwidth}
         \begin{itemize}
-            \item $i$ = a stock return predictor \bigskip \pause
+            \item $\istar$ = selected stock return predictor \bigskip \pause
 
-            \item $\muhat_i$ = \purple{original-sample return} \bigskip \pause
+            \item $\muhat_{\istar}$ = \purple{original-sample return} \bigskip \pause
 
-            \item $\mu_i$ = \green{post-sample return} \bigskip \pause
+            \item $\mu_{\istar}$ = \green{post-sample return} \bigskip \pause
 
-            \item $S$ = a subset of predictors that is consistent with theory (not shown)
+            \item Unobserved:
+            \begin{itemize}
+                \item $S=$  predictors consistent w/ theory 
+                \item whether $\istar$ is selected with knowledge of $\muhat_{\istar}$
+            \end{itemize}
+            
+            
         \end{itemize}
     \end{column}
     \begin{column}{0.55\textwidth}
@@ -567,27 +573,39 @@
     \blue{Dots closer to 45 degree line (unbiased)}, \red{stars further right (better ideas)}.
 \end{frame}
 
-%-SLIDE-15 Examples of Lemma 2 (\emph{Post hoc} finds better ideas)
-\begin{frame}[t]{Examples of Lemma 2 (\emph{Post hoc} finds better ideas)}
+%-SLIDE-15 CLZ through the lens of Lemmas 1 and 2
+\begin{frame}[t]{CLZ through the lens of Lemmas 1 and 2}
     \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.56\textwidth}
-            \blue{Stock market anomalies}
+        \begin{column}{0.46\textwidth}
             \begin{itemize}
-                \item Readers: which predictor works best?
-                \item Lemma 2: research \emph{should} mine the data
-            \end{itemize}
+                \item Lemma 1: if $\istar$ is chosen \emph{post hoc}, $\muhat_{\istar}$ is biased
+                \begin{itemize}
+                    \item \red{But few remember $\muhat_{\istar}$}
+                    \item What readers remember, and want, is the identity of the best $\mu_{\istar}$
+                \end{itemize} \smallskip \pause
 
-            \vspace{0.6em}
-            \blue{AI benchmarks} (right: OpenAI Personal Finance)
-            \begin{itemize}
-                \item Each bar is one $\muhat_i$
-                \item Lemma 1: 82.5 overstates gpt-5.5-Pro's performance
-                \item Lemma 2: targeting the benchmark leads to better real-world performance
+                \item Lemma 2: $\mu_{\istar}$ is larger if $\istar$ is chosen \emph{post hoc}
+                \begin{itemize}
+                    \item \blue{To give readers what they want, we \emph{should} theorize \emph{post hoc}}
+                \end{itemize}
+
             \end{itemize}
         \end{column}
-        \begin{column}{0.42\textwidth}
+        \begin{column}{0.52\textwidth}
             \centering
-            \includegraphics[width=\linewidth,height=0.90\textheight,keepaspectratio]{Personal-finance-benchmark-score.png}
+            \begin{tikzpicture}
+                \node[anchor=south west, inner sep=0] (fig) at (0,0)
+                    {\includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}};
+                % Same image coordinates as the clzmap slide
+                \begin{scope}[x={(fig.south east)}, y={(fig.north west)}]
+                    \fill[ChenPurple, opacity=0.12] (0.135,0.14) rectangle (0.635,0.97);
+                    \node[fill=white, draw=ChenPurple, thick, rounded corners, inner sep=3pt]
+                        at (0.40,0.86) {\purple{$\muhat_{\istar}$}};
+                    \fill[ChenGreen, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
+                    \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
+                        at (0.75,0.44) {\green{$\mu_{\istar}$}};
+                \end{scope}
+            \end{tikzpicture}
         \end{column}
     \end{columns}
 \end{frame}
@@ -724,9 +742,9 @@
     \begin{columns}[T]
     \begin{column}{0.52\textwidth}
         \begin{itemize}
-            \item Before: $\muhat_i$ = original, $\mu_i$ = post-sample
+            \item Lemmas 1--2: $\muhat_{\istar}$ = original sample, $\mu_{\istar}$ = post-sample
             \begin{itemize}
-                \item published $\istar$ chosen \emph{post hoc}
+                \item whether $\istar$ chosen \emph{post hoc} is unobserved
             \end{itemize} \smallskip \pause
 
             \item Now: post-sample $= \muhat_{\istar}$
@@ -751,9 +769,22 @@
             \node[anchor=south west, inner sep=0] (fig) at (0,0)
                 {\includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}};
             \begin{scope}[x={(fig.south east)}, y={(fig.north west)}]
+                % Overlay 1: the Lemmas 1-2 lens (same shading as the previous CLZ slide)
+                \ifanimate\visible<1>{
+                    \fill[ChenPurple, opacity=0.12] (0.135,0.14) rectangle (0.635,0.97);
+                    \node[fill=white, draw=ChenPurple, thick, rounded corners, inner sep=3pt]
+                        at (0.40,0.86) {\purple{$\muhat_{\istar}$}};
+                    \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
+                        at (0.75,0.44) {\green{$\mu_{\istar}$}};
+                }\fi
+                % Overlay 2+: post-sample is the measurement, and it was made a priori
                 \fill[ChenGreen, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
-                \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
-                    at (0.80,0.85) {\green{$\Tcal$}};
+                \visible<2->{
+                    \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
+                        at (0.75,0.44) {\green{$\muhat_{\istar}$}};
+                    \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
+                        at (0.80,0.85) {\green{$\Tcal$}};
+                }
             \end{scope}
         \end{tikzpicture}
     \end{column}
@@ -1017,27 +1048,72 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-28 Optimal theorizing in modern economics
-\begin{frame}[t]{Optimal theorizing in modern economics}
-    \hl{manually revisit. how can we make this argument more cleanly?}
+%-SLIDE-28 Conjecture from CLZ: Darwinian Learning is used up
+\begin{frame}[t]{Conjecture from CLZ: Darwinian Learning is used up}
+    \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+        \begin{itemize}
+            \item Reframed CLZ: \blue{published} $\approx$ \red{data-mined}
+            \begin{itemize}
+                \item Lemma 3: $G$ and $B$ are similar
+                \item \red{Theories are homogeneous} $\Rightarrow$ Darwinian Learning is small
+            \end{itemize} \medskip \pause
+
+            \item We are in a \green{big data} world: 29,000 candidate ratios $\gg 1{,}000$
+            \begin{itemize}
+                \item $\Rightarrow$ Statistical Learning is large
+            \end{itemize} \medskip \pause
+
+            \item Prop 2 $\Rightarrow$ \blue{\emph{post hoc} theory is optimal in asset pricing}
+            \begin{itemize}
+                \item A conjecture, based on CLZ
+            \end{itemize}
+        \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+        \centering
+        \onslide<1->
+        \begin{tikzpicture}
+            \node[anchor=south west, inner sep=0] (fig) at (0,0)
+                {\includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}};
+            \begin{scope}[x={(fig.south east)}, y={(fig.north west)}]
+                \fill[ChenGreen, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
+                \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
+                    at (0.80,0.85) {\green{gap $\approx 0$}};
+            \end{scope}
+        \end{tikzpicture}
+
+    \end{column}
+    \end{columns}
+\end{frame}
+
+%-SLIDE-29 A broader lesson?
+\begin{frame}[t]{A broader lesson?}
+    \hl{placeholder. merge the ideas below; clean up}
+    \scriptsize
     \begin{itemize}
+        \item Dima Muravyev's recent paper hints that this is a broader lesson
+        \begin{itemize}
+            \item \hl{cite, summarize, connect to Darwinian Learning being small}
+        \end{itemize} \medskip
+
         \item \red{Darwinian Learning is small}: economic theory is mature
         \begin{itemize}
             \item Wild variety before the 1950s; solidified with Arrow, Samuelson
             \item Basic structure stable since the 1980s $\Rightarrow$ theories homogeneous in quality
-        \end{itemize} \medskip \pause
+        \end{itemize} \medskip
 
         \item \green{Statistical Learning is large}: huge datasets, enormous computing power
-        \medskip \pause
+        \medskip
 
         \item $\Rightarrow$ \blue{\emph{Post hoc} theory is typically optimal in modern economics}
-        \medskip \pause
+        \medskip
 
         \item Surprising implications (if the goal is the best ideas, not unbiasedness)
         \begin{itemize}
             \item Pre-analysis plans should \emph{not} be followed
             \item Journals should \emph{favor} theories that accommodate the data
-        \end{itemize} \medskip \pause
+        \end{itemize} \medskip
 
         \item This is precisely what computer science does
         \begin{itemize}
@@ -1051,7 +1127,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusion}
 
-%-SLIDE-29 Conclusion
+%-SLIDE-30 Conclusion
 \begin{frame}[t]{Conclusion}
     \begin{itemize}
         \item Distrust of \emph{post hoc} theory is largely a relic of idealized, pre-modern statistics
@@ -1083,7 +1159,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \appendix
 
-%-SLIDE-30 Untitled
+%-SLIDE-31 Untitled
 \begin{frame}
     \vfill
     \begin{center}
@@ -1093,7 +1169,7 @@
 \end{frame}
 \skipcount
 
-%-SLIDE-30 Does finance seek falsifiable ideas?
+%-SLIDE-31 Does finance seek falsifiable ideas?
 \begin{frame}[t,label=finance-falsifiability]{Does finance seek falsifiable ideas?}
     \vspace{-0.25em}
     \blue{\faQuoteLeft\ An editor's view of peer review}
@@ -1127,7 +1203,7 @@
 \end{frame}
 
 %-APPENDIX Kerr 1998 on HARKing
-%-SLIDE-31 Kerr (1998): HARKing $\neq$ unfalsifiable
+%-SLIDE-32 Kerr (1998): HARKing $\neq$ unfalsifiable
 \begin{frame}[t,label=kerr-harking]{Kerr (1998): HARKing $\neq$ unfalsifiable}
     \begin{itemize}
         \item Many equate \emph{post hoc} theorizing with unfalsifiability, likely because of Kerr (1998)
@@ -1150,7 +1226,7 @@
     \backbutton{falsifiability}
 \end{frame}
 
-%-SLIDE-32 Proof of Proposition 2
+%-SLIDE-33 Proof of Proposition 2
 \begin{frame}[t,label=proof2]{Proof of Proposition 2}
     Let $\tilde{E}$, $\tilde{P}$ condition on $\muhat_{\istar} > h$. For $\Ical, \Ical' \in \{\Tcal, \Dcal\}$ define
     \begin{align*}
@@ -1171,7 +1247,7 @@
     \backbutton{prop2}
 \end{frame}
 
-%-SLIDE-33 Big data as sample size: $\muhat_i$ as a t-statistic
+%-SLIDE-34 Big data as sample size: $\muhat_i$ as a t-statistic
 \begin{frame}[t,label=bigJ]{Big data as sample size: $\muhat_i$ as a t-statistic}
     \begin{itemize}
         \item For each idea $i = 1, \ldots, N$, observe $J$ data points indexed by $j$:
@@ -1195,7 +1271,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-34 Big data as sample size
+%-SLIDE-35 Big data as sample size
 \begin{frame}[t]{Big data as sample size}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1227,7 +1303,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-35 Few candidate ideas: a Darwinian Learning hump
+%-SLIDE-36 Few candidate ideas: a Darwinian Learning hump
 \begin{frame}[t,label=smallN]{Few candidate ideas: a Darwinian Learning hump}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1258,7 +1334,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-36 What if $\mu$ changes post-sample?
+%-SLIDE-37 What if $\mu$ changes post-sample?
 \begin{frame}[t,label=deltamu]{What if $\mu$ changes post-sample?}
     \begin{itemize}
         \item Arbitrage (McLean-Pontiff 2016) or secular decline: in-sample $= \mu_i + \Delta\mu_i + e_i$, post-sample $= \mu_i + \Delta\mu_i$ \smallskip \pause
