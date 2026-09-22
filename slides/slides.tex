@@ -539,7 +539,7 @@
     \begin{itemize}
         \item Intuition: selecting on large $\muhat_i$ selects for positive $\varepsilon_i$
         \begin{itemize}
-            \item $i^*$ wins $\Rightarrow \varepsilon_i > \muhat_{i'} - \mu_i \; \forall i'$: uses \blue{$\varepsilon_i \perp \mu_i$} (lower-tail cut) and \blue{$E(\varepsilon_i)=0$}
+            \item $i^*$ wins $\Rightarrow \varepsilon_i > \muhat_{i'} - \mu_i \; \forall i' \in S\setminus\{i\}$: uses \blue{independence} (lower-tail cut) and \blue{$E(\varepsilon_i)=0$}
         \end{itemize} \pause
         \item Efron (2001): \emph{the twentieth century might be labeled ``100 years of unbiasedness''} \\[0.4em]
             $\Rightarrow$ \red{No wonder economists are suspicious of \emph{post hoc} theory}
@@ -563,7 +563,7 @@
     \end{propositionblock} \pause
     \begin{itemize}
         \item Intuition: \emph{post hoc} uses both theory ($S$) and data ($\muhat_i$) \pause
-        \item Proof: $i^*$ wins $\iff \mu_i > W_i \equiv \max_{i' \neq i} \muhat_{i'} - \varepsilon_i$;\; $W_i \perp \mu_i$ cuts off low $\mu_i$
+        \item Proof (no ties): $i^*$ wins $\iff \mu_i > W_i \equiv \max_{i' \in S\setminus\{i\}} \muhat_{i'} - \varepsilon_i$;\; $W_i \perp \mu_i$ cuts off low $\mu_i$
         \begin{itemize}
             \item Uses \blue{independence} + \blue{common mean}; \red{not} $E(\varepsilon_i)=0$ $\Rightarrow$ \green{robust to heteroskedasticity}
         \end{itemize}

@@ -96,7 +96,7 @@ Scope
 \end_layout
 
 \begin_layout Standard
-This entry does three things. It restates the paper's proof of Lemma 2 in plain terms; it locates the independence assumption, which the proof uses but never writes down; and it compares with an alternative proof that makes the averaging step explicit. Two conclusions. First, both proofs rest on the same assumption, entering at the same monotonicity step — phrased in the paper as cutting off a lower tail and in the alternative as a win probability that is a cumulative distribution function. Second, that assumption is weaker than full independence: what the proof actually needs is that the measurement track the truth, so that positive dependence between noise and quality is allowed and even helpful; only negative dependence is fatal.
+This entry restates the paper's proof of Lemma 2, identifies assumptions needed for its lower-tail argument, and compares it with a proof that makes the averaging step explicit. Independence is one sufficient way to make an idea's chance of winning rise with its quality. The weaker sufficient condition is monotonicity of that chance, together with a common prior mean for the comparison with uniform selection. Dependence between noise, quality, and rivals must be assessed through the resulting chance of winning; its sign alone does not settle the result.
 \end_layout
 
 \begin_layout Section
@@ -118,10 +118,13 @@ Ideas carry unknown quality
 \end_layout
 
 \begin_layout Standard
-Two independence assumptions come with the model setup, not the lemma: (i) each idea's noise is independent of its own quality, 
+The slides state two independence assumptions: (i) each idea's noise is independent of its own quality, 
 \begin_inset Formula $\varepsilon_{i}\perp\mu_{i}$
 \end_inset
- ; and (ii) the ideas are independent of each other. A priori theorizing draws 
+ ; and (ii) the ideas are independent of each other. They also state that the qualities have a common mean. The paper's model setup does not explicitly state these assumptions, although its proof needs conditions of this kind. In what follows, take 
+\begin_inset Formula $S$
+\end_inset
+ to be fixed, or condition on a set selected independently of the qualities and measurements. A priori theorizing draws 
 \begin_inset Formula $i^{*}\sim\text{Unif}(S)$
 \end_inset
  ; post hoc theorizing takes 
@@ -142,13 +145,16 @@ The paper's proof
 \end_layout
 
 \begin_layout Standard
-Idea 
+Assume 
+\begin_inset Formula $|S|\ge2$
+\end_inset
+ and no ties in measured quality. Idea 
 \begin_inset Formula $i$
 \end_inset
  wins the maximum exactly when its measure beats every other, 
 \begin_inset Formula $\mu_{i}+\varepsilon_{i}>\mu_{j}+\varepsilon_{j}$
 \end_inset
- for all 
+ for all eligible rivals 
 \begin_inset Formula $j$
 \end_inset
  . Rearranged, that is a lower bound on this idea's quality:
@@ -156,7 +162,7 @@ Idea
 
 \begin_layout Standard
 \begin_inset Formula \begin{equation}
-i=\arg\max_{i'\in S}\hat{\mu}_{i'}\quad\Longleftrightarrow\quad\mu_{i}>W_{i},\qquad W_{i}\equiv\max_{j\neq i}\hat{\mu}_{j}-\varepsilon_{i}.\label{eq:l2-threshold}
+i=\arg\max_{i'\in S}\hat{\mu}_{i'}\quad\Longleftrightarrow\quad\mu_{i}>W_{i},\qquad W_{i}\equiv\max_{j\in S\setminus\{i\}}\hat{\mu}_{j}-\varepsilon_{i}.\label{eq:l2-threshold}
 \end{equation}
 \end_inset
 \end_layout
@@ -177,11 +183,11 @@ cuts off the lower tail of the distribution of
  , so the conditional mean of 
 \begin_inset Formula $\mu_{i}$
 \end_inset
- exceeds its unconditional mean. That is the whole argument: the winner cleared a bar, clearing a bar means being high, so the winner is above average.
+ is at least its unconditional mean. Strict improvement requires the chance of clearing the bar to vary with quality. This argument concerns each idea separately; comparing the selected idea with a uniform draw also requires an averaging step.
 \end_layout
 
 \begin_layout Section
-Where the independence assumption hides
+Where the dependence assumption enters
 \end_layout
 
 \begin_layout Standard
@@ -194,20 +200,20 @@ cuts off the lower tail of the distribution of
  
 \begin_inset Quotes erd
 \end_inset
- is where independence is used. Calling 
+ is where a dependence restriction is used. Calling 
 \begin_inset Formula $\{\mu_{i}>W_{i}\}$
 \end_inset
  a lower-tail cutoff of 
 \begin_inset Formula $\mu_{i}$
 \end_inset
- is legitimate only if the bar 
+ is immediate if the bar 
 \begin_inset Formula $W_{i}$
 \end_inset
- does not move with 
+ is independent of 
 \begin_inset Formula $\mu_{i}$
 \end_inset
  . But 
-\begin_inset Formula $W_{i}=\max_{j\neq i}\hat{\mu}_{j}-\varepsilon_{i}$
+\begin_inset Formula $W_{i}=\max_{j\in S\setminus\{i\}}\hat{\mu}_{j}-\varepsilon_{i}$
 \end_inset
  contains this idea's own noise 
 \begin_inset Formula $\varepsilon_{i}$
@@ -215,20 +221,20 @@ cuts off the lower tail of the distribution of
  and the other ideas' measures. It is independent of 
 \begin_inset Formula $\mu_{i}$
 \end_inset
- precisely because of the two model assumptions: 
+ under the joint independence assumptions stated on the slides: 
 \begin_inset Formula $\varepsilon_{i}\perp\mu_{i}$
 \end_inset
- removes the first channel, and independence across ideas removes the second.
+ removes the first channel, and independence of idea-level quality-and-noise pairs removes the second. Weaker dependence restrictions can also make the chance of clearing the bar rise with quality.
 \end_layout
 
 \begin_layout Standard
-The failure mode makes the dependence concrete. If noise were negatively related to quality — bad ideas tend to get inflated measurements — then winning the maximum would partly select bad-but-lucky ideas, and 
+The failure mode makes the dependence concrete. If noise falls enough as quality rises — bad ideas get sufficiently inflated measurements — then winning the maximum can favor bad-but-lucky ideas, and 
 \begin_inset Quotes eld
 \end_inset
 the winner cleared a high bar, so its quality is high
 \begin_inset Quotes erd
 \end_inset
- would no longer follow. In the extreme where the bar rose one-for-one with 
+ would no longer follow. If the bar rose faster than one-for-one with 
 \begin_inset Formula $\mu_{i}$
 \end_inset
  , the event 
@@ -241,7 +247,7 @@ low
  
 \begin_inset Formula $\mu_{i}$
 \end_inset
- — the opposite of a lower-tail cutoff. Independence is inherited from the model setup, so the proof invokes it silently rather than stating it.
+ — the opposite of a lower-tail cutoff. The paper invokes the needed dependence restriction silently; the slides state sufficient independence assumptions explicitly.
 \end_layout
 
 \begin_layout Section
@@ -260,13 +266,13 @@ E[\mu_{i^{*}}^{\text{ph}}]=\sum_{i\in S}E\bigl[\mu_{i}\,g_{i}(\mu_{i})\bigr],\qq
 \end_layout
 
 \begin_layout Standard
-The one step that needs an assumption is the sign of the covariance between an idea's quality and its chance of winning. That covariance is non-negative exactly when 
+For each idea, the key step is the sign of the covariance between its quality and its chance of winning. That covariance is non-negative whenever 
 \begin_inset Formula $g_{i}$
 \end_inset
  is non-decreasing in 
 \begin_inset Formula $\mu_{i}$
 \end_inset
- , and this is where independence enters. Using the threshold representation 
+ . Independence is one way to establish this monotonicity. Using the threshold representation 
 \begin_inset CommandInset ref
 LatexCommand eqref
 reference "eq:l2-threshold"
@@ -277,7 +283,7 @@ reference "eq:l2-threshold"
 
 \begin_layout Standard
 \begin_inset Formula \begin{equation}
-g_{i}(\mu_{i})=P\bigl(W_{i}<\mu_{i}\mid\mu_{i}\bigr)\overset{W_{i}\perp\mu_{i}}{=}F_{W_{i}}(\mu_{i}).\label{eq:l2-cdf}
+g_{i}(\mu_{i})=P\bigl(W_{i}<\mu_{i}\mid\mu_{i}\bigr)\overset{W_{i}\perp\mu_{i}}{=}F_{W_{i}}(\mu_{i}^{-}).\label{eq:l2-cdf}
 \end{equation}
 \end_inset
 \end_layout
@@ -292,7 +298,7 @@ Under independence
  is the distribution function of the bar 
 \begin_inset Formula $W_{i}$
 \end_inset
- evaluated at 
+ evaluated just below 
 \begin_inset Formula $\mu_{i}$
 \end_inset
  — automatically non-decreasing. This is the very same fact the paper invokes as 
@@ -301,7 +307,7 @@ Under independence
 cuts off the lower tail
 \begin_inset Quotes erd
 \end_inset
- ; the independence hinge is identical, only relabeled. With 
+ ; both steps use the same dependence restriction. With 
 \begin_inset Formula $g_{i}$
 \end_inset
  non-decreasing, each term of 
@@ -338,15 +344,15 @@ If every idea shares a common mean
  , both sides equal 
 \begin_inset Formula $m$
 \end_inset
- and post hoc weakly wins.
+ and post hoc weakly wins. Strict improvement requires a positive covariance for at least one idea with a positive probability of winning.
 \end_layout
 
 \begin_layout Section
-Weakening independence: positive dependence is allowed
+Weakening independence: dependence can be allowed
 \end_layout
 
 \begin_layout Standard
-Independence is more than the proof needs. The only requirement is that 
+Independence is more than the proof needs. A sufficient condition for the covariance argument is that 
 \begin_inset Formula $g_{i}$
 \end_inset
  be non-decreasing in 
@@ -363,7 +369,7 @@ Independence is more than the proof needs. The only requirement is that
 
 \begin_layout Standard
 \begin_inset Formula \begin{equation}
-D_{i}\equiv\hat{\mu}_{i}-\max_{j\neq i}\hat{\mu}_{j},\qquad g_{i}(\mu_{i})=P\bigl(D_{i}>0\mid\mu_{i}\bigr).\label{eq:l2-margin}
+D_{i}\equiv\hat{\mu}_{i}-\max_{j\in S\setminus\{i\}}\hat{\mu}_{j},\qquad g_{i}(\mu_{i})=P\bigl(D_{i}>0\mid\mu_{i}\bigr).\label{eq:l2-margin}
 \end{equation}
 \end_inset
 \end_layout
@@ -381,7 +387,7 @@ A sufficient condition is that
  rises with 
 \begin_inset Formula $\mu_{i}$
 \end_inset
- and the covariance step goes through. That splits into two channels, and independence is only one way to satisfy each.
+ and the covariance step goes through. This condition concerns the joint behavior of an idea and its rivals, not just their separate conditional distributions.
 \end_layout
 
 \begin_layout Itemize
@@ -392,27 +398,27 @@ Own channel.
  
 \begin_inset Formula $\hat{\mu}_{i}=\mu_{i}+\varepsilon_{i}$
 \end_inset
- should be stochastically increasing in 
+ can be stochastically increasing in 
 \begin_inset Formula $\mu_{i}$
 \end_inset
  — the measurement tracks the truth. Independence 
 \begin_inset Formula $\varepsilon_{i}\perp\mu_{i}$
 \end_inset
- is one case, but 
+ is one case; 
 \emph on
 positive
 \emph default
- dependence between noise and quality also qualifies, and it only strengthens the lemma: if better ideas draw upward noise, a win is even more informative about quality, so the covariance in 
+ dependence between noise and quality can also qualify when the rivals are suitably independent: better ideas then tend to draw higher measurements, so their win probability rises. The covariance in 
 \begin_inset CommandInset ref
 LatexCommand eqref
 reference "eq:l2-cov"
 
 \end_inset
- is larger. What this rules out is strong 
+ is then non-negative. Some negative noise-quality dependence is harmless too: if noise equals minus one-half of quality's deviation from its common mean, measured quality still rises with quality and the noise remains mean zero. Only sufficiently adverse dependence can break monotonicity. Strong 
 \emph on
 negative
 \emph default
- dependence — noise that systematically inflates bad ideas — which can make 
+ dependence — noise that systematically inflates bad ideas — can make 
 \begin_inset Formula $\hat{\mu}_{i}$
 \end_inset
  non-monotone in 
@@ -427,19 +433,19 @@ negative
 Rival channel.
 \emph default
  
-\begin_inset Formula $\max_{j\neq i}\hat{\mu}_{j}$
+\begin_inset Formula $\max_{j\in S\setminus\{i\}}\hat{\mu}_{j}$
 \end_inset
- should not rise with 
+ must not rise too quickly with 
 \begin_inset Formula $\mu_{i}$
 \end_inset
- . Independence across ideas gives this, and negative cross-idea dependence is also fine. Positive cross-idea dependence works against the result: if idea 
+ . Independence of rival measurements from own quality gives a simple sufficient case. Negative cross-idea dependence may help, while positive cross-idea dependence may hurt: if idea 
 \begin_inset Formula $i$
 \end_inset
- being good makes its rivals look good too, the bar rises just when quality is high.
+ being good makes its rivals look good too, the bar rises just when quality is high. Neither sign alone settles the win probability; the dependence between own and rival measurements also matters.
 \end_layout
 
 \begin_layout Standard
-Concretely, the own-channel condition has a simple sufficient form:
+With rival measurements jointly independent of the own quality-and-noise pair, a simple sufficient own-channel condition is:
 \end_layout
 
 \begin_layout Quote
@@ -465,11 +471,11 @@ stochastically increasing
 \end_layout
 
 \begin_layout Standard
-So the assumption Lemma 2 truly needs is
+Thus, one sufficient weakening of independence is
 \emph on
 monotonicity
 \emph default
- — the measurement moves with the truth, and rivals do not move with it — rather than statistical independence. Positive noise-quality dependence is not merely tolerated; it reinforces the result. The asymmetry is worth keeping in mind: on the own channel positive dependence helps, while on the rival channel it is negative dependence that is safe.
+ of the win probability in own quality, plus a common prior mean across eligible ideas. Positive noise-quality dependence can help, and negative dependence need not hurt. The decisive object is the conditional distribution of the winning margin, which includes both own and rival measurements.
 \end_layout
 
 \begin_layout Section
@@ -477,17 +483,17 @@ What actually differs between the two proofs
 \end_layout
 
 \begin_layout Standard
-The two proofs share one engine — the winner cleared a bar that moves the right way with its own quality, so it is above average — and one hidden monotonicity assumption. They differ only in the last step.
+The two proofs share one engine: an idea's chance of winning rises with its quality, so selection raises its expected quality. They differ mainly in how they handle the averaging step.
 \end_layout
 
 \begin_layout Itemize
-The paper stops at a per-idea statement 
+The paper states the selected-versus-uniform comparison 
 \begin_inset CommandInset ref
 LatexCommand eqref
 reference "eq:l2-lemma"
 
 \end_inset
- and reads it as the a priori versus post hoc comparison. That reading is exact when the ideas are identically distributed, which the model assumes.
+ , but its lower-tail argument applies directly only to each fixed idea. Passing from those individual comparisons to the selected-versus-uniform comparison requires averaging over winners. A common prior mean makes that passage valid. The paper does not state an identical-distribution assumption in its model setup.
 \end_layout
 
 \begin_layout Itemize
@@ -497,21 +503,21 @@ LatexCommand eqref
 reference "eq:l2-weights"
 
 \end_inset
- . This shows the a priori versus post hoc comparison needs only a common prior 
+ . This shows that a common prior 
 \emph on
 mean
 \emph default
- across ideas, not the full identical-distribution assumption — equal variances and the shape of the quality density are irrelevant to validity. It also exhibits the failure boundary: with heterogeneous means the per-idea inequality still holds, but the winner-weighted average can fall below the uniform average, and the lemma reverses.
+ across ideas suffices for the a priori versus post hoc comparison; equal variances and the shape of the quality density are irrelevant to this proof. With heterogeneous means, each per-idea comparison may still hold while the winner-weighted average falls below the uniform average.
 \end_layout
 
 \begin_layout Standard
-This extra generality is modest. A priori theorizing is modeled as a uniform draw from 
+The common-mean condition is an assumption, not a consequence of uniform a priori selection from 
 \begin_inset Formula $S$
 \end_inset
- , which already presumes the ideas in 
+ . A uniform draw is mathematically well-defined even if the ideas in 
 \begin_inset Formula $S$
 \end_inset
- look equally good beforehand; if one had a higher known mean, a priori theorizing would just pick it rather than draw at random. So the common-mean condition is close to forced by the setup. The one genuinely new degree of freedom is that ideas may differ in dispersion and in measurement precision, so long as they are equal in ex-ante mean.
+ have different prior means. A decision-maker who knows those means might prefer another a priori rule, but that does not change the stated uniform benchmark. With a common mean, ideas may still differ in dispersion and measurement precision.
 \end_layout
 
 \begin_layout Section
@@ -520,9 +526,9 @@ Bottom line
 
 \begin_layout Standard
 Both proofs of Lemma 2 turn on the same monotonicity step — the paper's cut-off-the-lower-tail and the alternative's 
-\begin_inset Formula $g_{i}=F_{W_{i}}$
+\begin_inset Formula $g_{i}(x)=F_{W_{i}}(x^{-})$
 \end_inset
- — so neither is independence-free. But that step needs less than independence: it needs the measurement to track the truth, which permits positive noise-quality dependence and only forbids negative dependence. The explicit-weighting form adds nothing to the engine; it just makes the final averaging visible, which isolates the remaining requirement as a common mean across ideas and shows that homoskedasticity and the density shape are red herrings for whether the lemma holds.
+ — so both use a condition that makes winning more likely as quality rises. Independence is sufficient, but not necessary. Dependence of either sign may be compatible with the result; it is the win probability that matters. The explicit-weighting form makes the final averaging visible. Under a common mean it yields a weak inequality, with strict improvement when at least one covariance is positive; equal variances and a particular density shape are unnecessary.
 \end_layout
 
 \end_body
