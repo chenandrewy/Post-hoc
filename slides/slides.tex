@@ -10,7 +10,7 @@
 
 \newif\ifanimate
 \animatetrue
-% \animatefalse   % uncomment for handout (no overlays)
+\animatefalse   % uncomment for handout (no overlays)
 
 \ifanimate
 \documentclass[xcolor=dvipsnames, onlymath, aspectratio=169]{beamer}
@@ -90,6 +90,30 @@
 \newcommand{\Ical}{\mathcal{I}}
 \newcommand{\DL}{\left[\text{Darwinian Learning}\right]}
 \newcommand{\SL}{\left[\text{Statistical Learning}\right]}
+\newcommand{\optimalposthocblock}{%
+    \begin{propositionblock}{Proposition 2: Optimal Post Hoc Theory}
+        \begin{equation}\tag{1}
+            E(\mu_{\istar} \mid \Dcal, \muhat_{\istar} > h) > E(\mu_{\istar} \mid \Tcal, \muhat_{\istar} > h)
+        \end{equation}
+        \vspace{-0ex}
+        iff
+        \begin{align*}
+            \SL &> \DL
+        \end{align*}
+        \vspace{-0ex}
+        where
+        \begin{align*}
+            \DL &\equiv
+            \underbrace{\bigl[ P(G \mid \Tcal, \cdot) - P(G \mid \Dcal, \cdot) \bigr]}_{\text{Darwinian selection (Prop 1)}}
+            \times
+            \underbrace{\bigl[ E(\mu_{\istar} \mid G, \Tcal, \cdot) - E(\mu_{\istar} \mid B, \Tcal, \cdot) \bigr]}_{\text{how much better $G$ ideas are, \emph{a priori}}} \\[0.5em]
+            \SL &\equiv
+            \sum_{\theta \in \{G, B\}} P(\theta \mid \Dcal, \cdot)
+            \underbrace{\bigl[ E(\mu_{\istar} \mid \theta, \Dcal, \cdot) - E(\mu_{\istar} \mid \theta, \Tcal, \cdot) \bigr]}_{\text{how much ideas improve with data}}
+        \end{align*}
+        and $\cdot$ denotes conditioning on $\muhat_{\istar} > h$
+    \end{propositionblock}%
+}
 
 % --- aside slide: light-gray canvas with an italic frame title --- %
 \newenvironment{asideframe}{%
@@ -923,73 +947,56 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-25 Optimal \emph{post hoc} theory
-\begin{frame}[t,label=prop2]{Optimal \emph{post hoc} theory}
-    \hl{manually revisit. can we make this cleaner? this is the key result}
-    \begin{propositionblock}{Proposition 2 (this paper): Optimal Post Hoc Theory}
-        \begin{align*}
-            E(\mu_{\istar} \mid \Dcal, \muhat_{\istar} > h) > E(\mu_{\istar} \mid \Tcal, \muhat_{\istar} > h)
-            \quad \text{iff} \quad
-            \SL > \DL
-        \end{align*}
-        \smallskip
-        \begin{align*}
-            \DL &\equiv
-            \underbrace{\bigl[ P(G \mid \Tcal, \cdot) - P(G \mid \Dcal, \cdot) \bigr]}_{\text{Darwinian selection (Prop 1)}}
-            \times
-            \underbrace{\bigl[ E(\mu_{\istar} \mid G, \Tcal, \cdot) - E(\mu_{\istar} \mid B, \Tcal, \cdot) \bigr]}_{\text{how much better $G$ is, \emph{a priori}}} \\[0.5em]
-            \SL &\equiv
-            \sum_{\theta \in \{G, B\}} P(\theta \mid \Dcal, \cdot)
-            \underbrace{\bigl[ E(\mu_{\istar} \mid \theta, \Dcal, \cdot) - E(\mu_{\istar} \mid \theta, \Tcal, \cdot) \bigr]}_{\text{how much type $\theta$ improves with data}}
-        \end{align*}
-        {\footnotesize where $\cdot$ denotes conditioning on $\muhat_{\istar} > h$}
-    \end{propositionblock}
-    \hyperlink{proof2}{\beamerbutton{Proof}}
-\end{frame}
-
-%-SLIDE-26 Two effects
-\begin{frame}[t]{Two effects}
-    \begin{itemize}
-        \item \red{Darwinian Learning}
-        \begin{itemize}
-            \item Ultimate effect of Darwinian selection (Prop 1)
-            \item Only matters to the extent $G$ types find higher $\mu_{\istar}$ than $B$ types
-            \item Maher / KLS's mechanism
-        \end{itemize} \medskip \pause
-
-        \item \green{Statistical Learning}
-        \begin{itemize}
-            \item How $\mu_{\istar}$ improves when theorists see data ($\Dcal$)
-            \item Like a Bayesian updating on new evidence
-            \item Howson--Franklin's intuition; ruled out by assumption in Maher / KLS
-        \end{itemize} \medskip \pause
-
-        \item \blue{No hard and fast rule}
-        \begin{itemize}
-            \item Extremely noisy data $\Rightarrow$ Statistical Learning miniscule
-            \item All theory types the same $\Rightarrow$ Darwinian Learning zero
-        \end{itemize} \medskip \pause
-
-        \item History has both: Mendeleev's elements (\emph{a priori}) vs Planck's radiation law (\emph{post hoc})
-    \end{itemize}
-\end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                  Section 3: When is post hoc optimal?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{When is post hoc theorizing optimal?}
+\section{Optimal Post-Hoc Theorizing}
 
-%-SLIDE-27 Untitled
+%-SLIDE-25 Untitled
 \begin{frame}
     \vfill
     \begin{center}
-        {\Huge\blue{When is \emph{post hoc} theorizing optimal?}}
+        {\Huge\blue{Optimal \emph{post-hoc} theory}}
     \end{center}
     \vfill
 \end{frame}
 \skipcount
 
-%-SLIDE-27 Taking Proposition 2 to simulations
+
+%-SLIDE-25 Untitled
+\begin{frame}[t,label=prop2]
+    \optimalposthocblock
+    \begin{itemize}
+        \item (1) means: \emph{post hoc} theory finds higher quality ideas
+        \item Prop 2: (1) holds depending on a tradeoff between two types of learning
+    \end{itemize}
+    \hyperlink{proof2}{\beamerbutton{Proof}}
+\end{frame}
+
+%-SLIDE-26 Untitled
+\begin{frame}
+    \optimalposthocblock
+    \begin{itemize}
+        \item (1) Darwinian Learning: The Maher / KLS selection mechanism
+        \item (2) Statistical Learning: Ideas improve after observing the data
+    \end{itemize}
+    \hyperlink{proof2}{\beamerbutton{Proof}}
+\end{frame}
+\skipcount % short slide
+
+\begin{frame}
+    \optimalposthocblock
+    \begin{itemize}
+        \item No hard and fast rule on whether \emph{a priori} or \emph{post hoc} is optimal
+        \item Consistent w/ history: some of the best ideas emerged \emph{post hoc} (quantum mechanics)
+    \end{itemize}
+    \hyperlink{proof2}{\beamerbutton{Proof}}
+\end{frame}
+\skipcount % short slide
+
+
+%-SLIDE-28 Taking Proposition 2 to simulations
 \begin{frame}[t]{Taking Proposition 2 to simulations}
     \begin{itemize}
         \item Prop 2: \emph{post hoc} optimal iff \green{Statistical Learning} $>$ \red{Darwinian Learning}
@@ -1017,7 +1024,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-28 Heterogeneity of theories
+%-SLIDE-29 Heterogeneity of theories
 \begin{frame}[t]{Heterogeneity of theories}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1048,7 +1055,7 @@
 \end{frame}
 
 \skipcount
-%-SLIDE-28 Big data: many candidate ideas
+%-SLIDE-29 Big data: many candidate ideas
 \begin{frame}[t,label=bigN]{Big data: many candidate ideas}
 
     \begin{columns}[T]
@@ -1084,7 +1091,7 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-29 Conjecture from CLZ: Darwinian Learning is used up
+%-SLIDE-30 Conjecture from CLZ: Darwinian Learning is used up
 \begin{frame}[t]{Conjecture from CLZ: Darwinian Learning is used up}
     \begin{columns}[T]
     \begin{column}{0.56\textwidth}
@@ -1123,7 +1130,7 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-30 A broader lesson?
+%-SLIDE-31 A broader lesson?
 \begin{frame}[t]{A broader lesson?}
     \hl{placeholder. merge the ideas below; clean up}
     \scriptsize
@@ -1163,7 +1170,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusion}
 
-%-SLIDE-31 Conclusion
+%-SLIDE-32 Conclusion
 \begin{frame}[t]{Conclusion}
     \begin{itemize}
         \item Distrust of \emph{post hoc} theory is largely a relic of idealized, pre-modern statistics
@@ -1195,7 +1202,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \appendix
 
-%-SLIDE-32 Untitled
+%-SLIDE-33 Untitled
 \begin{frame}
     \vfill
     \begin{center}
@@ -1205,7 +1212,7 @@
 \end{frame}
 \skipcount
 
-%-SLIDE-32 Does finance seek falsifiable ideas?
+%-SLIDE-33 Does finance seek falsifiable ideas?
 \begin{frame}[t,label=finance-falsifiability]{Does finance seek falsifiable ideas?}
     \vspace{-0.25em}
     \blue{\faQuoteLeft\ An editor's view of peer review}
@@ -1239,7 +1246,7 @@
 \end{frame}
 
 %-APPENDIX Kerr 1998 on HARKing
-%-SLIDE-33 Kerr (1998): HARKing $\neq$ unfalsifiable
+%-SLIDE-34 Kerr (1998): HARKing $\neq$ unfalsifiable
 \begin{frame}[t,label=kerr-harking]{Kerr (1998): HARKing $\neq$ unfalsifiable}
     \begin{itemize}
         \item Many equate \emph{post hoc} theorizing with unfalsifiability, likely because of Kerr (1998)
@@ -1262,7 +1269,7 @@
     \backbutton{falsifiability}
 \end{frame}
 
-%-SLIDE-34 Proof of Proposition 2
+%-SLIDE-35 Proof of Proposition 2
 \begin{frame}[t,label=proof2]{Proof of Proposition 2}
     Let $\tilde{E}$, $\tilde{P}$ condition on $\muhat_{\istar} > h$. For $\Ical, \Ical' \in \{\Tcal, \Dcal\}$ define
     \begin{align*}
@@ -1283,7 +1290,7 @@
     \backbutton{prop2}
 \end{frame}
 
-%-SLIDE-35 Big data as sample size: $\muhat_i$ as a t-statistic
+%-SLIDE-36 Big data as sample size: $\muhat_i$ as a t-statistic
 \begin{frame}[t,label=bigJ]{Big data as sample size: $\muhat_i$ as a t-statistic}
     \begin{itemize}
         \item For each idea $i = 1, \ldots, N$, observe $J$ data points indexed by $j$:
@@ -1307,7 +1314,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-36 Big data as sample size
+%-SLIDE-37 Big data as sample size
 \begin{frame}[t]{Big data as sample size}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1339,7 +1346,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-37 Few candidate ideas: a Darwinian Learning hump
+%-SLIDE-38 Few candidate ideas: a Darwinian Learning hump
 \begin{frame}[t,label=smallN]{Few candidate ideas: a Darwinian Learning hump}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1370,7 +1377,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-38 What if $\mu$ changes post-sample?
+%-SLIDE-39 What if $\mu$ changes post-sample?
 \begin{frame}[t,label=deltamu]{What if $\mu$ changes post-sample?}
     \begin{itemize}
         \item Arbitrage (McLean-Pontiff 2016) or secular decline: in-sample $= \mu_i + \Delta\mu_i + e_i$, post-sample $= \mu_i + \Delta\mu_i$ \smallskip \pause
