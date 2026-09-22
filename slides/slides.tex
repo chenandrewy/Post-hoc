@@ -10,7 +10,7 @@
 
 \newif\ifanimate
 \animatetrue
-\animatefalse   % uncomment for handout (no overlays)
+% \animatefalse   % uncomment for handout (no overlays)
 
 \ifanimate
 \documentclass[xcolor=dvipsnames, onlymath, aspectratio=169]{beamer}
@@ -250,22 +250,20 @@
 \end{frame}
 
 %-SLIDE-02 Result: peer review $\approx$ data mining
-\begin{frame}[t]{Result: peer review $\approx$ data mining}
+\begin{frame}[t]{Result: publications' performance $\approx$ data mining}
     \begin{columns}[T]
     \begin{column}{0.45\textwidth}
         \begin{itemize}
-            \item Returns normalized to 100 bps in original sample \medskip \pause
-
             \item \blue{Published}: $\approx50\%$ survives post-sample
             \begin{itemize}
                 \item [] McLean-Pontiff (2016)
-            \end{itemize} \medskip \pause
+            \end{itemize} \medskip 
 
             \item \red{Data-mined}: $\approx 50\%$ survives too 
             \begin{itemize}
                 \item [] Chen-Lopez'-Zimm' 2024
             \end{itemize}
-            \medskip \pause
+            \medskip 
 
         \end{itemize}
     \end{column}
@@ -273,8 +271,8 @@
         \centering
         \ifanimate
             \includegraphics<1>[width=\textwidth]{Fig_DM_t_min_2_0.pdf}%
-            \includegraphics<2>[width=\textwidth]{Fig_DM_t_min_2.pdf}%
-            \includegraphics<3->[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}%
+            \includegraphics<2->[width=\textwidth]{Fig_DM_t_min_2.pdf}%
+            % \includegraphics<2->[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}%
         \else
             \includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}%
         \fi
@@ -292,25 +290,29 @@
                 \item e.g Fama--French 1992 (BMdec) is largely empirical
             \end{itemize} \smallskip
 
-            \item Theory $\not\Rightarrow$  higher post-sample returns
+            \onslide<2->{
+            \item Theory $\not\Rightarrow$  higher post-sample returns%
+        }%
+        \onslide<3->{
             \begin{itemize}
-                \item More structure $\approx$ lower post-sample returns
+                \item \red{More structure $\approx$ lower post-sample returns}
+        }%
+        \onslide<4->{
                 \item Quantitative dynamic equilibrium models $\approx$ lowest returns
-                \item [] e.g. Eisfeldt--Papanikolaou's 2013 model of organizational capital risk (OrgCap)
+                \item [] \emph{e.g. Eisfeldt--Papanikolaou's 2013 model of organizational capital risk (OrgCap)}
+                }%
             \end{itemize}
 
         \end{itemize}
     \end{column}
     \begin{column}{0.54\textwidth}
         \centering
-        \onslide<2->{
         \ifanimate
-            \includegraphics<2>[width=\textwidth]{Fig_DecayVsModel_NamesMeans_0_relabel.pdf}%
-            \includegraphics<3->[width=\textwidth]{Fig_DecayVsModel_NamesMeans_relabel.pdf}%
+            % \includegraphics<1-2>[width=\textwidth]{Fig_DecayVsModel_NamesMeans_0_relabel.pdf}%
+            \includegraphics<1->[width=\textwidth]{Fig_DecayVsModel_NamesMeans_relabel.pdf}%
         \else
             \includegraphics[width=\textwidth]{Fig_DecayVsModel_NamesMeans_relabel.pdf}%
         \fi
-        }
     \end{column}
     \end{columns}
 \end{frame}
