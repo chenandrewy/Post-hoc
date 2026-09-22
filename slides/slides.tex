@@ -89,8 +89,8 @@
 \newcommand{\Dcal}{\mathcal{D}}
 \newcommand{\Tcal}{\mathcal{T}}
 \newcommand{\Ical}{\mathcal{I}}
-\newcommand{\DL}{\left[\text{Darwinian Learning}\right]}
-\newcommand{\SL}{\left[\text{Statistical Learning}\right]}
+\newcommand{\DL}{\textcolor{ChenRed}{\left[\text{Darwinian Learning}\right]}}
+\newcommand{\SL}{\textcolor{ChenGreen}{\left[\text{Statistical Learning}\right]}}
 \newcommand{\optimalposthocblock}{%
     \begin{propositionblock}{Proposition 2: Optimal Post Hoc Theory}
         \begin{equation}\tag{1}
@@ -99,16 +99,16 @@
         \vspace{-0ex}
         iff
         \begin{align*}
-            \textcolor{ChenGreen}{\SL} &> \textcolor{ChenRed}{\DL}
+            \SL &> \DL
         \end{align*}
         \vspace{-0ex}
         where
         \begin{align*}
-            \textcolor{ChenRed}{\DL} &\equiv
+            \DL &\equiv
             \underbrace{\bigl[ P(G \mid \Tcal, \cdot) - P(G \mid \Dcal, \cdot) \bigr]}_{\text{Darwinian selection (Prop 1)}}
             \times
             \underbrace{\bigl[ E(\mu_{\istar} \mid G, \Tcal, \cdot) - E(\mu_{\istar} \mid B, \Tcal, \cdot) \bigr]}_{\text{how much better $G$ ideas are, \emph{a priori}}} \\[0.5em]
-            \textcolor{ChenGreen}{\SL} &\equiv
+            \SL &\equiv
             \sum_{\theta \in \{G, B\}} P(\theta \mid \Dcal, \cdot)
             \underbrace{\bigl[ E(\mu_{\istar} \mid \theta, \Dcal, \cdot) - E(\mu_{\istar} \mid \theta, \Tcal, \cdot) \bigr]}_{\text{how much ideas improve with data}}
         \end{align*}
@@ -292,7 +292,7 @@
             \end{itemize} \smallskip
 
             \onslide<2->{
-            \item Theory $\not\Rightarrow$  higher post-sample returns%
+            \item Theory $\not\Rightarrow$  higher post-sample ret%
         }%
         \onslide<3->{
             \begin{itemize}
@@ -362,7 +362,7 @@
             \item Statistics was obsessed with unbiasedness (Efron 2001) $\Rightarrow$ no wonder we're suspicious
         \end{itemize} \medskip \pause
 
-        \item If the goal is \blue{a performant idea}:
+        \item If the goal is the most \blue{ performant idea}:
         \begin{itemize}
             \item Optimal method trades off two effects
             \item \red{Darwinian Learning}: \emph{a priori} theorizing weeds out bad theories
@@ -753,8 +753,8 @@
 \begin{frame}[t]
     \optimalposthocblock
     \begin{itemize}
-        \item (1) Darwinian Learning: The Maher / KLS selection mechanism
-        \item (2) Statistical Learning: Ideas improve after observing the data
+        \item (1) \red{Darwinian Learning}: The Maher / KLS selection mechanism
+        \item (2) \green{Statistical Learning}: Ideas improve after observing the data
     \end{itemize}
     \hyperlink{proof2}{\beamerbutton{Proof}}
 \end{frame}
@@ -778,10 +778,10 @@
         \item Two types of learning
         {\small
         \begin{align*}
-            \textcolor{ChenGreen}{\SL} &\equiv
+            \SL &\equiv
             \sum_{\theta \in \{G, B\}} P(\theta \mid \Dcal, \cdot)
             \underbrace{\bigl[ E(\mu_{\istar} \mid \theta, \Dcal, \cdot) - E(\mu_{\istar} \mid \theta, \Tcal, \cdot) \bigr]}_{\text{how much ideas improve with data}} \\[0.5em]
-            \textcolor{ChenRed}{\DL} &\equiv
+            \DL &\equiv
             \underbrace{\bigl[ P(G \mid \Tcal, \cdot) - P(G \mid \Dcal, \cdot) \bigr]}_{\text{Darwinian selection (Prop 1)}}
             \times
             \underbrace{\bigl[ E(\mu_{\istar} \mid G, \Tcal, \cdot) - E(\mu_{\istar} \mid B, \Tcal, \cdot) \bigr]}_{\text{how much better $G$ ideas are, \emph{a priori}}}
@@ -817,8 +817,8 @@
             \item Moving left to right
             \begin{itemize}
                 \item Post-hoc theory becomes worse and worse
-                \item Statistical learning decreases
-                \item Darwinian learning increases
+                \item \green{Statistical Learning} decreases
+                \item \red{Darwinian Learning} increases
             \end{itemize} \medskip \pause
 
 
@@ -833,8 +833,7 @@
     \end{columns}
 \end{frame}
 
-\skipcount
-%-SLIDE-20 Comparative statics: Big data
+%-SLIDE-21 Comparative statics: Big data
 \begin{frame}[t,label=bigN]{Comparative statics: Big data}
 
     \begin{columns}[T]
@@ -852,8 +851,8 @@
             \item Moving left to right
             \begin{itemize}
                 \item Post-hoc theory becomes better and better
-                \item Statistical learning increases
-                \item Darwinian learning decreases
+                \item \green{Statistical Learning} increases
+                \item \red{Darwinian Learning} decreases
             \end{itemize} \smallskip \pause
 
             \item Implication:
@@ -869,7 +868,7 @@
 
 \section{Application}
 
-%-SLIDE-21 Untitled
+%-SLIDE-22 Untitled
 \begin{frame}
     \vfill
     \begin{center}
@@ -879,8 +878,8 @@
 \end{frame}
 \skipcount
 
-%-SLIDE-21 Chen-Lopez'-Zimm' 2024, Revisited
-\begin{frame}[t]{Chen-Lopez'-Zimm' 2024, Revisited }
+%-SLIDE-22 Mapping the model to asset pricing
+\begin{frame}[t]{Mapping the model to asset pricing}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
         \centering
@@ -912,7 +911,7 @@
                 \item Published vs data-mined
             \end{itemize}
 
-            \item Straightforward mapping to model:
+            \item Straightforward mapping:
         \begin{itemize}
             \item $\istar$ = selected stock return predictor  \pause
 
@@ -923,10 +922,10 @@
         \end{itemize}
           \item Hard to do much with this \medskip
 
-          \item Key variable is unobserved:
+          \item Key variables unobserved:
             \begin{itemize}
                 \item Whether $\istar$ is selected \emph{a priori} or \emph{post hoc}
-                \item Cannot infer from $\mu_i$ (Prop 2)
+                \item Cannot infer \emph{post hoc} from $\mu_i$ (\blue{Prop 2})
             \end{itemize}
 
         \end{itemize}
@@ -935,7 +934,7 @@
 \end{frame}
 
 
-%-SLIDE-22 Flipping the Perspective
+%-SLIDE-23 Flipping the Perspective
 \begin{frame}[t]{Flipping the Perspective}
     \vfill
     \begin{columns}[c]
@@ -955,15 +954,15 @@
     \begin{column}{0.54\textwidth}
     \begin{itemize}
         \setlength{\itemsep}{0.9em}
-        \item \purple{Re-interpret post-sample returns as $\muhat_{\istar}$}
+        \item \purple{Re-interpret post-sample returns as $\muhat_{\istar}$} \pause
         \begin{itemize}
-            \item Papers make (implicit) predictions about this region, \emph{a priori} 
-        \end{itemize}
+            \item Must argue: Papers make (implicit) predictions about this region, \emph{a priori}
+        \end{itemize} \pause
 
         \item \red{Intepret data-mined as $B$ theory ideas}
         \begin{itemize}
             \item Can use AI / cheap labor to add a ``theory'' to these predictors
-        \end{itemize}
+        \end{itemize} \pause
 
         \item Question: are any published theories $G$?
     \end{itemize}
@@ -976,7 +975,7 @@
                 &> P(\muhat_{\istar} > h \mid B, \Tcal)
             \end{align*}
         \end{propositionblock}
-    \end{minipage} \smallskip
+    \end{minipage} \smallskip \pause
 
     \begin{itemize}
         \item \blue{Implication: $G$ theories are rare}
@@ -986,8 +985,8 @@
     \vfill
 \end{frame}
 
-%-SLIDE-23 Implications for Darwinian and Statistical Learning
-\begin{frame}[t]{Implications for Darwinian and Statistical Learning}
+%-SLIDE-24 Implications for Darwinian Learning and Statistical Learning
+\begin{frame}[t]{Implications for Darwinian Learning and Statistical Learning}
     \begin{columns}[c]
     \begin{column}{0.46\textwidth}
         \centering
@@ -1025,15 +1024,15 @@
                     &> \textcolor{ChenRed}{\text{Darwinian Learning}}
             \end{align*}
         \end{propositionblock}
-        \end{minipage}
+        \end{minipage} \smallskip \pause
         \begin{itemize}
-            \item $\Rightarrow$ \emph{post hoc} theory is optimal
+            \item [$\Rightarrow$] \emph{post hoc} theory is optimal
         \end{itemize}
     \end{column}
     \end{columns}
 \end{frame}
 
-%-SLIDE-24 Is cross-sectional asset pricing an outlier?
+%-SLIDE-25 Is cross-sectional asset pricing an outlier?
 \begin{frame}[t]{Is cross-sectional asset pricing an outlier?}
     \begin{columns}[T]
     \begin{column}{0.52\textwidth}
@@ -1081,7 +1080,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusion}
 
-%-SLIDE-25 Conclusion
+%-SLIDE-26 Conclusion
 \begin{frame}[t]{Conclusion}
     \begin{itemize}
         \item \emph{Post hoc} theory is viewed with suspicion
@@ -1111,7 +1110,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \appendix
 
-%-SLIDE-26 Untitled
+%-SLIDE-27 Untitled
 \begin{frame}
     \vfill
     \begin{center}
@@ -1121,7 +1120,7 @@
 \end{frame}
 \skipcount
 
-%-SLIDE-26 Does finance seek falsifiable ideas?
+%-SLIDE-27 Does finance seek falsifiable ideas?
 \begin{frame}[t,label=finance-falsifiability]{Does finance seek falsifiable ideas?}
     \vspace{-0.25em}
     \blue{\faQuoteLeft\ An editor's view of peer review}
@@ -1155,7 +1154,7 @@
 \end{frame}
 
 %-APPENDIX Kerr 1998 on HARKing
-%-SLIDE-27 Kerr (1998): HARKing $\neq$ unfalsifiable
+%-SLIDE-28 Kerr (1998): HARKing $\neq$ unfalsifiable
 \begin{frame}[t,label=kerr-harking]{Kerr (1998): HARKing $\neq$ unfalsifiable}
     \begin{itemize}
         \item Many equate \emph{post hoc} theorizing with unfalsifiability, likely because of Kerr (1998)
@@ -1178,7 +1177,7 @@
     \backbutton{falsifiability}
 \end{frame}
 
-%-SLIDE-28 Proof of Proposition 2
+%-SLIDE-29 Proof of Proposition 2
 \begin{frame}[t,label=proof2]{Proof of Proposition 2}
     Let $\tilde{E}$, $\tilde{P}$ condition on $\muhat_{\istar} > h$. For $\Ical, \Ical' \in \{\Tcal, \Dcal\}$ define
     \begin{align*}
@@ -1199,7 +1198,7 @@
     \backbutton{prop2}
 \end{frame}
 
-%-SLIDE-29 Proof of Lemma 2
+%-SLIDE-30 Proof of Lemma 2
 \begin{frame}[t,label=proof-lemma2]{Proof of Lemma 2}
     Ideas $i\in S$ with pairs $(\mu_i,\varepsilon_i)$ independent across $i$, each
     $\varepsilon_i$ independent of its own $\mu_i$, and common mean $E(\mu_i)=\bar\mu$.
@@ -1226,7 +1225,7 @@
     \backbutton{lemma2opt}
 \end{frame}
 
-%-SLIDE-30 Big data as sample size: $\muhat_i$ as a t-statistic
+%-SLIDE-31 Big data as sample size: $\muhat_i$ as a t-statistic
 \begin{frame}[t,label=bigJ]{Big data as sample size: $\muhat_i$ as a t-statistic}
     \begin{itemize}
         \item For each idea $i = 1, \ldots, N$, observe $J$ data points indexed by $j$:
@@ -1250,7 +1249,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-31 Big data as sample size
+%-SLIDE-32 Big data as sample size
 \begin{frame}[t]{Big data as sample size}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1266,7 +1265,7 @@
 
             \item \red{Far left}: baseline $\Var(\mu_i) = 1$, \emph{post hoc} 14\% worse
             \begin{itemize}
-                \item Statistical Learning small, \emph{a priori} optimal
+                \item \green{Statistical Learning} small, \emph{a priori} optimal
             \end{itemize} \medskip \pause
 
             \item \blue{\emph{Post hoc} optimal once $\sqrt{\Var(\muhat_i)} \gtrsim 2$}
@@ -1282,8 +1281,8 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-32 Few candidate ideas: a Darwinian Learning hump
-\begin{frame}[t,label=smallN]{Few candidate ideas: a Darwinian Learning hump}
+%-SLIDE-33 Few candidate ideas: a \red{Darwinian Learning} hump
+\begin{frame}[t,label=smallN]{Few candidate ideas: a \red{Darwinian Learning} hump}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
         \centering
@@ -1294,7 +1293,7 @@
             \item Same model, extended to $N < 100$ (good types know at least one idea)
             \smallskip \pause
 
-            \item \red{$N = 1$}: same idea for both types $\Rightarrow$ no Darwinian Learning
+            \item \red{$N = 1$}: same idea for both types $\Rightarrow$ no \red{Darwinian Learning}
             \smallskip \pause
 
             \item \red{$N \uparrow$ to 100}: good types' best idea improves $\Rightarrow$ Darwinian $\uparrow$
@@ -1313,7 +1312,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-33 What if $\mu$ changes post-sample?
+%-SLIDE-34 What if $\mu$ changes post-sample?
 \begin{frame}[t,label=deltamu]{What if $\mu$ changes post-sample?}
     \begin{itemize}
         \item Arbitrage (McLean-Pontiff 2016) or secular decline: in-sample $= \mu_i + \Delta\mu_i + e_i$, post-sample $= \mu_i + \Delta\mu_i$ \smallskip \pause
