@@ -555,25 +555,16 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-12 In practice, \emph{post hoc} theorizing is optimal
-\begin{frame}[t,label=lemma2opt]{In practice, \emph{post hoc} theorizing is optimal}
-    \begin{itemize}
-        \item Ideal world: estimate every idea \emph{a priori}, rationally sort through all ideas \medskip
-        
-        \pause
-        \item Real world: \blue{limited time}
-        \begin{itemize}
-            \item Research reports a single idea; readers want the highest quality
-            \item Unbiased $\hat{\mu}_i$  is secondary
-        \end{itemize}
-    \end{itemize} \pause
+%-SLIDE-12 But \emph{post hoc} theorizing is more powerful
+\begin{frame}[t,label=lemma2opt]{But \emph{post hoc} theorizing is more powerful}
     \begin{propositionblock}{Lemma 2: \emph{Post hoc} theorizing finds better ideas}
         \begin{align*}
             E\Bigl(\mu_i \,\big|\, i = \arg\max_{i' \in S} \muhat_{i'}\Bigr)
             > E(\mu_i \mid i \sim \mathrm{Unif}(S))
         \end{align*}
-    \end{propositionblock} \pause
+    \end{propositionblock} 
     \begin{itemize}
+        \item In words: choosing the largest $\muhat_i$, post-hoc, leads to higher $\mu_i$ \pause
         \item Intuition: \emph{post hoc} uses both theory ($S$) and data ($\muhat_i$)
     \end{itemize}
     \hyperlink{proof-lemma2}{\beamerbutton{Proof}}
@@ -585,9 +576,10 @@
         \includegraphics[width=0.78\textwidth]{simple-scatter.pdf}
     \end{center}
     \vspace{-0.5em}
-    \footnotesize
-    $N = 100$, $\mu_i \sim N(0,1)$, $\varepsilon_i \sim N(0,1)$, 200 selected ideas. \pause
-    \blue{Dots closer to 45 degree line (unbiased)}, \red{stars further right (better ideas)}.
+    \begin{itemize}
+        \item \blue{a priori} estimates are unbiased (around 45 deg line)
+        \item \red{post hoc} ideas are more powerful (further to the right)
+    \end{itemize}
 \end{frame}
 
 %-SLIDE-14 CLZ through the lens of Lemmas 1 and 2
