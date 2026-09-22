@@ -1,5 +1,5 @@
 # Numerical integration replacement for simulate_fund()'s Proposition 2
-# summaries. See docs/journal/2026-09-19-numerical-integration.lyx.
+# summaries. See docs/journal/260919a-numerical-integration.lyx.
 #
 # Run:     source(here("Code", "helpers", "integrate.r")) after helpers/setup.r and helpers/simulate.r
 # Inputs:  none (base R integrate(), dnorm(), pnorm(), qnorm(), qbeta())
