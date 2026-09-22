@@ -997,7 +997,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-25 Heterogeneity of theories
+%-SLIDE-25 Comparative statics: Heterogeneity of theories
 \begin{frame}[t]{Comparative statics: Heterogeneity of theories}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1031,8 +1031,8 @@
 \end{frame}
 
 \skipcount
-%-SLIDE-25 Big data: many candidate ideas
-\begin{frame}[t,label=bigN]{Big data: many candidate ideas}
+%-SLIDE-25 Comparative statics: Big data
+\begin{frame}[t,label=bigN]{Comparative statics: Big data}
 
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1041,27 +1041,24 @@
     \end{column}
     \begin{column}{0.52\textwidth}
         \begin{itemize}
-            \item Big data as many candidate ideas $N$
+            \item Each point is one parameter set
             \begin{itemize}
-                \item x-axis: ideas per theorist (log scale)
-                \item Good types know the best 1\%
-            \end{itemize} \medskip \pause
-
-            \item \red{Far left}: $N = 100$, \emph{post hoc} 14\% worse
-            \begin{itemize}
-                \item Darwinian $>$ Statistical
-            \end{itemize} \medskip \pause
-
-            \item \blue{Moving right}: \emph{post hoc} optimal for $N \gtrsim 1{,}000$
-            \begin{itemize}
-                \item Statistical Learning $\sim$ max of $N$ draws
-                \item Darwinian Learning flat: all clear $h$
+                \item \blue{x-axis: candidate ideas $N$ per theorist (log scale)}
             \end{itemize} \smallskip \pause
 
-            \item Big data as sample size $J$: similar \hyperlink{bigJ}{\beamerbutton{Appendix}}
-            \smallskip
+            \item Moving left to right
+            \begin{itemize}
+                \item Post-hoc theory becomes better and better
+                \item Statistical learning increases
+                \item Darwinian learning decreases
+            \end{itemize} \smallskip \pause
 
-            \item Small $N$: Darwinian Learning hump \hyperlink{smallN}{\beamerbutton{Appendix}}
+            \item Implication:
+            \begin{itemize}
+                \item \red{Big data $\Rightarrow$ Statistical Learning is Strong $\Rightarrow$ \emph{post hoc} optimal}
+            \end{itemize} \smallskip
+
+            \item Also see: \hyperlink{bigJ}{\beamerbutton{big $J$}}\, \hyperlink{smallN}{\beamerbutton{small-$N$ hump}}
         \end{itemize}
     \end{column}
     \end{columns}
@@ -1080,7 +1077,7 @@
             \end{itemize} \medskip \pause
 
             \item Data is huge
-            
+
             \begin{itemize}
                 \item Here, 29,000 accounting ratios
                 \item \blue{Statistical Learning is large}
