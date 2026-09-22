@@ -573,7 +573,386 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-13 CLZ through the lens of Lemmas 1 and 2
+%-SLIDE-13 An irrelevance result
+\begin{frame}[t]{An irrelevance result}
+    \begin{itemize}
+        \item The Fisherian ideal is impossible: \blue{readers have limited attention}
+        \begin{itemize}
+            \item Raison d'etre of peer review (Klamer-van Dalen 2002) and publication bias
+        \end{itemize} \medskip \pause
+
+        \item Suppose \emph{a priori} theory has two steps
+        \begin{enumerate}
+            \item Researchers study all $i \in S$, write working papers
+            \item Only the largest $\muhat_i$ becomes well-known
+        \end{enumerate} \medskip \pause
+
+        \item Quality of \emph{a priori} theorizing is then
+        \begin{align*}
+            E\Bigl(\mu_i \,\big|\, i \in S, i = \arg\max_{i' \in S} \muhat_{i'}\Bigr)
+            = E\Bigl(\mu_i \,\big|\, i = \arg\max_{i' \in S} \muhat_{i'}\Bigr)
+        \end{align*}
+        \red{Exactly the same as \emph{post hoc} theorizing} \medskip \pause
+
+        \item Well-known in philosophy (Hempel 1966; Lakatos 1970)
+        \begin{itemize}
+            \item Broken if theories differ in \blue{unobserved quality} (Maher 1988; KLS 1992, 1996)
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                      Section 2: Heterogeneous theories
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Heterogeneous theories}
+
+%-SLIDE-14 Untitled
+\begin{frame}
+    \vfill
+    \begin{center}
+        {\Huge\blue{Heterogeneous theories}}
+    \end{center}
+    \vfill
+\end{frame}
+\skipcount
+
+%-SLIDE-14 Additional assumptions (1/2): theory types and publication
+\begin{frame}[t]{Additional assumptions (1/2): theory types and publication}
+    \begin{itemize}
+        \item \blue{Theory type} $\theta \in \{G, B\}$ (unknown): good or bad \medskip
+        \item \blue{Info set} $\Ical \in \{\Tcal, \Dcal\}$ (known)
+        \begin{itemize}
+            \item $\Dcal$: theorist sees $\muhat_1, ..., \muhat_N$ (\emph{post hoc})
+            \item $\Tcal$: theorist sees none of them (\emph{a priori})
+        \end{itemize} \medskip
+        \item Combining (Theory type, info set) leads to an idea    
+        \begin{itemize}
+            \item e.g. $\istar \mid G, \Tcal$ = idea from a good type theorizing \emph{a priori}
+        \end{itemize} \medskip \pause
+        \item \blue{Publication hurdle}: readers uninterested unless $\muhat_{\istar} > h$
+        \begin{itemize}
+            \item $h$ = economic and/or statistical hurdle 
+        \end{itemize} \medskip \pause
+        \item Timing
+        \begin{center}
+        \begin{tikzpicture}[
+            node distance=6mm and 4mm,
+            box/.style={draw, rounded corners, align=center, font=\small, inner sep=4pt, minimum height=9mm},
+            arr/.style={-{Stealth}, thick}
+        ]
+            \node[box] (n1) {Nature draws\\ $\mu_i$, $\varepsilon_i$, $\theta$};
+            \node[box, right=of n1] (n2) {Theorist gets info set\\ $\Ical \in \{\Tcal, \Dcal\}$};
+            \node[box, right=of n2] (n3) {Theory picks\\ $\istar \mid \theta, \Ical$};
+            \node[box, right=of n3] (n4) {Readers see $\muhat_{\istar}$\\ publish or not};
+            \draw[arr] (n1) -- (n2);
+            \draw[arr] (n2) -- (n3);
+            \draw[arr] (n3) -- (n4);
+        \end{tikzpicture}
+        \end{center}
+    \end{itemize}
+\end{frame}
+
+%-SLIDE-15 Additional assumptions (2/2): good theories vs bad theories
+\begin{frame}[t]{Additional assumptions (2/2): good theories vs bad theories}
+    \begin{itemize}
+        \item Purposefully simple assumptions \medskip 
+        \item \blue{If \emph{a priori} theorizing ($\Tcal$), good ($G$) generates higher $\mu_{\istar}$}
+        \begin{align*}
+            P(\mu_{\istar} > x \mid G, \Tcal) \geq P(\mu_{\istar} > x \mid B, \Tcal) \quad \forall x
+        \end{align*}
+        \vspace{-2ex}
+        \begin{itemize}
+            \item (First order stochastic dominance)
+            \item Clean way of modeling ``good theories are better''
+        \end{itemize}
+        \vspace{2ex} \pause
+        \item \blue{If \emph{post hoc} theorizing ($\Dcal$), bad $B$ just picks the max}
+        \begin{align*}
+            P\Bigl(\istar = \arg\max_{i \in S} \muhat_i \,\big|\, B, \Dcal\Bigr) = 1
+        \end{align*}
+        \vspace{-2ex}
+        \begin{itemize}
+            \item e.g. $B$ has a flat prior on $S$ 
+            \item How $G$ theories work under \emph{post hoc} is unrestricted
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+%-SLIDE-16 Darwinian learning
+\begin{frame}[t]{Darwinian learning}
+    \begin{propositionblock}{Lemma 3: heterogeneous measured quality}
+        \begin{align*}
+            P(\muhat_{\istar} > h \mid G, \Tcal) > P(\muhat_{\istar} > h \mid B, \Tcal)
+        \end{align*}
+    \end{propositionblock} \pause
+    \vfill
+    \begin{itemize}
+        \setlength{\itemsep}{0.75em}
+        \item If ideas are selected \emph{a priori} ($\Tcal$),
+        \begin{itemize}
+            \item good theories produce higher measured quality (prob $\muhat_{\istar} > h$ is higher)
+        \end{itemize}
+        \item Kind of obvious
+        \item But it provides a nice reintepretation of CLZ
+        \begin{itemize}
+            \item CLZ is a test of whether good theories exist
+        \end{itemize}
+    \end{itemize}
+    \vfill
+\end{frame}
+
+%-SLIDE-17 Darwinian selection of theories
+\begin{frame}[t]{Darwinian selection of theories}
+    Force theorists to announce ideas before looking at data $\Rightarrow$ bad types can't hide behind data mining
+    \pause
+    \begin{propositionblock}{Proposition 1 (Maher / KLS): Darwinian Selection}
+        \begin{align*}
+            P(G \mid \Tcal, \muhat_{\istar} > h) - P(G \mid \Dcal, \muhat_{\istar} > h) > 0
+        \end{align*}
+    \end{propositionblock} \pause
+    \begin{itemize}
+        \item Proof: Bayes rule, Lemma 3, and bad types always pick the max \emph{post hoc} \medskip \pause
+        \item Formalizes ``\emph{a priori} theory provides discipline,'' ``\emph{post hoc} is too easy''
+        \begin{itemize}
+            \item The core argument for \blue{predictivism} (Maher 1988, 1990; KLS 1992, 1996)
+        \end{itemize} \medskip \pause
+        \item A virtue of publication bias: $\muhat_{\istar} > h$ weeds out bad theory types
+    \end{itemize}
+\end{frame}
+
+%-SLIDE-18 Darwinian selection illustrated
+\begin{frame}[t]{Darwinian selection illustrated}
+    \begin{columns}[c]
+    \begin{column}{0.60\textwidth}
+        \centering
+        \small \emph{A priori} theorizing \\
+        \includegraphics[width=\textwidth]{many-par0-ap.pdf}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+        \begin{itemize}
+            \item \blue{\emph{A priori}}: 
+            \begin{itemize}
+                \item Good types are more likely to clear the hurdle (left)
+                \item Published ideas have high actual quality (right)
+            \end{itemize}
+        \end{itemize}
+    \end{column}
+    \end{columns}
+    \pause
+    \begin{columns}[c]
+    \begin{column}{0.60\textwidth}
+        \centering
+        \small \emph{Post hoc} theorizing \\
+        \includegraphics[width=\textwidth]{many-par0-ph.pdf}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+        \begin{itemize}
+            \item \red{\emph{Post hoc}}: 
+            \begin{itemize}
+                \item Bad types publish more (left)
+                \item Actual quality is lower than under \emph{a priori} theorizing (right)
+            \end{itemize}
+        \end{itemize}
+    \end{column}
+    \end{columns}
+    \vfill
+    % \vspace{+0.5ex}
+    % {\tiny
+    % Parameters:
+    % $N = 100$, $\mu_i \sim N(0, 1)$, $\varepsilon_i \sim N(0,1)$, $h = 2$, $P(G) = 50\%$.
+    % Bad types weight all ideas equally; good types weight the best one.}
+\end{frame}
+
+%-SLIDE-19 Prop 1 is the predictivist argument
+\begin{frame}[t]{Prop 1 is the predictivist argument}
+    \vspace{-0.8em}
+    \begin{columns}[T]
+    \begin{column}{0.60\textwidth}
+        \centering
+        \small \emph{A priori} theorizing \\
+        \includegraphics[width=\textwidth]{many-par0-ap.pdf} \\[-0.6em]
+        \small \emph{Post hoc} theorizing \\
+        \includegraphics[width=\textwidth]{many-par0-ph.pdf}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+        \begin{itemize}
+            \item Prop 1 (Maher / KLS) is about the \blue{left panels}
+            \begin{itemize}
+                \item \blue{Good types} are selected under \emph{a priori} theorizing
+            \end{itemize} \vspace{8ex}
+            \pause
+
+            \item The optimality of \emph{a priori} theory is about \red{right panels}
+            \begin{itemize}
+                \item Prop 1 $\not \Rightarrow$ published $\mu_{\istar}$ is under \emph{a priori} theorizing
+                \item \red{Bad types} can still produce quality ideas if they learn from the data
+            \end{itemize}
+
+        
+        \end{itemize}
+    \end{column}
+    \end{columns}
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                  Section 3: When is post hoc optimal?
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Optimal Post-Hoc Theorizing}
+
+%-SLIDE-20 Untitled
+\begin{frame}
+    \vfill
+    \begin{center}
+        {\Huge\blue{Optimal \emph{post-hoc} theory}}
+    \end{center}
+    \vfill
+\end{frame}
+\skipcount
+
+
+%-SLIDE-20 Untitled
+\begin{frame}[t,label=prop2]
+    \optimalposthocblock
+    \begin{itemize}
+        \item (1) means: \emph{post hoc} theory finds higher quality ideas
+        \item Prop 2: (1) holds depending on a tradeoff between two types of learning
+    \end{itemize}
+    \hyperlink{proof2}{\beamerbutton{Proof}}
+\end{frame}
+
+%-SLIDE-21 Untitled
+\begin{frame}
+    \optimalposthocblock
+    \begin{itemize}
+        \item (1) Darwinian Learning: The Maher / KLS selection mechanism
+        \item (2) Statistical Learning: Ideas improve after observing the data
+    \end{itemize}
+    \hyperlink{proof2}{\beamerbutton{Proof}}
+\end{frame}
+\skipcount % short slide
+
+%-SLIDE-21 Untitled
+\begin{frame}
+    \optimalposthocblock
+    \begin{itemize}
+        \item No hard and fast rule on whether \emph{a priori} or \emph{post hoc} is optimal
+        \item Consistent w/ history: some of the best ideas emerged \emph{post hoc} (quantum mechanics)
+    \end{itemize}
+    \hyperlink{proof2}{\beamerbutton{Proof}}
+\end{frame}
+\skipcount % short slide
+
+
+%-SLIDE-21 Taking Proposition 2 to simulations
+\begin{frame}[t]{Taking Proposition 2 to simulations}
+    \begin{itemize}
+        \item Prop 2: \emph{post hoc} optimal iff \green{Statistical Learning} $>$ \red{Darwinian Learning}
+        \begin{itemize}
+            \item Neither is pinned down by theory $\Rightarrow$ simulate many models
+        \end{itemize} \medskip \pause
+
+        \item Baseline: the Darwinian selection example
+        \begin{itemize}
+            \item $N = 100$, $\mu_i \sim N(0,1)$, $\varepsilon_i \sim N(0,1)$, $h = 2$, $P(G) = 50\%$
+            \item Good types eliminate the worst 99\% of ideas; bad types eliminate none
+            \item \emph{Post hoc} ideas are 14\% worse than \emph{a priori} ideas
+        \end{itemize} \medskip \pause
+
+        \item Vary the baseline along two dimensions
+        \begin{enumerate}
+            \item \blue{Heterogeneity of theories}: how much good types eliminate \emph{a priori}
+            \item \blue{Big data}: number of candidate ideas $N$ (sample size $J$ in appendix)
+        \end{enumerate} \medskip \pause
+
+        \item Metric: improvement from \emph{post hoc} theorizing
+        \begin{align*}
+            E(\mu_{\istar} \mid \Dcal, \muhat_{\istar} > h) \,/\, E(\mu_{\istar} \mid \Tcal, \muhat_{\istar} > h) - 1
+        \end{align*}
+    \end{itemize}
+\end{frame}
+
+%-SLIDE-22 Heterogeneity of theories
+\begin{frame}[t]{Heterogeneity of theories}
+    \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+        \centering
+        \includegraphics[height=0.80\textheight]{many-qgood.pdf}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+        \begin{itemize}
+            \item Many variations of the previous model
+            \begin{itemize}
+                \item x-axis: share of ideas good types eliminate \emph{a priori}
+                \item Bad types eliminate none
+            \end{itemize} \medskip \pause
+
+            \item \red{Far right}: good types eliminate worst 99\%
+            \begin{itemize}
+                \item \emph{Post hoc} ideas are 14\% worse
+                \item Darwinian $\gg$ Statistical
+            \end{itemize} \medskip \pause
+
+            \item \blue{Moving left}: \emph{post hoc} optimal once good types eliminate less than 95\%
+            \medskip \pause
+
+            \item Homogeneous theories $\Rightarrow$ no Darwinian Learning $\Rightarrow$ \emph{post hoc} optimal
+        \end{itemize}
+    \end{column}
+    \end{columns}
+\end{frame}
+
+\skipcount
+%-SLIDE-22 Big data: many candidate ideas
+\begin{frame}[t,label=bigN]{Big data: many candidate ideas}
+
+    \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+        \centering
+        \includegraphics[height=0.80\textheight]{many-n_ideas.pdf}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+        \begin{itemize}
+            \item Big data as many candidate ideas $N$
+            \begin{itemize}
+                \item x-axis: ideas per theorist (log scale)
+                \item Good types know the best 1\%
+            \end{itemize} \medskip \pause
+
+            \item \red{Far left}: $N = 100$, \emph{post hoc} 14\% worse
+            \begin{itemize}
+                \item Darwinian $>$ Statistical
+            \end{itemize} \medskip \pause
+
+            \item \blue{Moving right}: \emph{post hoc} optimal for $N \gtrsim 1{,}000$
+            \begin{itemize}
+                \item Statistical Learning $\sim$ max of $N$ draws
+                \item Darwinian Learning flat: all clear $h$
+            \end{itemize} \smallskip \pause
+
+            \item Big data as sample size $J$: similar \hyperlink{bigJ}{\beamerbutton{Appendix}}
+            \smallskip
+
+            \item Small $N$: Darwinian Learning hump \hyperlink{smallN}{\beamerbutton{Appendix}}
+        \end{itemize}
+    \end{column}
+    \end{columns}
+\end{frame}
+
+\section{Application}
+
+%-SLIDE-20 Untitled
+\begin{frame}
+    \vfill
+    \begin{center}
+        {\Huge\blue{Application: Finance Theories}}
+    \end{center}
+    \vfill
+\end{frame}
+\skipcount
+
+
+%-SLIDE-24 CLZ through the lens of Lemmas 1 and 2
 \begin{frame}[t]{CLZ through the lens of Lemmas 1 and 2}
     \begin{columns}[T,onlytextwidth]
         \begin{column}{0.46\textwidth}
@@ -610,135 +989,7 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-14 An irrelevance result
-\begin{frame}[t]{An irrelevance result}
-    \begin{itemize}
-        \item The Fisherian ideal is impossible: \blue{readers have limited attention}
-        \begin{itemize}
-            \item Raison d'etre of peer review (Klamer-van Dalen 2002) and publication bias
-        \end{itemize} \medskip \pause
-
-        \item Suppose \emph{a priori} theory has two steps
-        \begin{enumerate}
-            \item Researchers study all $i \in S$, write working papers
-            \item Only the largest $\muhat_i$ becomes well-known
-        \end{enumerate} \medskip \pause
-
-        \item Quality of \emph{a priori} theorizing is then
-        \begin{align*}
-            E\Bigl(\mu_i \,\big|\, i \in S, i = \arg\max_{i' \in S} \muhat_{i'}\Bigr)
-            = E\Bigl(\mu_i \,\big|\, i = \arg\max_{i' \in S} \muhat_{i'}\Bigr)
-        \end{align*}
-        \red{Exactly the same as \emph{post hoc} theorizing} \medskip \pause
-
-        \item Well-known in philosophy (Hempel 1966; Lakatos 1970)
-        \begin{itemize}
-            \item Broken if theories differ in \blue{unobserved quality} (Maher 1988; KLS 1992, 1996)
-        \end{itemize}
-    \end{itemize}
-\end{frame}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%                      Section 2: Heterogeneous theories
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Heterogeneous theories}
-
-%-SLIDE-15 Untitled
-\begin{frame}
-    \vfill
-    \begin{center}
-        {\Huge\blue{Heterogeneous theories}}
-    \end{center}
-    \vfill
-\end{frame}
-\skipcount
-
-%-SLIDE-15 Additional assumptions (1/2): theory types and publication
-\begin{frame}[t]{Additional assumptions (1/2): theory types and publication}
-    \begin{itemize}
-        \item \blue{Theory type} $\theta \in \{G, B\}$ (unknown): good or bad \medskip
-        \item \blue{Info set} $\Ical \in \{\Tcal, \Dcal\}$ (known)
-        \begin{itemize}
-            \item $\Dcal$: theorist sees $\muhat_1, ..., \muhat_N$ (\emph{post hoc})
-            \item $\Tcal$: theorist sees none of them (\emph{a priori})
-        \end{itemize} \medskip
-        \item Combining (Theory type, info set) leads to an idea    
-        \begin{itemize}
-            \item e.g. $\istar \mid G, \Tcal$ = idea from a good type theorizing \emph{a priori}
-        \end{itemize} \medskip \pause
-        \item \blue{Publication hurdle}: readers uninterested unless $\muhat_{\istar} > h$
-        \begin{itemize}
-            \item $h$ = economic and/or statistical hurdle 
-        \end{itemize} \medskip \pause
-        \item Timing
-        \begin{center}
-        \begin{tikzpicture}[
-            node distance=6mm and 4mm,
-            box/.style={draw, rounded corners, align=center, font=\small, inner sep=4pt, minimum height=9mm},
-            arr/.style={-{Stealth}, thick}
-        ]
-            \node[box] (n1) {Nature draws\\ $\mu_i$, $\varepsilon_i$, $\theta$};
-            \node[box, right=of n1] (n2) {Theorist gets info set\\ $\Ical \in \{\Tcal, \Dcal\}$};
-            \node[box, right=of n2] (n3) {Theory picks\\ $\istar \mid \theta, \Ical$};
-            \node[box, right=of n3] (n4) {Readers see $\muhat_{\istar}$\\ publish or not};
-            \draw[arr] (n1) -- (n2);
-            \draw[arr] (n2) -- (n3);
-            \draw[arr] (n3) -- (n4);
-        \end{tikzpicture}
-        \end{center}
-    \end{itemize}
-\end{frame}
-
-%-SLIDE-16 Additional assumptions (2/2): good theories vs bad theories
-\begin{frame}[t]{Additional assumptions (2/2): good theories vs bad theories}
-    \begin{itemize}
-        \item Purposefully simple assumptions \medskip 
-        \item \blue{If \emph{a priori} theorizing ($\Tcal$), good ($G$) generates higher $\mu_{\istar}$}
-        \begin{align*}
-            P(\mu_{\istar} > x \mid G, \Tcal) \geq P(\mu_{\istar} > x \mid B, \Tcal) \quad \forall x
-        \end{align*}
-        \vspace{-2ex}
-        \begin{itemize}
-            \item (First order stochastic dominance)
-            \item Clean way of modeling ``good theories are better''
-        \end{itemize}
-        \vspace{2ex} \pause
-        \item \blue{If \emph{post hoc} theorizing ($\Dcal$), bad $B$ just picks the max}
-        \begin{align*}
-            P\Bigl(\istar = \arg\max_{i \in S} \muhat_i \,\big|\, B, \Dcal\Bigr) = 1
-        \end{align*}
-        \vspace{-2ex}
-        \begin{itemize}
-            \item e.g. $B$ has a flat prior on $S$ 
-            \item How $G$ theories work under \emph{post hoc} is unrestricted
-        \end{itemize}
-    \end{itemize}
-\end{frame}
-
-%-SLIDE-17 Darwinian learning
-\begin{frame}[t]{Darwinian learning}
-    \begin{propositionblock}{Lemma 3: heterogeneous measured quality}
-        \begin{align*}
-            P(\muhat_{\istar} > h \mid G, \Tcal) > P(\muhat_{\istar} > h \mid B, \Tcal)
-        \end{align*}
-    \end{propositionblock} \pause
-    \vfill
-    \begin{itemize}
-        \setlength{\itemsep}{0.75em}
-        \item If ideas are selected \emph{a priori} ($\Tcal$),
-        \begin{itemize}
-            \item good theories produce higher measured quality (prob $\muhat_{\istar} > h$ is higher)
-        \end{itemize}
-        \item Kind of obvious
-        \item But it provides a nice reintepretation of CLZ
-        \begin{itemize}
-            \item CLZ is a test of whether good theories exist
-        \end{itemize}
-    \end{itemize}
-    \vfill
-\end{frame}
-
-%-SLIDE-18 Chen-Lopez'-Zimm' 2024: a forced \emph{a priori} experiment
+%-SLIDE-25 Chen-Lopez'-Zimm' 2024: a forced \emph{a priori} experiment
 \begin{frame}[t]{Chen-Lopez'-Zimm' 2024: a forced \emph{a priori} experiment}
     \begin{columns}[T]
     \begin{column}{0.50\textwidth}
@@ -796,7 +1047,7 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-19 Chen-Lopez'-Zimm' 2024: a forced \emph{a priori} experiment
+%-SLIDE-26 Chen-Lopez'-Zimm' 2024: a forced \emph{a priori} experiment
 \begin{frame}[t]{Chen-Lopez'-Zimm' 2024: a forced \emph{a priori} experiment}
     \vfill
     \begin{columns}[c,onlytextwidth]
@@ -830,245 +1081,7 @@
     \vfill
 \end{frame}
 
-%-SLIDE-20 Darwinian selection of theories
-\begin{frame}[t]{Darwinian selection of theories}
-    Force theorists to announce ideas before looking at data $\Rightarrow$ bad types can't hide behind data mining
-    \pause
-    \begin{propositionblock}{Proposition 1 (Maher / KLS): Darwinian Selection}
-        \begin{align*}
-            P(G \mid \Tcal, \muhat_{\istar} > h) - P(G \mid \Dcal, \muhat_{\istar} > h) > 0
-        \end{align*}
-    \end{propositionblock} \pause
-    \begin{itemize}
-        \item Proof: Bayes rule, Lemma 3, and bad types always pick the max \emph{post hoc} \medskip \pause
-        \item Formalizes ``\emph{a priori} theory provides discipline,'' ``\emph{post hoc} is too easy''
-        \begin{itemize}
-            \item The core argument for \blue{predictivism} (Maher 1988, 1990; KLS 1992, 1996)
-        \end{itemize} \medskip \pause
-        \item A virtue of publication bias: $\muhat_{\istar} > h$ weeds out bad theory types
-    \end{itemize}
-\end{frame}
-
-%-SLIDE-21 Darwinian selection illustrated
-\begin{frame}[t]{Darwinian selection illustrated}
-    \begin{columns}[c]
-    \begin{column}{0.60\textwidth}
-        \centering
-        \small \emph{A priori} theorizing \\
-        \includegraphics[width=\textwidth]{many-par0-ap.pdf}
-    \end{column}
-    \begin{column}{0.40\textwidth}
-        \begin{itemize}
-            \item \blue{\emph{A priori}}: 
-            \begin{itemize}
-                \item Good types are more likely to clear the hurdle (left)
-                \item Published ideas have high actual quality (right)
-            \end{itemize}
-        \end{itemize}
-    \end{column}
-    \end{columns}
-    \pause
-    \begin{columns}[c]
-    \begin{column}{0.60\textwidth}
-        \centering
-        \small \emph{Post hoc} theorizing \\
-        \includegraphics[width=\textwidth]{many-par0-ph.pdf}
-    \end{column}
-    \begin{column}{0.40\textwidth}
-        \begin{itemize}
-            \item \red{\emph{Post hoc}}: 
-            \begin{itemize}
-                \item Bad types publish more (left)
-                \item Actual quality is lower than under \emph{a priori} theorizing (right)
-            \end{itemize}
-        \end{itemize}
-    \end{column}
-    \end{columns}
-    \vfill
-    % \vspace{+0.5ex}
-    % {\tiny
-    % Parameters:
-    % $N = 100$, $\mu_i \sim N(0, 1)$, $\varepsilon_i \sim N(0,1)$, $h = 2$, $P(G) = 50\%$.
-    % Bad types weight all ideas equally; good types weight the best one.}
-\end{frame}
-
-%-SLIDE-22 Prop 1 is the predictivist argument
-\begin{frame}[t]{Prop 1 is the predictivist argument}
-    \vspace{-0.8em}
-    \begin{columns}[T]
-    \begin{column}{0.60\textwidth}
-        \centering
-        \small \emph{A priori} theorizing \\
-        \includegraphics[width=\textwidth]{many-par0-ap.pdf} \\[-0.6em]
-        \small \emph{Post hoc} theorizing \\
-        \includegraphics[width=\textwidth]{many-par0-ph.pdf}
-    \end{column}
-    \begin{column}{0.40\textwidth}
-        \begin{itemize}
-            \item Prop 1 (Maher / KLS) is about the \blue{left panels}
-            \begin{itemize}
-                \item \blue{Good types} are selected under \emph{a priori} theorizing
-            \end{itemize} \vspace{8ex}
-            \pause
-
-            \item The optimality of \emph{a priori} theory is about \red{right panels}
-            \begin{itemize}
-                \item Prop 1 $\not \Rightarrow$ published $\mu_{\istar}$ is under \emph{a priori} theorizing
-                \item \red{Bad types} can still produce quality ideas if they learn from the data
-            \end{itemize}
-
-        
-        \end{itemize}
-    \end{column}
-    \end{columns}
-\end{frame}
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%                  Section 3: When is post hoc optimal?
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Optimal Post-Hoc Theorizing}
-
-%-SLIDE-23 Untitled
-\begin{frame}
-    \vfill
-    \begin{center}
-        {\Huge\blue{Optimal \emph{post-hoc} theory}}
-    \end{center}
-    \vfill
-\end{frame}
-\skipcount
-
-
-%-SLIDE-23 Untitled
-\begin{frame}[t,label=prop2]
-    \optimalposthocblock
-    \begin{itemize}
-        \item (1) means: \emph{post hoc} theory finds higher quality ideas
-        \item Prop 2: (1) holds depending on a tradeoff between two types of learning
-    \end{itemize}
-    \hyperlink{proof2}{\beamerbutton{Proof}}
-\end{frame}
-
-%-SLIDE-24 Untitled
-\begin{frame}
-    \optimalposthocblock
-    \begin{itemize}
-        \item (1) Darwinian Learning: The Maher / KLS selection mechanism
-        \item (2) Statistical Learning: Ideas improve after observing the data
-    \end{itemize}
-    \hyperlink{proof2}{\beamerbutton{Proof}}
-\end{frame}
-\skipcount % short slide
-
-%-SLIDE-24 Untitled
-\begin{frame}
-    \optimalposthocblock
-    \begin{itemize}
-        \item No hard and fast rule on whether \emph{a priori} or \emph{post hoc} is optimal
-        \item Consistent w/ history: some of the best ideas emerged \emph{post hoc} (quantum mechanics)
-    \end{itemize}
-    \hyperlink{proof2}{\beamerbutton{Proof}}
-\end{frame}
-\skipcount % short slide
-
-
-%-SLIDE-24 Taking Proposition 2 to simulations
-\begin{frame}[t]{Taking Proposition 2 to simulations}
-    \begin{itemize}
-        \item Prop 2: \emph{post hoc} optimal iff \green{Statistical Learning} $>$ \red{Darwinian Learning}
-        \begin{itemize}
-            \item Neither is pinned down by theory $\Rightarrow$ simulate many models
-        \end{itemize} \medskip \pause
-
-        \item Baseline: the Darwinian selection example
-        \begin{itemize}
-            \item $N = 100$, $\mu_i \sim N(0,1)$, $\varepsilon_i \sim N(0,1)$, $h = 2$, $P(G) = 50\%$
-            \item Good types eliminate the worst 99\% of ideas; bad types eliminate none
-            \item \emph{Post hoc} ideas are 14\% worse than \emph{a priori} ideas
-        \end{itemize} \medskip \pause
-
-        \item Vary the baseline along two dimensions
-        \begin{enumerate}
-            \item \blue{Heterogeneity of theories}: how much good types eliminate \emph{a priori}
-            \item \blue{Big data}: number of candidate ideas $N$ (sample size $J$ in appendix)
-        \end{enumerate} \medskip \pause
-
-        \item Metric: improvement from \emph{post hoc} theorizing
-        \begin{align*}
-            E(\mu_{\istar} \mid \Dcal, \muhat_{\istar} > h) \,/\, E(\mu_{\istar} \mid \Tcal, \muhat_{\istar} > h) - 1
-        \end{align*}
-    \end{itemize}
-\end{frame}
-
-%-SLIDE-25 Heterogeneity of theories
-\begin{frame}[t]{Heterogeneity of theories}
-    \begin{columns}[T]
-    \begin{column}{0.46\textwidth}
-        \centering
-        \includegraphics[height=0.80\textheight]{many-qgood.pdf}
-    \end{column}
-    \begin{column}{0.52\textwidth}
-        \begin{itemize}
-            \item Many variations of the previous model
-            \begin{itemize}
-                \item x-axis: share of ideas good types eliminate \emph{a priori}
-                \item Bad types eliminate none
-            \end{itemize} \medskip \pause
-
-            \item \red{Far right}: good types eliminate worst 99\%
-            \begin{itemize}
-                \item \emph{Post hoc} ideas are 14\% worse
-                \item Darwinian $\gg$ Statistical
-            \end{itemize} \medskip \pause
-
-            \item \blue{Moving left}: \emph{post hoc} optimal once good types eliminate less than 95\%
-            \medskip \pause
-
-            \item Homogeneous theories $\Rightarrow$ no Darwinian Learning $\Rightarrow$ \emph{post hoc} optimal
-        \end{itemize}
-    \end{column}
-    \end{columns}
-\end{frame}
-
-\skipcount
-%-SLIDE-25 Big data: many candidate ideas
-\begin{frame}[t,label=bigN]{Big data: many candidate ideas}
-
-    \begin{columns}[T]
-    \begin{column}{0.46\textwidth}
-        \centering
-        \includegraphics[height=0.80\textheight]{many-n_ideas.pdf}
-    \end{column}
-    \begin{column}{0.52\textwidth}
-        \begin{itemize}
-            \item Big data as many candidate ideas $N$
-            \begin{itemize}
-                \item x-axis: ideas per theorist (log scale)
-                \item Good types know the best 1\%
-            \end{itemize} \medskip \pause
-
-            \item \red{Far left}: $N = 100$, \emph{post hoc} 14\% worse
-            \begin{itemize}
-                \item Darwinian $>$ Statistical
-            \end{itemize} \medskip \pause
-
-            \item \blue{Moving right}: \emph{post hoc} optimal for $N \gtrsim 1{,}000$
-            \begin{itemize}
-                \item Statistical Learning $\sim$ max of $N$ draws
-                \item Darwinian Learning flat: all clear $h$
-            \end{itemize} \smallskip \pause
-
-            \item Big data as sample size $J$: similar \hyperlink{bigJ}{\beamerbutton{Appendix}}
-            \smallskip
-
-            \item Small $N$: Darwinian Learning hump \hyperlink{smallN}{\beamerbutton{Appendix}}
-        \end{itemize}
-    \end{column}
-    \end{columns}
-\end{frame}
-
-%-SLIDE-26 The tradeoff, based on Chen-Lopez'-Zimm' 2024
+%-SLIDE-27 The tradeoff, based on Chen-Lopez'-Zimm' 2024
 \begin{frame}[t]{The tradeoff, based on Chen-Lopez'-Zimm' 2024}
     \begin{columns}[T]
     \begin{column}{0.56\textwidth}
@@ -1100,7 +1113,7 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-27 Is cross-sectional asset pricing an outlier?
+%-SLIDE-23 Is cross-sectional asset pricing an outlier?
 \begin{frame}[t]{Is cross-sectional asset pricing an outlier?}
     \begin{columns}[T]
     \begin{column}{0.52\textwidth}
