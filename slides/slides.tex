@@ -431,14 +431,17 @@
             \item e.g. a set of investment strategies, or a set of obesity models
             \item $\mu_i$ = realized quality, \emph{post-research}
         \end{itemize} \pause
-        \item \blue{Theory} rules out some ideas. Theory-consistent set:
+        \item \blue{Theory} rules out some ideas. Fix a theory-consistent set:
         \begin{align*}
-            S \subset \{1, 2, ..., N\}
+            S \subset \{1, 2, ..., N\}, \qquad |S|\ge 2
         \end{align*}  \vspace{-3ex}
         \pause
-        \item \blue{Measurement} is noisy: $\muhat_i = \mu_i + \varepsilon_i$ with $E(\varepsilon_i) = 0$
+        \item \blue{Measurement} is noisy:
+        \begin{align*}
+            \muhat_i = \mu_i + \varepsilon_i, \qquad E(\varepsilon_i) = 0
+        \end{align*}
         \begin{itemize}
-            \item $\varepsilon_i \perp \mu_i$, ideas independent, and the $\mu_i$ share a common mean $E(\mu_i) = \bar\mu$
+            \item All qualities and errors mutually independent Gaussians with positive variances; $E(\mu_i)=\bar\mu$
         \end{itemize} \pause
         \item ``Theorizing'' combines theory and measurement into a selected idea $\istar$
         \begin{itemize}
@@ -538,9 +541,7 @@
     \end{propositionblock} \pause
     \begin{itemize}
         \item Intuition: selecting on large $\muhat_i$ selects for positive $\varepsilon_i$
-        \begin{itemize}
-            \item $i^*$ wins $\Rightarrow \varepsilon_i > \muhat_{i'} - \mu_i \; \forall i' \in S\setminus\{i\}$: uses \blue{independence} (lower-tail cut) and \blue{$E(\varepsilon_i)=0$}
-        \end{itemize} \pause
+        \pause
         \item Efron (2001): \emph{the twentieth century might be labeled ``100 years of unbiasedness''} \\[0.4em]
             $\Rightarrow$ \red{No wonder economists are suspicious of \emph{post hoc} theory}
     \end{itemize}
@@ -563,10 +564,13 @@
     \end{propositionblock} \pause
     \begin{itemize}
         \item Intuition: \emph{post hoc} uses both theory ($S$) and data ($\muhat_i$) \pause
-        \item Proof (no ties): $i^*$ wins $\iff \mu_i > W_i \equiv \max_{i' \in S\setminus\{i\}} \muhat_{i'} - \varepsilon_i$;\; $W_i \perp \mu_i$ cuts off low $\mu_i$
-        \begin{itemize}
-            \item Uses \blue{independence} + \blue{common mean}; \red{not} $E(\varepsilon_i)=0$ $\Rightarrow$ \green{robust to heteroskedasticity}
-        \end{itemize}
+        \item For each fixed $i\in S$:
+        \begin{align*}
+            E(\mu_i\mid i\text{ wins})
+            &=E\Bigl(\mu_i\mid \mu_i>\muhat_j-\varepsilon_i\ \forall j\in S\setminus\{i\}\Bigr)
+            > E(\mu_i)=\bar\mu
+        \end{align*}
+        \item The cutoffs $\{\muhat_j-\varepsilon_i\}_{j\in S\setminus\{i\}}$ are independent of $\mu_i$: conditioning on clearing them removes low $\mu_i$ from its distribution
     \end{itemize}
 \end{frame}
 

@@ -1,0 +1,547 @@
+#LyX file created by tex2lyx 2.4
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin /sandbox/workspace/Post-hoc/.wt/fix-assumptions/docs/
+\textclass article
+\use_default_options false
+\maintain_unincluded_children no
+\language english
+\language_package none
+\inputencoding utf8
+\fontencoding default
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize 11
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry false
+\use_package amsmath 2
+\use_package amssymb 2
+\use_package cancel 0
+\use_package esint 1
+\use_package mathdots 0
+\use_package mathtools 0
+\use_package mhchem 0
+\use_package stackrel 0
+\use_package stmaryrd 0
+\use_package undertilde 0
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_minted 0
+\use_lineno false
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Lemma 2: a simple presentation and the limits of its assumptions
+\end_layout
+
+\begin_layout Date
+September 22, 2026
+\end_layout
+
+\begin_layout Section
+Start with a simple model
+\end_layout
+
+\begin_layout Standard
+Let 
+\begin_inset Formula $S$
+\end_inset
+
+ be a fixed set of 
+\begin_inset Formula $n\geq 2$
+\end_inset
+
+ eligible ideas. Each quality 
+\begin_inset Formula $\mu_i$
+\end_inset
+
+ is an independent draw from 
+\begin_inset Formula $N(m,\sigma_\mu^2)$
+\end_inset
+
+, and each measurement error 
+\begin_inset Formula $\varepsilon_i$
+\end_inset
+
+ is an independent draw from 
+\begin_inset Formula $N(0,\sigma_\varepsilon^2)$
+\end_inset
+
+. The two collections are independent, and both variances are positive. We observe 
+\begin_inset Formula $\hat\mu_i=\mu_i+\varepsilon_i$
+\end_inset
+
+. An a priori choice is uniform on 
+\begin_inset Formula $S$
+\end_inset
+
+; a post hoc choice is 
+\begin_inset Formula $i^*=\arg\max_{i\in S}\hat\mu_i$
+\end_inset
+
+. Ties have probability zero.
+\end_layout
+
+\begin_layout Standard
+The a priori choice has expected quality 
+\begin_inset Formula $m$
+\end_inset
+
+. For the post hoc choice, Gaussian regression gives 
+\begin_inset Formula \begin{equation}
+E(\mu_i\mid\hat\mu_i)=m+\lambda(\hat\mu_i-m),\qquad
+\lambda=\frac{\sigma_\mu^2}{\sigma_\mu^2+\sigma_\varepsilon^2}>0.
+\label{eq:general-gaussian-regression}
+\end{equation}
+\end_inset
+
+Because the idea-level pairs are independent, observing other ideas' measurements adds no information about 
+\begin_inset Formula $\mu_i$
+\end_inset
+
+ once 
+\begin_inset Formula $\hat\mu_i$
+\end_inset
+
+ is known. Thus 
+\begin_inset Formula \begin{equation}
+E(\mu_{i^*})=m+\lambda\{E(\max_{i\in S}\hat\mu_i)-m\}>m.
+\label{eq:general-gaussian-result}
+\end{equation}
+\end_inset
+
+The strict inequality follows because the maximum of at least two nondegenerate, identically distributed measurements has a mean above the mean of one measurement. This is a clean opening proof: selecting a high measurement selects some signal as well as noise. It uses stronger assumptions than the conclusion needs.
+\end_layout
+
+\begin_layout Section
+The paper's threshold proof: unequal distributions are fine
+\end_layout
+
+\begin_layout Standard
+Now drop normality and identical distributions. Assume instead that the idea-level pairs 
+\begin_inset Formula $(\mu_i,\varepsilon_i)$
+\end_inset
+
+ are independent across 
+\begin_inset Formula $i$
+\end_inset
+
+, that 
+\begin_inset Formula $\varepsilon_i$
+\end_inset
+
+ is independent of its own 
+\begin_inset Formula $\mu_i$
+\end_inset
+
+, and that every eligible quality has the same finite mean 
+\begin_inset Formula $m$
+\end_inset
+
+. Error means, error variances, and quality variances may differ. Keep 
+\begin_inset Formula $S$
+\end_inset
+
+ fixed and assume no ties in measured quality.
+\end_layout
+
+\begin_layout Standard
+For a fixed eligible idea 
+\begin_inset Formula $i$
+\end_inset
+
+, define its rival threshold by 
+\begin_inset Formula \begin{equation}
+W_i=\max_{j\in S\setminus\{i\}}\hat\mu_j-\varepsilon_i,
+\qquad
+\{i=i^*\}=\{\mu_i>W_i\}.
+\label{eq:general-threshold}
+\end{equation}
+\end_inset
+
+The stated independence assumptions imply 
+\begin_inset Formula $W_i\perp\mu_i$
+\end_inset
+
+. Hence the conditional probability of winning, 
+\begin_inset Formula \begin{equation}
+g_i(x)=P(i=i^*\mid\mu_i=x)=P(W_i<x)=F_{W_i}(x^-),
+\label{eq:general-win-probability}
+\end{equation}
+\end_inset
+
+is non-decreasing in 
+\begin_inset Formula $x$
+\end_inset
+
+. The left limit allows atoms in 
+\begin_inset Formula $W_i$
+\end_inset
+
+; if its distribution is continuous, it is simply 
+\begin_inset Formula $F_{W_i}(x)$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+A non-decreasing function of a random variable has non-negative covariance with that variable. Writing 
+\begin_inset Formula $p_i=P(i=i^*)$
+\end_inset
+
+ therefore gives 
+\begin_inset Formula \begin{equation}
+\begin{aligned}
+E(\mu_{i^*})
+&=\sum_{i\in S}E\{\mu_i g_i(\mu_i)\}\\
+&=\sum_{i\in S}\{m p_i+\text{Cov}(\mu_i,g_i(\mu_i))\}\\
+&=m+\sum_{i\in S}\text{Cov}(\mu_i,g_i(\mu_i))\geq m.
+\end{aligned}
+\label{eq:general-covariance-proof}
+\end{equation}
+\end_inset
+
+This makes explicit the step omitted by a per-idea lower-tail argument: the selected distribution weights ideas by their probabilities of winning. Strict improvement holds if at least one of these covariances is positive. Neither 
+\begin_inset Formula $E(\varepsilon_i)=0$
+\end_inset
+
+ nor homoskedasticity is used. The common mean is a sufficient way to make the win-probability weights add up to the a priori benchmark.
+\end_layout
+
+\begin_layout Standard
+The paper's model setup does not explicitly state these independence and common-mean assumptions; the current slides do. The threshold proof needs a restriction that makes each 
+\begin_inset Formula $g_i$
+\end_inset
+
+ rise with quality, but independence is only one way to obtain it.
+\end_layout
+
+\begin_layout Section
+A different proof: correlated qualities are fine
+\end_layout
+
+\begin_layout Standard
+There is another useful set of assumptions. Let the vector of qualities 
+\begin_inset Formula $(\mu_i)_{i\in S}$
+\end_inset
+
+ have any joint distribution with finite first moments, including dependence and unequal means. Conditional on this entire vector, suppose the errors are identically distributed, independent across ideas, and have the same distribution regardless of the qualities. Assume a continuous error distribution to avoid ties. This is stronger symmetry of the measurement errors, but requires no independence among qualities.
+\end_layout
+
+\begin_layout Standard
+Fix a realized quality vector 
+\begin_inset Formula $q=(q_i)_{i\in S}$
+\end_inset
+
+, and write 
+\begin_inset Formula $p_i(q)=P(i=i^*\mid\boldsymbol\mu=q)$
+\end_inset
+
+. If 
+\begin_inset Formula $q_i\geq q_j$
+\end_inset
+
+, then 
+\begin_inset Formula $p_i(q)\geq p_j(q)$
+\end_inset
+
+. To see this, exchange 
+\begin_inset Formula $q_i$
+\end_inset
+
+ and 
+\begin_inset Formula $q_j$
+\end_inset
+
+. Error symmetry exchanges their win probabilities. Moving back to 
+\begin_inset Formula $q$
+\end_inset
+
+ raises idea 
+\begin_inset Formula $i$
+\end_inset
+
+'s quality and lowers a rival's quality, neither of which can reduce idea 
+\begin_inset Formula $i$
+\end_inset
+
+'s chance of winning.
+\end_layout
+
+\begin_layout Standard
+The ranking of qualities and win probabilities yields the identity 
+\begin_inset Formula \begin{equation}
+E(\mu_{i^*}\mid\boldsymbol\mu=q)-\frac{1}{n}\sum_{i\in S}q_i
+=\frac{1}{n}\sum_{\substack{i,j\in S\\i<j}}(q_i-q_j)\{p_i(q)-p_j(q)\}\geq0.
+\label{eq:general-conditional-ranking}
+\end{equation}
+\end_inset
+
+Taking expectations proves that post hoc selection weakly beats a uniform draw even when qualities are correlated or have different means. Strict improvement requires a positive probability of a quality gap that produces a strict win-probability gap. For example, if all ideas share exactly the same realized quality, both methods have the same quality, however noisy their measurements are.
+\end_layout
+
+\begin_layout Standard
+This argument also works for a random eligible set 
+\begin_inset Formula $S$
+\end_inset
+
+ if, conditional on the qualities and 
+\begin_inset Formula $S$
+\end_inset
+
+, the eligible errors remain identically distributed and independent of those qualities. The set may depend on qualities; it must not reveal or select on the measurement errors in a way that destroys this conditional symmetry.
+\end_layout
+
+\begin_layout Section
+The exact comparison and weaker sufficient conditions
+\end_layout
+
+\begin_layout Standard
+For a fixed 
+\begin_inset Formula $S$
+\end_inset
+
+, put 
+\begin_inset Formula $m_i=E(\mu_i)$
+\end_inset
+
+, 
+\begin_inset Formula $\bar m=n^{-1}\sum_i m_i$
+\end_inset
+
+, 
+\begin_inset Formula $p_i=P(i=i^*)$
+\end_inset
+
+, and 
+\begin_inset Formula $g_i(x)=P(i=i^*\mid\mu_i=x)$
+\end_inset
+
+. Without either proof's special assumptions, the exact difference is 
+\begin_inset Formula \begin{equation}
+E(\mu_{i^*})-E(\mu_{i^{\mathrm{ap}}})
+=\sum_{i\in S}\text{Cov}(\mu_i,g_i(\mu_i))
++\sum_{i\in S}(m_i-\bar m)p_i.
+\label{eq:general-exact-difference}
+\end{equation}
+\end_inset
+
+This is the criterion for the particular joint distribution. A common mean removes the second term; non-negative covariance for every idea then suffices. Non-decreasing 
+\begin_inset Formula $g_i$
+\end_inset
+
+ is a convenient sufficient condition for each covariance, not a necessary one. A direct sufficient condition stated through the winning margin 
+\begin_inset Formula $D_i=\hat\mu_i-\max_{j\in S\setminus\{i\}}\hat\mu_j$
+\end_inset
+
+ is that 
+\begin_inset Formula $P(D_i>0\mid\mu_i=x)$
+\end_inset
+
+ is non-decreasing in 
+\begin_inset Formula $x$
+\end_inset
+
+. A stronger sufficient condition is that the entire conditional distribution of 
+\begin_inset Formula $D_i$
+\end_inset
+
+ shifts upward as 
+\begin_inset Formula $x$
+\end_inset
+
+ rises. Looking separately at own measurement and the rival maximum is not enough unless their joint dependence is controlled.
+\end_layout
+
+\begin_layout Standard
+The sign of noise–quality dependence is not decisive. With a common mean 
+\begin_inset Formula $m$
+\end_inset
+
+, write 
+\begin_inset Formula $\varepsilon_i=a(\mu_i-m)+u_i$
+\end_inset
+
+, where the 
+\begin_inset Formula $u_i$
+\end_inset
+
+ are identically distributed, mean zero, and independent of the quality vector. If 
+\begin_inset Formula $a>-1$
+\end_inset
+
+, measured quality is increasing in true quality, and the conditional ranking proof applies when the 
+\begin_inset Formula $u_i$
+\end_inset
+
+ are independent across ideas. Positive 
+\begin_inset Formula $a$
+\end_inset
+
+ works; so does negative 
+\begin_inset Formula $a$
+\end_inset
+
+ between 
+\begin_inset Formula $-1$
+\end_inset
+
+ and 
+\begin_inset Formula $0$
+\end_inset
+
+. At 
+\begin_inset Formula $a=-1$
+\end_inset
+
+, measurements reveal no quality and improvement can vanish. For 
+\begin_inset Formula $a<-1$
+\end_inset
+
+, the ranking can reverse.
+\end_layout
+
+\begin_layout Standard
+Independence of each error from its 
+\emph on
+own
+\emph default
+ quality alone is not enough. Let two qualities be independent and equally likely to be 
+\begin_inset Formula $-1$
+\end_inset
+
+ or 
+\begin_inset Formula $1$
+\end_inset
+
+, and set 
+\begin_inset Formula $\varepsilon_1=2\mu_2$
+\end_inset
+
+, 
+\begin_inset Formula $\varepsilon_2=2\mu_1$
+\end_inset
+
+. Each error has mean zero and is independent of its own quality, but 
+\begin_inset Formula $\hat\mu_1-\hat\mu_2=-(\mu_1-\mu_2)$
+\end_inset
+
+. When qualities differ, post hoc selection chooses the worse idea. Its expected quality is 
+\begin_inset Formula $-1/2$
+\end_inset
+
+, compared with 
+\begin_inset Formula $0$
+\end_inset
+
+ for a uniform draw. Cross-idea dependence of the errors matters.
+\end_layout
+
+\begin_layout Standard
+A common mean is not needed under the conditional ranking proof, but it matters for the threshold proof when errors can differ. For example, take deterministic qualities 
+\begin_inset Formula $\mu_1=1$
+\end_inset
+
+, 
+\begin_inset Formula $\mu_2=0$
+\end_inset
+
+, errors 
+\begin_inset Formula $\varepsilon_1=0$
+\end_inset
+
+ and 
+\begin_inset Formula $\varepsilon_2=2$
+\end_inset
+
+ with probability 
+\begin_inset Formula $0.9$
+\end_inset
+
+ or 
+\begin_inset Formula $-18$
+\end_inset
+
+ with probability 
+\begin_inset Formula $0.1$
+\end_inset
+
+. Both errors have mean zero and the idea-level pairs are independent. Post hoc chooses the lower-quality idea 
+\begin_inset Formula $90\%$
+\end_inset
+
+ of the time, giving expected quality 
+\begin_inset Formula $0.1$
+\end_inset
+
+ rather than the uniform benchmark 
+\begin_inset Formula $0.5$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Section
+Presentation choice
+\end_layout
+
+\begin_layout Standard
+For an initial presentation, the independent Gaussian model and its regression proof give a short, strict result with a transparent signal-to-noise interpretation. The threshold proof is the natural next step if the goal is to keep unequal error variances and a common prior mean. The conditional ranking proof answers a different question: with symmetric errors, independence and equal means of the qualities are unnecessary. These are alternative sufficient sets of assumptions, not pieces that all have to be imposed at once.
+\end_layout
+
+\end_body
+\end_document
