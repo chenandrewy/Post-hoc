@@ -207,7 +207,7 @@
             \item Compare cross-sectional predictors
             \begin{itemize}
                 \item \blue{Published in top finance journals}
-                \item [] vs 
+                \item [] \hphantom{\blue{Published in }}vs 
                 \item \red{Found by searching 29,000 accounting ratios for $|t| > 2$}
             \end{itemize} \medskip \pause
 
@@ -437,7 +437,7 @@
         \end{align*} \pause
         \item \blue{Measurement} is noisy. Researchers observe
         \begin{align*}
-            \muhat_i = \mu_i + \varepsilon_i, \qquad E(\varepsilon_i) = 0
+            \muhat_i = \mu_i + \varepsilon_i, \qquad E(\varepsilon_i) = 0, \qquad (\mu_i,\varepsilon_i) \text{ independent}
         \end{align*} \pause
         \item ``Theorizing'' combines theory and measurement into a selected idea $\istar$
         \begin{itemize}
@@ -653,8 +653,8 @@
 \end{frame}
 \skipcount
 
-%-SLIDE-17 Add to model: theory types and a publication hurdle
-\begin{frame}[t]{Model extension (1/2): theory types and publication}
+%-SLIDE-17 Additional assumptions (1/2): theory types and publication
+\begin{frame}[t]{Additional assumptions (1/2): theory types and publication}
     \begin{itemize}
         \item \blue{Theory type} $\theta \in \{G, B\}$ (unknown): good or bad \medskip
         \item \blue{Info set} $\Ical \in \{\Tcal, \Dcal\}$ (known)
@@ -689,8 +689,8 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-18 Good theories and Bad theories
-\begin{frame}[t]{Model extension (2/2): good theories vs bad theories}
+%-SLIDE-18 Additional assumptions (2/2): good theories vs bad theories
+\begin{frame}[t]{Additional assumptions (2/2): good theories vs bad theories}
     \begin{itemize}
         \item Purposefully simple assumptions \medskip 
         \item \blue{If \emph{a priori} theorizing ($\Tcal$), good ($G$) generates higher $\mu_{\istar}$}
@@ -715,25 +715,22 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-19 Heterogeneous theories $\Rightarrow$ heterogeneous measured quality
-\begin{frame}[t]{Heterogeneous theories $\Rightarrow$ heterogeneous measured quality}
+%-SLIDE-19 Darwinian learning
+\begin{frame}[t]{Darwinian learning}
     \begin{propositionblock}{Lemma 3: heterogeneous measured quality}
         \begin{align*}
             P(\muhat_{\istar} > h \mid G, \Tcal) > P(\muhat_{\istar} > h \mid B, \Tcal)
         \end{align*}
     \end{propositionblock} \pause
-            \hl{unify with next slide}
     \begin{itemize}
-        \item A way to think about Chen-Lopez'-Zimm' (2024) ``peer review vs data mining''
+        \item If ideas are selected \emph{a priori} ($\Tcal$),
         \begin{itemize}
-            \item Post-publication returns $= \muhat_{\istar}$; nobody saw them $\Rightarrow$ $\Tcal$ for both
-            \item Peer-reviewed ideas: $\istar \mid \theta, \Tcal$ \quad (don't know $\theta$)
-            \item Data-mined ideas: $\istar \mid B, \Tcal$ \quad (anyone can add text; Novy-Marx-Velikov 2025)
-        \end{itemize} \medskip \pause
-
-        \item Chen-Lopez'-Zimm' (2024) is a test of whether $G$ theory types exist
+            \item good theories produce higher measured quality (prob $\muhat_{\istar} > h$ is higher)
+        \end{itemize}
+        \item Kind of obvious
+        \item But it provides a nice reintepretation of CLZ
         \begin{itemize}
-            \item Published strategies fail to outperform $\Rightarrow$ \red{$G$ theories are rare}
+            \item CLZ is a test of whether good theories exist
         \end{itemize}
     \end{itemize}
 \end{frame}
@@ -743,23 +740,25 @@
     \begin{columns}[T]
     \begin{column}{0.52\textwidth}
         \begin{itemize}
-            \item Lemmas 1--2: $\muhat_{\istar}$ = original sample, $\mu_{\istar}$ = post-sample
+            \item Previous:  
             \begin{itemize}
-                \item whether $\istar$ chosen \emph{post hoc} is unobserved
+                \item $\muhat_{\istar}$ = original sample return
+                \item $\mu_{\istar}$ = post-sample
+                \item \emph{post hoc} or \emph{a priori} is unobserved
+                \item good and bad theories unobserved
             \end{itemize} \smallskip \pause
 
-            \item Now: post-sample $= \muhat_{\istar}$
+            \item Now: interpret pubs as a claim about post-sample returns
             \begin{itemize}
-                \item nobody saw it $\Rightarrow$ $\Tcal$ for everyone
-                \item CLZ forces \emph{a priori} theory on the literature
+                \item $\muhat_{\istar}$ = post-sample return
+                \item \emph{a priori} is enforced: no pub saw $\muhat_{\istar}$ 
+                \item bad theories observed: they're data-mined
+                \item published theories can be good or bad
             \end{itemize} \smallskip \pause
 
-            \item \blue{Published} $= \muhat_{\istar} \mid \theta, \Tcal$
-            \item \red{Data-mined} $= \muhat_{\istar} \mid B, \Tcal$ \medskip \pause
-
-            \item Lemma 3: \blue{blue} above \red{red} iff $G$ exists
+            \item Lemma 3: good theories should have higher post-sample returns
             \begin{itemize}
-                \item They coincide $\Rightarrow$ \red{$G$ is rare}
+                \item CLZ: share of good theories among published is small
             \end{itemize}
         \end{itemize}
     \end{column}
