@@ -455,14 +455,18 @@
             \item e.g. a set of investment strategies, or a set of obesity models
             \item $\mu_i$ = realized quality, \emph{post-research}
         \end{itemize} \pause
-        \item \blue{Theory} rules out some ideas. Theory-consistent set:
+        \item \blue{Theory} rules out some ideas. Fix a theory-consistent set:
         \begin{align*}
-            S \subset \{1, 2, ..., N\}
-        \end{align*} \pause
-        \item \blue{Measurement} is noisy. Researchers observe
+            S \subset \{1, 2, ..., N\}, \qquad |S|\ge 2
+        \end{align*}  \vspace{-3ex}
+        \pause
+        \item \blue{Measurement} is noisy:
         \begin{align*}
-            \muhat_i = \mu_i + \varepsilon_i, \qquad E(\varepsilon_i) = 0, \qquad (\mu_i,\varepsilon_i) \text{ independent}
-        \end{align*} \pause
+            \muhat_i = \mu_i + \varepsilon_i, \qquad E(\varepsilon_i) = 0
+        \end{align*}
+        \begin{itemize}
+            \item All qualities and errors mutually independent Gaussians with positive variances; $E(\mu_i)=\bar\mu$
+        \end{itemize} \pause
         \item ``Theorizing'' combines theory and measurement into a selected idea $\istar$
         \begin{itemize}
             \item \blue{\emph{a priori}}: use theory only. $\istar$ randomly selected from $S$
@@ -560,7 +564,8 @@
         \end{align*}
     \end{propositionblock} \pause
     \begin{itemize}
-        \item Intuition: selecting on large $\muhat_i$ selects for positive $\varepsilon_i$ \medskip \pause
+        \item Intuition: selecting on large $\muhat_i$ selects for positive $\varepsilon_i$
+        \pause
         \item Efron (2001): \emph{the twentieth century might be labeled ``100 years of unbiasedness''} \\[0.4em]
             $\Rightarrow$ \red{No wonder economists are suspicious of \emph{post hoc} theory}
     \end{itemize}
@@ -582,7 +587,14 @@
         \end{align*}
     \end{propositionblock} \pause
     \begin{itemize}
-        \item Intuition: \emph{post hoc} uses both the information in theory ($S$) and in data ($\muhat_i$)
+        \item Intuition: \emph{post hoc} uses both theory ($S$) and data ($\muhat_i$) \pause
+        \item For each fixed $i\in S$:
+        \begin{align*}
+            E(\mu_i\mid i\text{ wins})
+            &=E\Bigl(\mu_i\mid \mu_i>\muhat_j-\varepsilon_i\ \forall j\in S\setminus\{i\}\Bigr)
+            > E(\mu_i)=\bar\mu
+        \end{align*}
+        \item The cutoffs $\{\muhat_j-\varepsilon_i\}_{j\in S\setminus\{i\}}$ are independent of $\mu_i$: conditioning on clearing them removes low $\mu_i$ from its distribution
     \end{itemize}
 \end{frame}
 
@@ -985,6 +997,7 @@
 \end{frame}
 \skipcount % short slide
 
+%-SLIDE-26 Untitled
 \begin{frame}
     \optimalposthocblock
     \begin{itemize}
@@ -996,7 +1009,7 @@
 \skipcount % short slide
 
 
-%-SLIDE-28 Taking Proposition 2 to simulations
+%-SLIDE-26 Taking Proposition 2 to simulations
 \begin{frame}[t]{Taking Proposition 2 to simulations}
     \begin{itemize}
         \item Prop 2: \emph{post hoc} optimal iff \green{Statistical Learning} $>$ \red{Darwinian Learning}
@@ -1024,7 +1037,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-29 Heterogeneity of theories
+%-SLIDE-27 Heterogeneity of theories
 \begin{frame}[t]{Heterogeneity of theories}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1055,7 +1068,7 @@
 \end{frame}
 
 \skipcount
-%-SLIDE-29 Big data: many candidate ideas
+%-SLIDE-27 Big data: many candidate ideas
 \begin{frame}[t,label=bigN]{Big data: many candidate ideas}
 
     \begin{columns}[T]
@@ -1091,7 +1104,7 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-30 Conjecture from CLZ: Darwinian Learning is used up
+%-SLIDE-28 Conjecture from CLZ: Darwinian Learning is used up
 \begin{frame}[t]{Conjecture from CLZ: Darwinian Learning is used up}
     \begin{columns}[T]
     \begin{column}{0.56\textwidth}
@@ -1130,7 +1143,7 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-31 A broader lesson?
+%-SLIDE-29 A broader lesson?
 \begin{frame}[t]{A broader lesson?}
     \hl{placeholder. merge the ideas below; clean up}
     \scriptsize
@@ -1170,7 +1183,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusion}
 
-%-SLIDE-32 Conclusion
+%-SLIDE-30 Conclusion
 \begin{frame}[t]{Conclusion}
     \begin{itemize}
         \item Distrust of \emph{post hoc} theory is largely a relic of idealized, pre-modern statistics
@@ -1202,7 +1215,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \appendix
 
-%-SLIDE-33 Untitled
+%-SLIDE-31 Untitled
 \begin{frame}
     \vfill
     \begin{center}
@@ -1212,7 +1225,7 @@
 \end{frame}
 \skipcount
 
-%-SLIDE-33 Does finance seek falsifiable ideas?
+%-SLIDE-31 Does finance seek falsifiable ideas?
 \begin{frame}[t,label=finance-falsifiability]{Does finance seek falsifiable ideas?}
     \vspace{-0.25em}
     \blue{\faQuoteLeft\ An editor's view of peer review}
@@ -1246,7 +1259,7 @@
 \end{frame}
 
 %-APPENDIX Kerr 1998 on HARKing
-%-SLIDE-34 Kerr (1998): HARKing $\neq$ unfalsifiable
+%-SLIDE-32 Kerr (1998): HARKing $\neq$ unfalsifiable
 \begin{frame}[t,label=kerr-harking]{Kerr (1998): HARKing $\neq$ unfalsifiable}
     \begin{itemize}
         \item Many equate \emph{post hoc} theorizing with unfalsifiability, likely because of Kerr (1998)
@@ -1269,7 +1282,7 @@
     \backbutton{falsifiability}
 \end{frame}
 
-%-SLIDE-35 Proof of Proposition 2
+%-SLIDE-33 Proof of Proposition 2
 \begin{frame}[t,label=proof2]{Proof of Proposition 2}
     Let $\tilde{E}$, $\tilde{P}$ condition on $\muhat_{\istar} > h$. For $\Ical, \Ical' \in \{\Tcal, \Dcal\}$ define
     \begin{align*}
@@ -1290,7 +1303,7 @@
     \backbutton{prop2}
 \end{frame}
 
-%-SLIDE-36 Big data as sample size: $\muhat_i$ as a t-statistic
+%-SLIDE-34 Big data as sample size: $\muhat_i$ as a t-statistic
 \begin{frame}[t,label=bigJ]{Big data as sample size: $\muhat_i$ as a t-statistic}
     \begin{itemize}
         \item For each idea $i = 1, \ldots, N$, observe $J$ data points indexed by $j$:
@@ -1314,7 +1327,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-37 Big data as sample size
+%-SLIDE-35 Big data as sample size
 \begin{frame}[t]{Big data as sample size}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1346,7 +1359,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-38 Few candidate ideas: a Darwinian Learning hump
+%-SLIDE-36 Few candidate ideas: a Darwinian Learning hump
 \begin{frame}[t,label=smallN]{Few candidate ideas: a Darwinian Learning hump}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1377,7 +1390,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-39 What if $\mu$ changes post-sample?
+%-SLIDE-37 What if $\mu$ changes post-sample?
 \begin{frame}[t,label=deltamu]{What if $\mu$ changes post-sample?}
     \begin{itemize}
         \item Arbitrage (McLean-Pontiff 2016) or secular decline: in-sample $= \mu_i + \Delta\mu_i + e_i$, post-sample $= \mu_i + \Delta\mu_i$ \smallskip \pause
