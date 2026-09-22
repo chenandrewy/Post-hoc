@@ -10,7 +10,7 @@
 
 \newif\ifanimate
 \animatetrue
-\animatefalse   % uncomment for handout (no overlays)
+% \animatefalse   % uncomment for handout (no overlays)
 
 \ifanimate
 \documentclass[xcolor=dvipsnames, onlymath, aspectratio=169]{beamer}
@@ -448,51 +448,6 @@
             \item \blue{\emph{post hoc}}: use theory and measurement. $\istar = \arg\max_{i \in S} \muhat_i$
         \end{itemize}
     \end{itemize}
-\end{frame}
-
-%-SLIDE-09 Setup: mapping to Chen/Lopez-Lira/Zimmermann 2024
-\begin{frame}[t,label=clzmap]{Setup: mapping to Chen/Lopez-Lira/Zimmermann 2024}
-    \begin{columns}[T]
-    \begin{column}{0.45\textwidth}
-        \begin{itemize}
-            \item $\istar$ = selected stock return predictor \bigskip \pause
-
-            \item $\muhat_{\istar}$ = \purple{original-sample return} \bigskip \pause
-
-            \item $\mu_{\istar}$ = \green{post-sample return} \bigskip \pause
-
-            \item Unobserved:
-            \begin{itemize}
-                \item $S=$  predictors consistent w/ theory 
-                \item whether $\istar$ is selected with knowledge of $\muhat_{\istar}$
-            \end{itemize}
-            
-            
-        \end{itemize}
-    \end{column}
-    \begin{column}{0.55\textwidth}
-        \centering
-        \onslide<1->  % undo the left column's pauses so the figure shows throughout
-        \begin{tikzpicture}
-            \node[anchor=south west, inner sep=0] (fig) at (0,0)
-                {\includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}};
-            % Coordinates are fractions of the image: zero line at x=0.635,
-            % plot area x in [0.135, 0.975], 100 bps line at y=0.78.
-            \begin{scope}[x={(fig.south east)}, y={(fig.north west)}]
-                \visible<2->{
-                    \fill[ChenPurple, opacity=0.12] (0.135,0.14) rectangle (0.635,0.97);
-                    \node[fill=white, draw=ChenPurple, thick, rounded corners, inner sep=3pt]
-                        at (0.40,0.86) {\purple{$\muhat_i$}};
-                }
-                \visible<3->{
-                    \fill[ChenGreen, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
-                    \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
-                        at (0.75,0.44) {\green{$\mu_i$}};
-                }
-            \end{scope}
-        \end{tikzpicture}
-    \end{column}
-    \end{columns}
 \end{frame}
 
 %-SLIDE-10 Aside: \emph{post-hoc} theory is consistent with Popper
@@ -951,50 +906,63 @@
 \end{frame}
 \skipcount
 
+%-SLIDE-09 Setup: mapping to Chen/Lopez-Lira/Zimmermann 2024
+\begin{frame}[t]{Chen-Lopez'-Zimm', Revisited }
+    \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+        \begin{itemize}
+            \item Straightforward mapping
+        \begin{itemize}
+            \item $\istar$ = selected stock return predictor \bigskip \pause
 
-%-SLIDE-24 CLZ through the lens of Lemmas 1 and 2
-\begin{frame}[t]{CLZ through the lens of Lemmas 1 and 2}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.46\textwidth}
+            \item $\muhat_{\istar}$ = \purple{original-sample return} \bigskip \pause
+
+            \item $\mu_{\istar}$ = \green{post-sample return} \bigskip \pause
+       
+        \end{itemize}
+          \item Hard to do much with this
+
+          \item Key variables are unobserved:
             \begin{itemize}
-                \item Lemma 1: if $\istar$ is chosen \emph{post hoc}, $\muhat_{\istar}$ is biased
-                \begin{itemize}
-                    \item \red{But few remember $\muhat_{\istar}$}
-                    \item What readers remember, and want, is the identity of the best $\mu_{\istar}$
-                \end{itemize} \smallskip \pause
-
-                \item Lemma 2: $\mu_{\istar}$ is larger if $\istar$ is chosen \emph{post hoc}
-                \begin{itemize}
-                    \item \blue{To give readers what they want, we \emph{should} theorize \emph{post hoc}}
-                \end{itemize}
-
-            \end{itemize}
-        \end{column}
-        \begin{column}{0.52\textwidth}
-            \centering
-            \begin{tikzpicture}
-                \node[anchor=south west, inner sep=0] (fig) at (0,0)
-                    {\includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}};
-                % Same image coordinates as the clzmap slide
-                \begin{scope}[x={(fig.south east)}, y={(fig.north west)}]
+                \item $S=$  predictors consistent w/ theory 
+                \item Whether $\istar$ is selected with knowledge of $\muhat_{\istar}$
+                \item Share of theories that are $G$ or $B$
+            \end{itemize}               
+            
+        \end{itemize}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+        \centering
+        \onslide<1->  % undo the left column's pauses so the figure shows throughout
+        \begin{tikzpicture}
+            \node[anchor=south west, inner sep=0] (fig) at (0,0)
+                {\includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}};
+            % Coordinates are fractions of the image: zero line at x=0.635,
+            % plot area x in [0.135, 0.975], 100 bps line at y=0.78.
+            \begin{scope}[x={(fig.south east)}, y={(fig.north west)}]
+                \visible<2->{
                     \fill[ChenPurple, opacity=0.12] (0.135,0.14) rectangle (0.635,0.97);
                     \node[fill=white, draw=ChenPurple, thick, rounded corners, inner sep=3pt]
-                        at (0.40,0.86) {\purple{$\muhat_{\istar}$}};
+                        at (0.40,0.86) {\purple{$\muhat_i$}};
+                }
+                \visible<3->{
                     \fill[ChenGreen, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
                     \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
-                        at (0.75,0.44) {\green{$\mu_{\istar}$}};
-                \end{scope}
-            \end{tikzpicture}
-        \end{column}
+                        at (0.75,0.44) {\green{$\mu_i$}};
+                }
+            \end{scope}
+        \end{tikzpicture}
+    \end{column}
     \end{columns}
 \end{frame}
 
+
 %-SLIDE-25 Chen-Lopez'-Zimm' 2024: a forced \emph{a priori} experiment
-\begin{frame}[t]{Chen-Lopez'-Zimm' 2024: a forced \emph{a priori} experiment}
+\begin{frame}[t]{Chen-Lopez'-Zimm', Revisited}
     \begin{columns}[T]
     \begin{column}{0.50\textwidth}
         \begin{itemize}
-            \item Previous interpretation
+            \item Straightforward mapping
             \begin{itemize}
                 \item $\muhat_{\istar}$ = original sample return
                 \item $\mu_{\istar}$ = post-sample
@@ -1004,7 +972,7 @@
     \end{column}
     \begin{column}{0.50\textwidth}
         \begin{itemize}
-            \item Reinterpretation: 
+            \item Flipping the perspective
             \begin{itemize}
                 \item $\muhat_{\istar}$ = post-sample return
                 \item $\mu_{\istar}$ = unobserved post-2024 return
@@ -1048,12 +1016,11 @@
 \end{frame}
 
 %-SLIDE-26 Chen-Lopez'-Zimm' 2024: a forced \emph{a priori} experiment
-\begin{frame}[t]{Chen-Lopez'-Zimm' 2024: a forced \emph{a priori} experiment}
+\begin{frame}[t]{Chen-Lopez'-Zimm', Revisited}
     \vfill
     \begin{columns}[c,onlytextwidth]
     \begin{column}{0.52\textwidth}
         \centering
-        \large\blue{Reinterpretation}\\[0.7em]
         \begin{tikzpicture}
             \node[anchor=south west, inner sep=0] (fig) at (0,0)
                 {\includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}};
