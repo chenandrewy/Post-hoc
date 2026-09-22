@@ -906,8 +906,8 @@
 \end{frame}
 \skipcount
 
-%-SLIDE-22 Chen-Lopez'-Zimm', Revisited
-\begin{frame}[t]{Chen-Lopez'-Zimm', Revisited }
+%-SLIDE-22 Chen-Lopez'-Zimm' 2024, Revisited
+\begin{frame}[t]{Chen-Lopez'-Zimm' 2024, Revisited }
     \begin{columns}[T]
     \begin{column}{0.55\textwidth}
         \centering
@@ -942,13 +942,11 @@
             \item $\mu_{\istar}$ = \green{post-sample return} \bigskip \pause
 
         \end{itemize}
-          \item Hard to do much with this
+          \item Hard to do much with this \medskip
 
           \item Key variables are unobserved:
             \begin{itemize}
-                \item $S=$  predictors consistent w/ theory
-                \item Whether $\istar$ is selected with knowledge of $\muhat_{\istar}$
-                \item Share of theories that are $G$ or $B$
+                \item Whether $\istar$ is selected \emph{a priori} or \emph{post hoc}
             \end{itemize}
 
         \end{itemize}
@@ -957,8 +955,8 @@
 \end{frame}
 
 
-%-SLIDE-23 Chen-Lopez'-Zimm', Revisited
-\begin{frame}[t]{Chen-Lopez'-Zimm', Revisited}
+%-SLIDE-23 Flipping the Perspective
+\begin{frame}[t]{Flipping the Perspective}
     \begin{columns}[T]
     \begin{column}{0.50\textwidth}
         \begin{itemize}
@@ -1004,25 +1002,28 @@
             \node[anchor=south west, inner sep=0] (fig) at (0,0)
                 {\includegraphics[width=0.80\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}};
             \begin{scope}[x={(fig.south east)}, y={(fig.north west)}]
-                \fill[ChenGreen, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
-                \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
-                    at (0.75,0.44) {\green{$\muhat_{\istar}$}};
-                \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
-                    at (0.80,0.85) {\green{$\Tcal$}};
+                \fill[ChenPurple, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
+                \node[fill=white, draw=ChenPurple, thick, rounded corners, inner sep=3pt]
+                    at (0.75,0.44) {\purple{$\muhat_{\istar}$}};
             \end{scope}
         \end{tikzpicture}
     \end{column}
     \end{columns}
 \end{frame}
 
-%-SLIDE-24 Chen-Lopez'-Zimm', Revisited
-\begin{frame}[t]{Chen-Lopez'-Zimm', Revisited}
+%-SLIDE-24 Flipping the Perspective
+\begin{frame}[t]{Flipping the Perspective}
     \vfill
     \begin{columns}[c,onlytextwidth]
     \begin{column}{0.48\textwidth}
     \begin{itemize}
         \setlength{\itemsep}{1.4em}
-        \item Data-mined strategies are $B$ theories.
+        \item Chen-Lopez'-Zimm': $B$ theories are observed
+        \begin{itemize}
+            \item \red{Data-mined predictors are ideas of $B$ theories}
+            \item Anyone can add words to these accounting ratios and make a ``theory''
+        \end{itemize}
+        
         \item Are any published theories $G$?
 
         \item Lemma 3: good theories should have higher post-sample returns than data-mined strategies.
@@ -1036,11 +1037,9 @@
             \node[anchor=south west, inner sep=0] (fig) at (0,0)
                 {\includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}};
             \begin{scope}[x={(fig.south east)}, y={(fig.north west)}]
-                \fill[ChenGreen, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
-                \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
-                    at (0.75,0.44) {\green{$\muhat_{\istar}$}};
-                \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
-                    at (0.80,0.85) {\green{$\Tcal$}};
+                \fill[ChenPurple, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
+                \node[fill=white, draw=ChenPurple, thick, rounded corners, inner sep=3pt]
+                    at (0.75,0.44) {\purple{$\muhat_{\istar}$}};
             \end{scope}
         \end{tikzpicture}
     \end{column}
@@ -1048,8 +1047,8 @@
     \vfill
 \end{frame}
 
-%-SLIDE-25 The tradeoff, based on Chen-Lopez'-Zimm' 2024
-\begin{frame}[t]{The tradeoff, based on Chen-Lopez'-Zimm' 2024}
+%-SLIDE-25 Implications for Darwinian and Statistical Learning
+\begin{frame}[t]{Implications for Darwinian and Statistical Learning}
     \begin{columns}[T]
     \begin{column}{0.48\textwidth}
         \begin{itemize}
@@ -1078,11 +1077,9 @@
             \node[anchor=south west, inner sep=0] (fig) at (0,0)
                 {\includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}};
             \begin{scope}[x={(fig.south east)}, y={(fig.north west)}]
-                \fill[ChenGreen, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
-                \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
-                    at (0.75,0.44) {\green{$\muhat_{\istar}$}};
-                \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
-                    at (0.80,0.85) {\green{$\Tcal$}};
+                \fill[ChenPurple, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
+                \node[fill=white, draw=ChenPurple, thick, rounded corners, inner sep=3pt]
+                    at (0.75,0.44) {\purple{$\muhat_{\istar}$}};
             \end{scope}
         \end{tikzpicture}
     \end{column}
