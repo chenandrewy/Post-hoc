@@ -402,7 +402,7 @@
     \begin{enumerate}
         \item \blue{A very simple model of research}
         \item[]
-        \item \blue{Endogenous, heterogeneous theories}
+        \item \blue{Heterogeneous theories and selection}
         \item[]
         \item \blue{When is \emph{post hoc} theorizing optimal?}
     \end{enumerate}
@@ -633,7 +633,7 @@
 
         \item Well-known in philosophy (Hempel 1966; Lakatos 1970)
         \begin{itemize}
-            \item Broken if theories are \blue{endogenous} (Maher 1988; KLS 1996)
+            \item Broken if theories differ in \blue{unobserved quality} (Maher 1988; KLS 1992, 1996)
         \end{itemize}
     \end{itemize}
 \end{frame}
@@ -641,20 +641,20 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                      Section 2: Heterogeneous theories
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Endogenous, heterogeneous theories}
+\section{Heterogeneous theories}
 
 %-SLIDE-17 Untitled
 \begin{frame}
     \vfill
     \begin{center}
-        {\Huge\blue{Endogenous, heterogeneous theories}}
+        {\Huge\blue{Heterogeneous theories}}
     \end{center}
     \vfill
 \end{frame}
 \skipcount
 
-%-SLIDE-17 Add to model: heterogeneous, endogenous theories
-\begin{frame}[t]{Add to model: heterogeneous, endogenous theories}
+%-SLIDE-17 Add to model: theory types and a publication hurdle
+\begin{frame}[t]{Model extension (1/2): theory types and publication}
     \begin{itemize}
         \item \blue{Theory type} $\theta \in \{G, B\}$ (unknown): good or bad \medskip
         \item \blue{Info set} $\Ical \in \{\Tcal, \Dcal\}$ (known)
@@ -666,7 +666,7 @@
         \begin{itemize}
             \item e.g. $\istar \mid G, \Tcal$ = idea from a good type theorizing \emph{a priori}
         \end{itemize} \medskip \pause
-        \item \blue{Publication}: readers uninterested unless $\muhat_{\istar} > h$
+        \item \blue{Publication hurdle}: readers uninterested unless $\muhat_{\istar} > h$
         \begin{itemize}
             \item $h$ = economic and/or statistical hurdle 
         \end{itemize} \medskip \pause
@@ -690,7 +690,7 @@
 \end{frame}
 
 %-SLIDE-18 Good theories and Bad theories
-\begin{frame}[t]{Good theories and Bad theories}
+\begin{frame}[t]{Model extension (2/2): good theories vs bad theories}
     \begin{itemize}
         \item Purposefully simple assumptions \medskip 
         \item \blue{If \emph{a priori} theorizing ($\Tcal$), good ($G$) generates higher $\mu_{\istar}$}
@@ -699,8 +699,8 @@
         \end{align*}
         \vspace{-2ex}
         \begin{itemize}
-            \item First order stochastic dominance
-            \item Simple formalization of good vs bad theories
+            \item (First order stochastic dominance)
+            \item Clean way of modeling ``good theories are better''
         \end{itemize}
         \vspace{2ex} \pause
         \item \blue{If \emph{post hoc} theorizing ($\Dcal$), bad $B$ just picks the max}
@@ -710,7 +710,7 @@
         \vspace{-2ex}
         \begin{itemize}
             \item e.g. $B$ has a flat prior on $S$ 
-            \item $\istar \mid G, \Dcal$ is unrestricted
+            \item How $G$ theories work under \emph{post hoc} is unrestricted
         \end{itemize}
     \end{itemize}
 \end{frame}
@@ -722,6 +722,7 @@
             P(\muhat_{\istar} > h \mid G, \Tcal) > P(\muhat_{\istar} > h \mid B, \Tcal)
         \end{align*}
     \end{propositionblock} \pause
+            \hl{unify with next slide}
     \begin{itemize}
         \item A way to think about Chen-Lopez'-Zimm' (2024) ``peer review vs data mining''
         \begin{itemize}
