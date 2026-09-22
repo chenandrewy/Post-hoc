@@ -935,82 +935,11 @@
 
 %-SLIDE-22 Flipping the Perspective
 \begin{frame}[t]{Flipping the Perspective}
-    \begin{columns}[T]
-    \begin{column}{0.50\textwidth}
-        \begin{itemize}
-            \item Straightforward mapping
-            \begin{itemize}
-                \item $\muhat_{\istar}$ = original sample return
-                \item $\mu_{\istar}$ = post-sample
-                \item \emph{post hoc} or \emph{a priori} is unobserved
-            \end{itemize}
-        \end{itemize}
-    \end{column}
-    \begin{column}{0.50\textwidth}
-        \begin{itemize}
-            \item Flipping the perspective
-            \begin{itemize}
-                \item $\muhat_{\istar}$ = post-sample return
-                \item $\mu_{\istar}$ = unobserved post-2024 return
-                \item no paper saw $\muhat_{\istar}$: \emph{a priori} is enforced
-            \end{itemize}
-        \end{itemize}
-    \end{column}
-    \end{columns}
-    \vfill
-    \begin{columns}[T]
-    \begin{column}{0.50\textwidth}
-        \centering
-        \begin{tikzpicture}
-            \node[anchor=south west, inner sep=0] (fig) at (0,0)
-                {\includegraphics[width=0.80\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}};
-            \begin{scope}[x={(fig.south east)}, y={(fig.north west)}]
-                \fill[ChenPurple, opacity=0.12] (0.135,0.14) rectangle (0.635,0.97);
-                \node[fill=white, draw=ChenPurple, thick, rounded corners, inner sep=3pt]
-                    at (0.40,0.86) {\purple{$\muhat_i$}};
-                \fill[ChenGreen, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
-                \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
-                    at (0.75,0.44) {\green{$\mu_i$}};
-            \end{scope}
-        \end{tikzpicture}
-    \end{column}
-    \begin{column}{0.50\textwidth}
-        \centering
-        \begin{tikzpicture}
-            \node[anchor=south west, inner sep=0] (fig) at (0,0)
-                {\includegraphics[width=0.80\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}};
-            \begin{scope}[x={(fig.south east)}, y={(fig.north west)}]
-                \fill[ChenPurple, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
-                \node[fill=white, draw=ChenPurple, thick, rounded corners, inner sep=3pt]
-                    at (0.75,0.44) {\purple{$\muhat_{\istar}$}};
-            \end{scope}
-        \end{tikzpicture}
-    \end{column}
-    \end{columns}
-\end{frame}
-
-%-SLIDE-23 Flipping the Perspective
-\begin{frame}[t]{Flipping the Perspective}
     \vfill
     \begin{columns}[c,onlytextwidth]
-    \begin{column}{0.48\textwidth}
-    \begin{itemize}
-        \setlength{\itemsep}{1.4em}
-        \item Chen-Lopez'-Zimm': $B$ theories are observed
-        \begin{itemize}
-            \item \red{Data-mined predictors are ideas of $B$ theories}
-            \item Anyone can add words to these accounting ratios and make a ``theory''
-        \end{itemize}
-
-        \item Are any published theories $G$?
-
-        \item Lemma 3: good theories should have higher post-sample returns than data-mined strategies.
-
-        \item Implication: $G$ theories are rare.
-    \end{itemize}
-    \end{column}
     \begin{column}{0.52\textwidth}
         \centering
+        \onslide<1->  % keep the figure visible throughout
         \begin{tikzpicture}
             \node[anchor=south west, inner sep=0] (fig) at (0,0)
                 {\includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}};
@@ -1021,13 +950,40 @@
             \end{scope}
         \end{tikzpicture}
     \end{column}
+    \begin{column}{0.48\textwidth}
+    \begin{itemize}
+        \setlength{\itemsep}{0.9em}
+        \item Post-sample returns as $\muhat_{\istar}$: all papers are \emph{a priori} to this data
+
+        \item \red{Data-mined predictors represent $B$ theories}
+
+        \item Are any published theories $G$?
+
+        \item Lemma 3: $G$ theories should outperform data-mined strategies post-sample
+
+        \item Implication: $G$ theories are rare
+    \end{itemize}
+    \end{column}
     \end{columns}
     \vfill
 \end{frame}
 
-%-SLIDE-24 Implications for Darwinian and Statistical Learning
+%-SLIDE-23 Implications for Darwinian and Statistical Learning
 \begin{frame}[t]{Implications for Darwinian and Statistical Learning}
     \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+        \centering
+        \onslide<1->  % show the figure throughout, regardless of the text column's pauses
+        \begin{tikzpicture}
+            \node[anchor=south west, inner sep=0] (fig) at (0,0)
+                {\includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}};
+            \begin{scope}[x={(fig.south east)}, y={(fig.north west)}]
+                \fill[ChenPurple, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
+                \node[fill=white, draw=ChenPurple, thick, rounded corners, inner sep=3pt]
+                    at (0.75,0.44) {\purple{$\muhat_{\istar}$}};
+            \end{scope}
+        \end{tikzpicture}
+    \end{column}
     \begin{column}{0.48\textwidth}
         \begin{itemize}
             \item $G$ types are rare (last slide)
@@ -1044,27 +1000,14 @@
             \item Prop 2: \green{Statistical} $>$ \red{Darwinian}
             \begin{itemize}
                 \item[$\Rightarrow$] \blue{\emph{post hoc} theory is optimal}
-                \item At least, in cross-sectional asset pricing
+                \item At least in asset pricing
             \end{itemize}
         \end{itemize}
-    \end{column}
-    \begin{column}{0.52\textwidth}
-        \centering
-        \onslide<1->  % show the figure throughout, regardless of the text column's pauses
-        \begin{tikzpicture}
-            \node[anchor=south west, inner sep=0] (fig) at (0,0)
-                {\includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}};
-            \begin{scope}[x={(fig.south east)}, y={(fig.north west)}]
-                \fill[ChenPurple, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
-                \node[fill=white, draw=ChenPurple, thick, rounded corners, inner sep=3pt]
-                    at (0.75,0.44) {\purple{$\muhat_{\istar}$}};
-            \end{scope}
-        \end{tikzpicture}
     \end{column}
     \end{columns}
 \end{frame}
 
-%-SLIDE-25 Is cross-sectional asset pricing an outlier?
+%-SLIDE-24 Is cross-sectional asset pricing an outlier?
 \begin{frame}[t]{Is cross-sectional asset pricing an outlier?}
     \begin{columns}[T]
     \begin{column}{0.52\textwidth}
@@ -1112,7 +1055,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusion}
 
-%-SLIDE-26 Conclusion
+%-SLIDE-25 Conclusion
 \begin{frame}[t]{Conclusion}
     \begin{itemize}
         \item \emph{Post hoc} theory is viewed with suspicion
@@ -1142,7 +1085,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \appendix
 
-%-SLIDE-27 Untitled
+%-SLIDE-26 Untitled
 \begin{frame}
     \vfill
     \begin{center}
@@ -1152,7 +1095,7 @@
 \end{frame}
 \skipcount
 
-%-SLIDE-27 Does finance seek falsifiable ideas?
+%-SLIDE-26 Does finance seek falsifiable ideas?
 \begin{frame}[t,label=finance-falsifiability]{Does finance seek falsifiable ideas?}
     \vspace{-0.25em}
     \blue{\faQuoteLeft\ An editor's view of peer review}
@@ -1186,7 +1129,7 @@
 \end{frame}
 
 %-APPENDIX Kerr 1998 on HARKing
-%-SLIDE-28 Kerr (1998): HARKing $\neq$ unfalsifiable
+%-SLIDE-27 Kerr (1998): HARKing $\neq$ unfalsifiable
 \begin{frame}[t,label=kerr-harking]{Kerr (1998): HARKing $\neq$ unfalsifiable}
     \begin{itemize}
         \item Many equate \emph{post hoc} theorizing with unfalsifiability, likely because of Kerr (1998)
@@ -1209,7 +1152,7 @@
     \backbutton{falsifiability}
 \end{frame}
 
-%-SLIDE-29 Proof of Proposition 2
+%-SLIDE-28 Proof of Proposition 2
 \begin{frame}[t,label=proof2]{Proof of Proposition 2}
     Let $\tilde{E}$, $\tilde{P}$ condition on $\muhat_{\istar} > h$. For $\Ical, \Ical' \in \{\Tcal, \Dcal\}$ define
     \begin{align*}
@@ -1230,7 +1173,7 @@
     \backbutton{prop2}
 \end{frame}
 
-%-SLIDE-30 Proof of Lemma 2
+%-SLIDE-29 Proof of Lemma 2
 \begin{frame}[t,label=proof-lemma2]{Proof of Lemma 2}
     Ideas $i\in S$ with pairs $(\mu_i,\varepsilon_i)$ independent across $i$, each
     $\varepsilon_i$ independent of its own $\mu_i$, and common mean $E(\mu_i)=\bar\mu$.
@@ -1257,7 +1200,7 @@
     \backbutton{lemma2opt}
 \end{frame}
 
-%-SLIDE-31 Big data as sample size: $\muhat_i$ as a t-statistic
+%-SLIDE-30 Big data as sample size: $\muhat_i$ as a t-statistic
 \begin{frame}[t,label=bigJ]{Big data as sample size: $\muhat_i$ as a t-statistic}
     \begin{itemize}
         \item For each idea $i = 1, \ldots, N$, observe $J$ data points indexed by $j$:
@@ -1281,7 +1224,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-32 Big data as sample size
+%-SLIDE-31 Big data as sample size
 \begin{frame}[t]{Big data as sample size}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1313,7 +1256,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-33 Few candidate ideas: a Darwinian Learning hump
+%-SLIDE-32 Few candidate ideas: a Darwinian Learning hump
 \begin{frame}[t,label=smallN]{Few candidate ideas: a Darwinian Learning hump}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1344,7 +1287,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-34 What if $\mu$ changes post-sample?
+%-SLIDE-33 What if $\mu$ changes post-sample?
 \begin{frame}[t,label=deltamu]{What if $\mu$ changes post-sample?}
     \begin{itemize}
         \item Arbitrage (McLean-Pontiff 2016) or secular decline: in-sample $= \mu_i + \Delta\mu_i + e_i$, post-sample $= \mu_i + \Delta\mu_i$ \smallskip \pause
