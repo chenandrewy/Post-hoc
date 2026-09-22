@@ -887,7 +887,7 @@
 %-SLIDE-21 Chen-Lopez'-Zimm' 2024, Revisited
 \begin{frame}[t]{Chen-Lopez'-Zimm' 2024, Revisited }
     \begin{columns}[T]
-    \begin{column}{0.55\textwidth}
+    \begin{column}{0.46\textwidth}
         \centering
         \onslide<1->  % show the figure throughout, regardless of the text column's pauses
         \begin{tikzpicture}
@@ -909,7 +909,7 @@
             \end{scope}
         \end{tikzpicture}
     \end{column}
-    \begin{column}{0.45\textwidth}
+    \begin{column}{0.54\textwidth}
         \begin{itemize}
             \item Straightforward mapping
         \begin{itemize}
@@ -936,8 +936,8 @@
 %-SLIDE-22 Flipping the Perspective
 \begin{frame}[t]{Flipping the Perspective}
     \vfill
-    \begin{columns}[c,onlytextwidth]
-    \begin{column}{0.52\textwidth}
+    \begin{columns}[c]
+    \begin{column}{0.46\textwidth}
         \centering
         \onslide<1->  % keep the figure visible throughout
         \begin{tikzpicture}
@@ -950,7 +950,7 @@
             \end{scope}
         \end{tikzpicture}
     \end{column}
-    \begin{column}{0.48\textwidth}
+    \begin{column}{0.54\textwidth}
     \begin{itemize}
         \setlength{\itemsep}{0.9em}
         \item Post-sample returns as $\muhat_{\istar}$: all papers are \emph{a priori} to this data
@@ -980,9 +980,10 @@
 
 %-SLIDE-23 Implications for Darwinian and Statistical Learning
 \begin{frame}[t]{Implications for Darwinian and Statistical Learning}
-    \begin{columns}[T]
-    \begin{column}{0.52\textwidth}
+    \begin{columns}[c]
+    \begin{column}{0.46\textwidth}
         \centering
+        \vspace{0.75cm}
         \onslide<1->  % show the figure throughout, regardless of the text column's pauses
         \begin{tikzpicture}
             \node[anchor=south west, inner sep=0] (fig) at (0,0)
@@ -994,7 +995,7 @@
             \end{scope}
         \end{tikzpicture}
     \end{column}
-    \begin{column}{0.48\textwidth}
+    \begin{column}{0.54\textwidth}
         \begin{itemize}
             \item $G$ types are rare (last slide)
             \begin{itemize}
@@ -1006,12 +1007,19 @@
             \begin{itemize}
                 \item[$\Rightarrow$] \green{Statistical Learning is large}
             \end{itemize} \medskip \pause
-
-            \item Prop 2: \green{Statistical} $>$ \red{Darwinian}
-            \begin{itemize}
-                \item[$\Rightarrow$] \blue{\emph{post hoc} theory is optimal}
-                \item At least in asset pricing
-            \end{itemize}
+        \end{itemize}
+        \hspace*{2.5em}\begin{minipage}{\dimexpr\linewidth-2.5em\relax}
+        \small
+        \begin{propositionblock}{Proposition 2}
+            \begin{align*}
+                \text{\emph{Post hoc} optimal} &\iff \\[-0.25em]
+                \textcolor{ChenGreen}{\text{Statistical Learning}}
+                    &> \textcolor{ChenRed}{\text{Darwinian Learning}}
+            \end{align*}
+        \end{propositionblock}
+        \end{minipage}
+        \begin{itemize}
+            \item $\Rightarrow$ \emph{post hoc} theory is optimal
         \end{itemize}
     \end{column}
     \end{columns}
