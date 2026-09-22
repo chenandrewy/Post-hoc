@@ -83,6 +83,7 @@
 
 % math shorthands
 \DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
 \newcommand{\muhat}{\hat{\mu}}
 \newcommand{\istar}{i^{\ast}}
 \newcommand{\Dcal}{\mathcal{D}}
@@ -555,7 +556,7 @@
 \end{frame}
 
 %-SLIDE-12 In practice, \emph{post hoc} theorizing is optimal
-\begin{frame}[t]{In practice, \emph{post hoc} theorizing is optimal}
+\begin{frame}[t,label=lemma2opt]{In practice, \emph{post hoc} theorizing is optimal}
     \begin{itemize}
         \item Ideal world: estimate every idea \emph{a priori}, rationally sort through all ideas \medskip
         
@@ -573,15 +574,9 @@
         \end{align*}
     \end{propositionblock} \pause
     \begin{itemize}
-        \item Intuition: \emph{post hoc} uses both theory ($S$) and data ($\muhat_i$) \pause
-        \item For each fixed $i\in S$:
-        \begin{align*}
-            E(\mu_i\mid i\text{ wins})
-            &=E\Bigl(\mu_i\mid \mu_i>\muhat_j-\varepsilon_i\ \forall j\in S\setminus\{i\}\Bigr)
-            > E(\mu_i)=\bar\mu
-        \end{align*}
-        \item The cutoffs $\{\muhat_j-\varepsilon_i\}_{j\in S\setminus\{i\}}$ are independent of $\mu_i$: conditioning on clearing them removes low $\mu_i$ from its distribution
+        \item Intuition: \emph{post hoc} uses both theory ($S$) and data ($\muhat_i$)
     \end{itemize}
+    \hyperlink{proof-lemma2}{\beamerbutton{Proof}}
 \end{frame}
 
 %-SLIDE-13 Lemmas 1 and 2 in a simulation
@@ -1289,7 +1284,34 @@
     \backbutton{prop2}
 \end{frame}
 
-%-SLIDE-33 Big data as sample size: $\muhat_i$ as a t-statistic
+%-SLIDE-33 Proof of Lemma 2
+\begin{frame}[t,label=proof-lemma2]{Proof of Lemma 2}
+    Ideas $i\in S$ with pairs $(\mu_i,\varepsilon_i)$ independent across $i$, each
+    $\varepsilon_i$ independent of its own $\mu_i$, and common mean $E(\mu_i)=\bar\mu$.
+    Post hoc picks $\istar=\arg\max_{i\in S}\muhat_i$ (no ties). \medskip \pause
+    \begin{itemize}
+        \item For a fixed $i$, define the rival threshold
+        \begin{align*}
+            W_i=\max_{j\in S\setminus\{i\}}\muhat_j-\varepsilon_i,
+            \qquad \{i=\istar\}=\{\mu_i>W_i\}
+        \end{align*}
+        \item Independence $\Rightarrow W_i \perp \mu_i$, so the win probability
+        \begin{align*}
+            g_i(x)=P(i=\istar\mid \mu_i=x)=P(W_i<x)
+        \end{align*}
+        is non-decreasing in $x$ \pause
+        \item A non-decreasing $g_i$ has $\Cov(\mu_i,g_i(\mu_i))\ge 0$. With $p_i=P(i=\istar)$,
+        \begin{align*}
+            E(\mu_{\istar})
+            =\sum_{i\in S}E\{\mu_i\,g_i(\mu_i)\}
+            =\bar\mu+\sum_{i\in S}\Cov(\mu_i,g_i(\mu_i))\ \ge\ \bar\mu
+        \end{align*}
+        \item RHS is $E(\mu_i\mid i\sim\mathrm{Unif}(S))=\bar\mu$; strict if some $\Cov>0$
+    \end{itemize}
+    \backbutton{lemma2opt}
+\end{frame}
+
+%-SLIDE-34 Big data as sample size: $\muhat_i$ as a t-statistic
 \begin{frame}[t,label=bigJ]{Big data as sample size: $\muhat_i$ as a t-statistic}
     \begin{itemize}
         \item For each idea $i = 1, \ldots, N$, observe $J$ data points indexed by $j$:
@@ -1313,7 +1335,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-34 Big data as sample size
+%-SLIDE-35 Big data as sample size
 \begin{frame}[t]{Big data as sample size}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1345,7 +1367,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-35 Few candidate ideas: a Darwinian Learning hump
+%-SLIDE-36 Few candidate ideas: a Darwinian Learning hump
 \begin{frame}[t,label=smallN]{Few candidate ideas: a Darwinian Learning hump}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1376,7 +1398,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-36 What if $\mu$ changes post-sample?
+%-SLIDE-37 What if $\mu$ changes post-sample?
 \begin{frame}[t,label=deltamu]{What if $\mu$ changes post-sample?}
     \begin{itemize}
         \item Arbitrage (McLean-Pontiff 2016) or secular decline: in-sample $= \mu_i + \Delta\mu_i + e_i$, post-sample $= \mu_i + \Delta\mu_i$ \smallskip \pause
