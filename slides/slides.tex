@@ -613,10 +613,7 @@
 %-SLIDE-14 An irrelevance result
 \begin{frame}[t]{An irrelevance result}
     \begin{itemize}
-        \item The Fisherian ideal is impossible: \blue{readers have limited attention}
-        \begin{itemize}
-            \item Raison d'etre of peer review (Klamer-van Dalen 2002) and publication bias
-        \end{itemize} \medskip \pause
+        \item In practice, only the ``best'' ideas get attention \smallskip
 
         \item Suppose \emph{a priori} theory has two steps
         \begin{enumerate}
@@ -624,7 +621,7 @@
             \item Only the largest $\muhat_i$ becomes well-known
         \end{enumerate} \medskip \pause
 
-        \item Quality of \emph{a priori} theorizing is then
+        \item The well-known idea from \emph{a priori} theorizing is then
         \begin{align*}
             E\Bigl(\mu_i \,\big|\, i \in S, i = \arg\max_{i' \in S} \muhat_{i'}\Bigr)
             = E\Bigl(\mu_i \,\big|\, i = \arg\max_{i' \in S} \muhat_{i'}\Bigr)
@@ -692,7 +689,6 @@
 %-SLIDE-16 Additional assumptions (2/2): good theories vs bad theories
 \begin{frame}[t]{Additional assumptions (2/2): good theories vs bad theories}
     \begin{itemize}
-        \item Purposefully simple assumptions \medskip 
         \item \blue{If \emph{a priori} theorizing ($\Tcal$), good ($G$) generates higher $\mu_{\istar}$}
         \begin{align*}
             P(\mu_{\istar} > x \mid G, \Tcal) \geq P(\mu_{\istar} > x \mid B, \Tcal) \quad \forall x
@@ -709,7 +705,7 @@
         \end{align*}
         \vspace{-2ex}
         \begin{itemize}
-            \item e.g. $B$ has a flat prior on $S$ 
+            \item e.g. $B$ has a flat prior on $S$ (for simplicity)
             \item How $G$ theories work under \emph{post hoc} is unrestricted
         \end{itemize}
     \end{itemize}
@@ -973,36 +969,36 @@
 \skipcount % short slide
 
 
-%-SLIDE-24 Taking Proposition 2 to simulations
-\begin{frame}[t]{Taking Proposition 2 to simulations}
+%-SLIDE-24 Drivers of Learning
+\begin{frame}[t]{Drivers of Learning}
     \begin{itemize}
-        \item Prop 2: \emph{post hoc} optimal iff \green{Statistical Learning} $>$ \red{Darwinian Learning}
-        \begin{itemize}
-            \item Neither is pinned down by theory $\Rightarrow$ simulate many models
-        \end{itemize} \medskip \pause
-
-        \item Baseline: the Darwinian selection example
-        \begin{itemize}
-            \item $N = 100$, $\mu_i \sim N(0,1)$, $\varepsilon_i \sim N(0,1)$, $h = 2$, $P(G) = 50\%$
-            \item Good types eliminate the worst 99\% of ideas; bad types eliminate none
-            \item \emph{Post hoc} ideas are 14\% worse than \emph{a priori} ideas
-        \end{itemize} \medskip \pause
-
-        \item Vary the baseline along two dimensions
-        \begin{enumerate}
-            \item \blue{Heterogeneity of theories}: how much good types eliminate \emph{a priori}
-            \item \blue{Big data}: number of candidate ideas $N$ (sample size $J$ in appendix)
-        \end{enumerate} \medskip \pause
-
-        \item Metric: improvement from \emph{post hoc} theorizing
+        \item Two types of learning
+        {\small
         \begin{align*}
-            E(\mu_{\istar} \mid \Dcal, \muhat_{\istar} > h) \,/\, E(\mu_{\istar} \mid \Tcal, \muhat_{\istar} > h) - 1
-        \end{align*}
+            \textcolor{ChenGreen}{\SL} &\equiv
+            \sum_{\theta \in \{G, B\}} P(\theta \mid \Dcal, \cdot)
+            \underbrace{\bigl[ E(\mu_{\istar} \mid \theta, \Dcal, \cdot) - E(\mu_{\istar} \mid \theta, \Tcal, \cdot) \bigr]}_{\text{how much ideas improve with data}} \\[0.5em]
+            \textcolor{ChenRed}{\DL} &\equiv
+            \underbrace{\bigl[ P(G \mid \Tcal, \cdot) - P(G \mid \Dcal, \cdot) \bigr]}_{\text{Darwinian selection (Prop 1)}}
+            \times
+            \underbrace{\bigl[ E(\mu_{\istar} \mid G, \Tcal, \cdot) - E(\mu_{\istar} \mid B, \Tcal, \cdot) \bigr]}_{\text{how much better $G$ ideas are, \emph{a priori}}}
+        \end{align*}}
+        \pause
+
+        \item What drives these objects? \medskip
+
+        \pause
+
+        \item Two intuitive factors:
+        \begin{enumerate}
+            \item \blue{Heterogeneity of theories}: how much better are good theories?
+            \item \blue{Big data}: how many ideas are available?
+        \end{enumerate}
     \end{itemize}
 \end{frame}
 
 %-SLIDE-25 Heterogeneity of theories
-\begin{frame}[t]{Heterogeneity of theories}
+\begin{frame}[t]{Comparative statics: Heterogeneity of theories}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
         \centering
@@ -1010,22 +1006,25 @@
     \end{column}
     \begin{column}{0.52\textwidth}
         \begin{itemize}
-            \item Many variations of the previous model
+            \item Each point is one parameter set
             \begin{itemize}
-                \item x-axis: share of ideas good types eliminate \emph{a priori}
-                \item Bad types eliminate none
+                \item \blue{x-axis: share of ideas good theories can identify as low quality }
             \end{itemize} \medskip \pause
 
-            \item \red{Far right}: good types eliminate worst 99\%
+            \item Moving left to right
             \begin{itemize}
-                \item \emph{Post hoc} ideas are 14\% worse
-                \item Darwinian $\gg$ Statistical
+                \item Post-hoc theory becomes worse and worse
+                \item Statistical learning decreases
+                \item Darwinian learning increases
             \end{itemize} \medskip \pause
 
-            \item \blue{Moving left}: \emph{post hoc} optimal once good types eliminate less than 95\%
-            \medskip \pause
 
-            \item Homogeneous theories $\Rightarrow$ no Darwinian Learning $\Rightarrow$ \emph{post hoc} optimal
+            \item Implication:
+            \begin{itemize}
+                \item \red{Homogeneous theories $\Rightarrow$ no Darwinian Learning $\Rightarrow$ \emph{post hoc} optimal}
+            \end{itemize}
+
+            
         \end{itemize}
     \end{column}
     \end{columns}
