@@ -10,7 +10,7 @@
 
 \newif\ifanimate
 \animatetrue
-% \animatefalse   % uncomment for handout (no overlays)
+\animatefalse   % uncomment for handout (no overlays)
 
 \ifanimate
 \documentclass[xcolor=dvipsnames, onlymath, aspectratio=169]{beamer}
@@ -362,7 +362,7 @@
             \item Statistics was obsessed with unbiasedness (Efron 2001) $\Rightarrow$ no wonder we're suspicious
         \end{itemize} \medskip \pause
 
-        \item If the goal is \blue{a powerful idea}:
+        \item If the goal is \blue{a performant idea}:
         \begin{itemize}
             \item Optimal method trades off two effects
             \item \red{Darwinian Learning}: \emph{a priori} theorizing weeds out bad theories
@@ -533,14 +533,8 @@
     \hyperlink{finance-falsifiability}{\beamerbutton{Finance editor's view on post-research performance}}
 \end{frame}
 
-%-SLIDE-11 \emph{A priori} theorizing is the unbiased ideal
-\begin{frame}[t]{\emph{A priori} theorizing is the unbiased ideal}
-    \emph{A priori}: $i \sim \mathrm{Unif}(S)$, i.e., randomly selected from $S$
-    \begin{align*}
-        E(\muhat_i \mid i \sim \mathrm{Unif}(S)) = E(\mu_i \mid i \sim \mathrm{Unif}(S))
-    \end{align*} 
-    (the $\muhat_i$ estimates are unbiased) \smallskip
-    \pause
+%-SLIDE-11 Unbiasedness vs performance
+\begin{frame}[t,label=lemma2opt]{Unbiasedness vs performance}
     \begin{propositionblock}{Lemma 1: \emph{Post hoc} theorizing is biased}
         \begin{align*}
             E\Bigl(\muhat_i \,\big|\, i = \arg\max_{i' \in S} \muhat_{i'}\Bigr)
@@ -553,16 +547,13 @@
         \item Efron (2001): \emph{the twentieth century might be labeled ``100 years of unbiasedness''} \\[0.4em]
             $\Rightarrow$ \red{No wonder economists are suspicious of \emph{post hoc} theory}
     \end{itemize}
-\end{frame}
-
-%-SLIDE-12 But \emph{post hoc} theorizing is more powerful
-\begin{frame}[t,label=lemma2opt]{But \emph{post hoc} theorizing is more powerful}
+    \pause
     \begin{propositionblock}{Lemma 2: \emph{Post hoc} theorizing finds better ideas}
         \begin{align*}
             E\Bigl(\mu_i \,\big|\, i = \arg\max_{i' \in S} \muhat_{i'}\Bigr)
             > E(\mu_i \mid i \sim \mathrm{Unif}(S))
         \end{align*}
-    \end{propositionblock} 
+    \end{propositionblock}
     \begin{itemize}
         \item In words: choosing the largest $\muhat_i$, post-hoc, leads to higher $\mu_i$ \pause
         \item Intuition: \emph{post hoc} uses both theory ($S$) and data ($\muhat_i$)
@@ -570,7 +561,7 @@
     \hyperlink{proof-lemma2}{\beamerbutton{Proof}}
 \end{frame}
 
-%-SLIDE-13 Lemmas 1 and 2 in a simulation
+%-SLIDE-12 Lemmas 1 and 2 in a simulation
 \begin{frame}[t]{Lemmas 1 and 2 in a simulation}
     \begin{center}
         \includegraphics[width=0.78\textwidth]{simple-scatter.pdf}
@@ -578,11 +569,11 @@
     \vspace{-0.5em}
     \begin{itemize}
         \item \blue{a priori} estimates are unbiased (around 45 deg line)
-        \item \red{post hoc} ideas are more powerful (further to the right)
+        \item \red{post hoc} ideas are more performant (further to the right)
     \end{itemize}
 \end{frame}
 
-%-SLIDE-14 CLZ through the lens of Lemmas 1 and 2
+%-SLIDE-13 CLZ through the lens of Lemmas 1 and 2
 \begin{frame}[t]{CLZ through the lens of Lemmas 1 and 2}
     \begin{columns}[T,onlytextwidth]
         \begin{column}{0.46\textwidth}
@@ -619,7 +610,7 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-15 An irrelevance result
+%-SLIDE-14 An irrelevance result
 \begin{frame}[t]{An irrelevance result}
     \begin{itemize}
         \item The Fisherian ideal is impossible: \blue{readers have limited attention}
@@ -652,7 +643,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Heterogeneous theories}
 
-%-SLIDE-16 Untitled
+%-SLIDE-15 Untitled
 \begin{frame}
     \vfill
     \begin{center}
@@ -662,7 +653,7 @@
 \end{frame}
 \skipcount
 
-%-SLIDE-16 Additional assumptions (1/2): theory types and publication
+%-SLIDE-15 Additional assumptions (1/2): theory types and publication
 \begin{frame}[t]{Additional assumptions (1/2): theory types and publication}
     \begin{itemize}
         \item \blue{Theory type} $\theta \in \{G, B\}$ (unknown): good or bad \medskip
@@ -698,7 +689,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-17 Additional assumptions (2/2): good theories vs bad theories
+%-SLIDE-16 Additional assumptions (2/2): good theories vs bad theories
 \begin{frame}[t]{Additional assumptions (2/2): good theories vs bad theories}
     \begin{itemize}
         \item Purposefully simple assumptions \medskip 
@@ -724,7 +715,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-18 Darwinian learning
+%-SLIDE-17 Darwinian learning
 \begin{frame}[t]{Darwinian learning}
     \begin{propositionblock}{Lemma 3: heterogeneous measured quality}
         \begin{align*}
@@ -747,7 +738,7 @@
     \vfill
 \end{frame}
 
-%-SLIDE-19 Chen-Lopez'-Zimm' 2024: a forced \emph{a priori} experiment
+%-SLIDE-18 Chen-Lopez'-Zimm' 2024: a forced \emph{a priori} experiment
 \begin{frame}[t]{Chen-Lopez'-Zimm' 2024: a forced \emph{a priori} experiment}
     \begin{columns}[T]
     \begin{column}{0.50\textwidth}
@@ -805,7 +796,7 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-20 Chen-Lopez'-Zimm' 2024: a forced \emph{a priori} experiment
+%-SLIDE-19 Chen-Lopez'-Zimm' 2024: a forced \emph{a priori} experiment
 \begin{frame}[t]{Chen-Lopez'-Zimm' 2024: a forced \emph{a priori} experiment}
     \vfill
     \begin{columns}[c,onlytextwidth]
@@ -839,7 +830,7 @@
     \vfill
 \end{frame}
 
-%-SLIDE-21 Darwinian selection of theories
+%-SLIDE-20 Darwinian selection of theories
 \begin{frame}[t]{Darwinian selection of theories}
     Force theorists to announce ideas before looking at data $\Rightarrow$ bad types can't hide behind data mining
     \pause
@@ -858,7 +849,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-22 Darwinian selection illustrated
+%-SLIDE-21 Darwinian selection illustrated
 \begin{frame}[t]{Darwinian selection illustrated}
     \begin{columns}[c]
     \begin{column}{0.60\textwidth}
@@ -901,7 +892,7 @@
     % Bad types weight all ideas equally; good types weight the best one.}
 \end{frame}
 
-%-SLIDE-23 Prop 1 is the predictivist argument
+%-SLIDE-22 Prop 1 is the predictivist argument
 \begin{frame}[t]{Prop 1 is the predictivist argument}
     \vspace{-0.8em}
     \begin{columns}[T]
@@ -938,7 +929,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Optimal Post-Hoc Theorizing}
 
-%-SLIDE-24 Untitled
+%-SLIDE-23 Untitled
 \begin{frame}
     \vfill
     \begin{center}
@@ -949,7 +940,7 @@
 \skipcount
 
 
-%-SLIDE-24 Untitled
+%-SLIDE-23 Untitled
 \begin{frame}[t,label=prop2]
     \optimalposthocblock
     \begin{itemize}
@@ -959,7 +950,7 @@
     \hyperlink{proof2}{\beamerbutton{Proof}}
 \end{frame}
 
-%-SLIDE-25 Untitled
+%-SLIDE-24 Untitled
 \begin{frame}
     \optimalposthocblock
     \begin{itemize}
@@ -970,7 +961,7 @@
 \end{frame}
 \skipcount % short slide
 
-%-SLIDE-25 Untitled
+%-SLIDE-24 Untitled
 \begin{frame}
     \optimalposthocblock
     \begin{itemize}
@@ -982,7 +973,7 @@
 \skipcount % short slide
 
 
-%-SLIDE-25 Taking Proposition 2 to simulations
+%-SLIDE-24 Taking Proposition 2 to simulations
 \begin{frame}[t]{Taking Proposition 2 to simulations}
     \begin{itemize}
         \item Prop 2: \emph{post hoc} optimal iff \green{Statistical Learning} $>$ \red{Darwinian Learning}
@@ -1010,7 +1001,7 @@
     \end{itemize}
 \end{frame}
 
-%-SLIDE-26 Heterogeneity of theories
+%-SLIDE-25 Heterogeneity of theories
 \begin{frame}[t]{Heterogeneity of theories}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1041,7 +1032,7 @@
 \end{frame}
 
 \skipcount
-%-SLIDE-26 Big data: many candidate ideas
+%-SLIDE-25 Big data: many candidate ideas
 \begin{frame}[t,label=bigN]{Big data: many candidate ideas}
 
     \begin{columns}[T]
@@ -1077,7 +1068,7 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-27 Conjecture from CLZ: Darwinian Learning is used up
+%-SLIDE-26 Conjecture from CLZ: Darwinian Learning is used up
 \begin{frame}[t]{Conjecture from CLZ: Darwinian Learning is used up}
     \begin{columns}[T]
     \begin{column}{0.56\textwidth}
@@ -1116,7 +1107,7 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-28 A broader lesson?
+%-SLIDE-27 A broader lesson?
 \begin{frame}[t]{A broader lesson?}
     \hl{placeholder. merge the ideas below; clean up}
     \scriptsize
@@ -1156,7 +1147,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusion}
 
-%-SLIDE-29 Conclusion
+%-SLIDE-28 Conclusion
 \begin{frame}[t]{Conclusion}
     \begin{itemize}
         \item Distrust of \emph{post hoc} theory is largely a relic of idealized, pre-modern statistics
@@ -1188,7 +1179,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \appendix
 
-%-SLIDE-30 Untitled
+%-SLIDE-29 Untitled
 \begin{frame}
     \vfill
     \begin{center}
@@ -1198,7 +1189,7 @@
 \end{frame}
 \skipcount
 
-%-SLIDE-30 Does finance seek falsifiable ideas?
+%-SLIDE-29 Does finance seek falsifiable ideas?
 \begin{frame}[t,label=finance-falsifiability]{Does finance seek falsifiable ideas?}
     \vspace{-0.25em}
     \blue{\faQuoteLeft\ An editor's view of peer review}
@@ -1232,7 +1223,7 @@
 \end{frame}
 
 %-APPENDIX Kerr 1998 on HARKing
-%-SLIDE-31 Kerr (1998): HARKing $\neq$ unfalsifiable
+%-SLIDE-30 Kerr (1998): HARKing $\neq$ unfalsifiable
 \begin{frame}[t,label=kerr-harking]{Kerr (1998): HARKing $\neq$ unfalsifiable}
     \begin{itemize}
         \item Many equate \emph{post hoc} theorizing with unfalsifiability, likely because of Kerr (1998)
@@ -1255,7 +1246,7 @@
     \backbutton{falsifiability}
 \end{frame}
 
-%-SLIDE-32 Proof of Proposition 2
+%-SLIDE-31 Proof of Proposition 2
 \begin{frame}[t,label=proof2]{Proof of Proposition 2}
     Let $\tilde{E}$, $\tilde{P}$ condition on $\muhat_{\istar} > h$. For $\Ical, \Ical' \in \{\Tcal, \Dcal\}$ define
     \begin{align*}
@@ -1276,7 +1267,7 @@
     \backbutton{prop2}
 \end{frame}
 
-%-SLIDE-33 Proof of Lemma 2
+%-SLIDE-32 Proof of Lemma 2
 \begin{frame}[t,label=proof-lemma2]{Proof of Lemma 2}
     Ideas $i\in S$ with pairs $(\mu_i,\varepsilon_i)$ independent across $i$, each
     $\varepsilon_i$ independent of its own $\mu_i$, and common mean $E(\mu_i)=\bar\mu$.
@@ -1303,7 +1294,7 @@
     \backbutton{lemma2opt}
 \end{frame}
 
-%-SLIDE-34 Big data as sample size: $\muhat_i$ as a t-statistic
+%-SLIDE-33 Big data as sample size: $\muhat_i$ as a t-statistic
 \begin{frame}[t,label=bigJ]{Big data as sample size: $\muhat_i$ as a t-statistic}
     \begin{itemize}
         \item For each idea $i = 1, \ldots, N$, observe $J$ data points indexed by $j$:
@@ -1327,7 +1318,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-35 Big data as sample size
+%-SLIDE-34 Big data as sample size
 \begin{frame}[t]{Big data as sample size}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1359,7 +1350,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-36 Few candidate ideas: a Darwinian Learning hump
+%-SLIDE-35 Few candidate ideas: a Darwinian Learning hump
 \begin{frame}[t,label=smallN]{Few candidate ideas: a Darwinian Learning hump}
     \begin{columns}[T]
     \begin{column}{0.46\textwidth}
@@ -1390,7 +1381,7 @@
     \backbutton{bigN}
 \end{frame}
 
-%-SLIDE-37 What if $\mu$ changes post-sample?
+%-SLIDE-36 What if $\mu$ changes post-sample?
 \begin{frame}[t,label=deltamu]{What if $\mu$ changes post-sample?}
     \begin{itemize}
         \item Arbitrage (McLean-Pontiff 2016) or secular decline: in-sample $= \mu_i + \Delta\mu_i + e_i$, post-sample $= \mu_i + \Delta\mu_i$ \smallskip \pause
