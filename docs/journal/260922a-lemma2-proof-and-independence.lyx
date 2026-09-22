@@ -1,0 +1,529 @@
+#LyX file created by tex2lyx 2.4
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\use_default_options false
+\maintain_unincluded_children no
+\language english
+\language_package none
+\inputencoding utf8
+\fontencoding T1
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize 11
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry true
+\use_package amsmath 2
+\use_package amssymb 2
+\use_package cancel 0
+\use_package esint 1
+\use_package mathdots 0
+\use_package mathtools 0
+\use_package mhchem 0
+\use_package stackrel 0
+\use_package stmaryrd 0
+\use_package undertilde 0
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_minted 0
+\use_lineno false
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Lemma 2: the paper's proof, its hidden independence assumption, and the explicit-weighting version
+\end_layout
+
+\begin_layout Date
+Journal: September 22, 2026
+\end_layout
+
+\begin_layout Section
+Scope
+\end_layout
+
+\begin_layout Standard
+This entry does three things. It restates the paper's proof of Lemma 2 in plain terms; it locates the independence assumption, which the proof uses but never writes down; and it compares with an alternative proof that makes the averaging step explicit. Two conclusions. First, both proofs rest on the same assumption, entering at the same monotonicity step — phrased in the paper as cutting off a lower tail and in the alternative as a win probability that is a cumulative distribution function. Second, that assumption is weaker than full independence: what the proof actually needs is that the measurement track the truth, so that positive dependence between noise and quality is allowed and even helpful; only negative dependence is fatal.
+\end_layout
+
+\begin_layout Section
+Setup
+\end_layout
+
+\begin_layout Standard
+Ideas carry unknown quality 
+\begin_inset Formula $\mu_{i}$
+\end_inset
+ , measured with noise:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+\hat{\mu}_{i}=\mu_{i}+\varepsilon_{i}.\label{eq:l2-model}
+\end{equation}
+\end_inset
+\end_layout
+
+\begin_layout Standard
+Two independence assumptions come with the model setup, not the lemma: (i) each idea's noise is independent of its own quality, 
+\begin_inset Formula $\varepsilon_{i}\perp\mu_{i}$
+\end_inset
+ ; and (ii) the ideas are independent of each other. A priori theorizing draws 
+\begin_inset Formula $i^{*}\sim\text{Unif}(S)$
+\end_inset
+ ; post hoc theorizing takes 
+\begin_inset Formula $i^{*}=\arg\max_{i'\in S}\hat{\mu}_{i'}$
+\end_inset
+ . Lemma 2 states that post hoc theorizing selects higher expected quality:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+E\Bigl(\mu_{i}\,\big|\,i=\arg\max_{i'\in S}\hat{\mu}_{i'}\Bigr)>E\bigl(\mu_{i}\mid i\in S\bigr).\label{eq:l2-lemma}
+\end{equation}
+\end_inset
+\end_layout
+
+\begin_layout Section
+The paper's proof
+\end_layout
+
+\begin_layout Standard
+Idea 
+\begin_inset Formula $i$
+\end_inset
+ wins the maximum exactly when its measure beats every other, 
+\begin_inset Formula $\mu_{i}+\varepsilon_{i}>\mu_{j}+\varepsilon_{j}$
+\end_inset
+ for all 
+\begin_inset Formula $j$
+\end_inset
+ . Rearranged, that is a lower bound on this idea's quality:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+i=\arg\max_{i'\in S}\hat{\mu}_{i'}\quad\Longleftrightarrow\quad\mu_{i}>W_{i},\qquad W_{i}\equiv\max_{j\neq i}\hat{\mu}_{j}-\varepsilon_{i}.\label{eq:l2-threshold}
+\end{equation}
+\end_inset
+\end_layout
+
+\begin_layout Standard
+The proof then observes that conditioning on 
+\begin_inset Formula $\mu_{i}>W_{i}$
+\end_inset
+ 
+\begin_inset Quotes eld
+\end_inset
+cuts off the lower tail of the distribution of 
+\begin_inset Formula $\mu_{i}$
+\end_inset
+ 
+\begin_inset Quotes erd
+\end_inset
+ , so the conditional mean of 
+\begin_inset Formula $\mu_{i}$
+\end_inset
+ exceeds its unconditional mean. That is the whole argument: the winner cleared a bar, clearing a bar means being high, so the winner is above average.
+\end_layout
+
+\begin_layout Section
+Where the independence assumption hides
+\end_layout
+
+\begin_layout Standard
+The phrase 
+\begin_inset Quotes eld
+\end_inset
+cuts off the lower tail of the distribution of 
+\begin_inset Formula $\mu_{i}$
+\end_inset
+ 
+\begin_inset Quotes erd
+\end_inset
+ is where independence is used. Calling 
+\begin_inset Formula $\{\mu_{i}>W_{i}\}$
+\end_inset
+ a lower-tail cutoff of 
+\begin_inset Formula $\mu_{i}$
+\end_inset
+ is legitimate only if the bar 
+\begin_inset Formula $W_{i}$
+\end_inset
+ does not move with 
+\begin_inset Formula $\mu_{i}$
+\end_inset
+ . But 
+\begin_inset Formula $W_{i}=\max_{j\neq i}\hat{\mu}_{j}-\varepsilon_{i}$
+\end_inset
+ contains this idea's own noise 
+\begin_inset Formula $\varepsilon_{i}$
+\end_inset
+ and the other ideas' measures. It is independent of 
+\begin_inset Formula $\mu_{i}$
+\end_inset
+ precisely because of the two model assumptions: 
+\begin_inset Formula $\varepsilon_{i}\perp\mu_{i}$
+\end_inset
+ removes the first channel, and independence across ideas removes the second.
+\end_layout
+
+\begin_layout Standard
+The failure mode makes the dependence concrete. If noise were negatively related to quality — bad ideas tend to get inflated measurements — then winning the maximum would partly select bad-but-lucky ideas, and 
+\begin_inset Quotes eld
+\end_inset
+the winner cleared a high bar, so its quality is high
+\begin_inset Quotes erd
+\end_inset
+ would no longer follow. In the extreme where the bar rose one-for-one with 
+\begin_inset Formula $\mu_{i}$
+\end_inset
+ , the event 
+\begin_inset Formula $\{\mu_{i}>W_{i}\}$
+\end_inset
+ could even select 
+\emph on
+low
+\emph default
+ 
+\begin_inset Formula $\mu_{i}$
+\end_inset
+ — the opposite of a lower-tail cutoff. Independence is inherited from the model setup, so the proof invokes it silently rather than stating it.
+\end_layout
+
+\begin_layout Section
+The explicit-weighting proof
+\end_layout
+
+\begin_layout Standard
+Write post hoc's expected quality as a sum over all ideas, each weighted by its probability of winning:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+E[\mu_{i^{*}}^{\text{ph}}]=\sum_{i\in S}E\bigl[\mu_{i}\,g_{i}(\mu_{i})\bigr],\qquad g_{i}(\mu_{i})\equiv P\bigl(i\text{ wins}\mid\mu_{i}\bigr).\label{eq:l2-sum}
+\end{equation}
+\end_inset
+\end_layout
+
+\begin_layout Standard
+The one step that needs an assumption is the sign of the covariance between an idea's quality and its chance of winning. That covariance is non-negative exactly when 
+\begin_inset Formula $g_{i}$
+\end_inset
+ is non-decreasing in 
+\begin_inset Formula $\mu_{i}$
+\end_inset
+ , and this is where independence enters. Using the threshold representation 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:l2-threshold"
+
+\end_inset
+ , the win probability is a cumulative distribution function:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+g_{i}(\mu_{i})=P\bigl(W_{i}<\mu_{i}\mid\mu_{i}\bigr)\overset{W_{i}\perp\mu_{i}}{=}F_{W_{i}}(\mu_{i}).\label{eq:l2-cdf}
+\end{equation}
+\end_inset
+\end_layout
+
+\begin_layout Standard
+Under independence 
+\begin_inset Formula $W_{i}\perp\mu_{i}$
+\end_inset
+ , so 
+\begin_inset Formula $g_{i}$
+\end_inset
+ is the distribution function of the bar 
+\begin_inset Formula $W_{i}$
+\end_inset
+ evaluated at 
+\begin_inset Formula $\mu_{i}$
+\end_inset
+ — automatically non-decreasing. This is the very same fact the paper invokes as 
+\begin_inset Quotes eld
+\end_inset
+cuts off the lower tail
+\begin_inset Quotes erd
+\end_inset
+ ; the independence hinge is identical, only relabeled. With 
+\begin_inset Formula $g_{i}$
+\end_inset
+ non-decreasing, each term of 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:l2-sum"
+
+\end_inset
+ splits into a non-negative covariance and a product:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+E[\mu_{i}\,g_{i}(\mu_{i})]=\underbrace{\text{Cov}\bigl(\mu_{i},g_{i}(\mu_{i})\bigr)}_{\ge0}+E[\mu_{i}]\,P(i\text{ wins})\ge E[\mu_{i}]\,P(i\text{ wins}).\label{eq:l2-cov}
+\end{equation}
+\end_inset
+\end_layout
+
+\begin_layout Standard
+Summing, post hoc is bounded below by a win-probability-weighted average of prior means, while a priori is a uniform average of the same means:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+E[\mu_{i^{*}}^{\text{ph}}]\ge\sum_{i\in S}E[\mu_{i}]\,P(i\text{ wins})\qquad\text{vs.}\qquad E[\mu_{i^{*}}^{\text{ap}}]=\frac{1}{|S|}\sum_{i\in S}E[\mu_{i}].\label{eq:l2-weights}
+\end{equation}
+\end_inset
+\end_layout
+
+\begin_layout Standard
+If every idea shares a common mean 
+\begin_inset Formula $E[\mu_{i}]=m$
+\end_inset
+ , both sides equal 
+\begin_inset Formula $m$
+\end_inset
+ and post hoc weakly wins.
+\end_layout
+
+\begin_layout Section
+Weakening independence: positive dependence is allowed
+\end_layout
+
+\begin_layout Standard
+Independence is more than the proof needs. The only requirement is that 
+\begin_inset Formula $g_{i}$
+\end_inset
+ be non-decreasing in 
+\begin_inset Formula $\mu_{i}$
+\end_inset
+ — raising an idea's true quality must not lower its chance of winning. Write the winning margin as the gap over the runner-up, so that idea 
+\begin_inset Formula $i$
+\end_inset
+ wins iff 
+\begin_inset Formula $D_{i}>0$
+\end_inset
+ :
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+D_{i}\equiv\hat{\mu}_{i}-\max_{j\neq i}\hat{\mu}_{j},\qquad g_{i}(\mu_{i})=P\bigl(D_{i}>0\mid\mu_{i}\bigr).\label{eq:l2-margin}
+\end{equation}
+\end_inset
+\end_layout
+
+\begin_layout Standard
+A sufficient condition is that 
+\begin_inset Formula $D_{i}$
+\end_inset
+ be stochastically non-decreasing in 
+\begin_inset Formula $\mu_{i}$
+\end_inset
+ : then 
+\begin_inset Formula $P(D_{i}>0\mid\mu_{i})$
+\end_inset
+ rises with 
+\begin_inset Formula $\mu_{i}$
+\end_inset
+ and the covariance step goes through. That splits into two channels, and independence is only one way to satisfy each.
+\end_layout
+
+\begin_layout Itemize
+
+\emph on
+Own channel.
+\emph default
+ 
+\begin_inset Formula $\hat{\mu}_{i}=\mu_{i}+\varepsilon_{i}$
+\end_inset
+ should be stochastically increasing in 
+\begin_inset Formula $\mu_{i}$
+\end_inset
+ — the measurement tracks the truth. Independence 
+\begin_inset Formula $\varepsilon_{i}\perp\mu_{i}$
+\end_inset
+ is one case, but 
+\emph on
+positive
+\emph default
+ dependence between noise and quality also qualifies, and it only strengthens the lemma: if better ideas draw upward noise, a win is even more informative about quality, so the covariance in 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:l2-cov"
+
+\end_inset
+ is larger. What this rules out is strong 
+\emph on
+negative
+\emph default
+ dependence — noise that systematically inflates bad ideas — which can make 
+\begin_inset Formula $\hat{\mu}_{i}$
+\end_inset
+ non-monotone in 
+\begin_inset Formula $\mu_{i}$
+\end_inset
+ . That is exactly the failure case of the previous section.
+\end_layout
+
+\begin_layout Itemize
+
+\emph on
+Rival channel.
+\emph default
+ 
+\begin_inset Formula $\max_{j\neq i}\hat{\mu}_{j}$
+\end_inset
+ should not rise with 
+\begin_inset Formula $\mu_{i}$
+\end_inset
+ . Independence across ideas gives this, and negative cross-idea dependence is also fine. Positive cross-idea dependence works against the result: if idea 
+\begin_inset Formula $i$
+\end_inset
+ being good makes its rivals look good too, the bar rises just when quality is high.
+\end_layout
+
+\begin_layout Standard
+Concretely, the own-channel condition has a simple sufficient form:
+\end_layout
+
+\begin_layout Quote
+\begin_inset Formula $\varepsilon_{i}$
+\end_inset
+ is 
+\series bold
+stochastically increasing
+\series default
+ in 
+\begin_inset Formula $\mu_{i}$
+\end_inset
+ : 
+\begin_inset Formula $P(\varepsilon_{i}>t\mid\mu_{i})$
+\end_inset
+ is non-decreasing in 
+\begin_inset Formula $\mu_{i}$
+\end_inset
+ for every 
+\begin_inset Formula $t$
+\end_inset
+ .
+\end_layout
+
+\begin_layout Standard
+So the assumption Lemma 2 truly needs is
+\emph on
+monotonicity
+\emph default
+ — the measurement moves with the truth, and rivals do not move with it — rather than statistical independence. Positive noise-quality dependence is not merely tolerated; it reinforces the result. The asymmetry is worth keeping in mind: on the own channel positive dependence helps, while on the rival channel it is negative dependence that is safe.
+\end_layout
+
+\begin_layout Section
+What actually differs between the two proofs
+\end_layout
+
+\begin_layout Standard
+The two proofs share one engine — the winner cleared a bar that moves the right way with its own quality, so it is above average — and one hidden monotonicity assumption. They differ only in the last step.
+\end_layout
+
+\begin_layout Itemize
+The paper stops at a per-idea statement 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:l2-lemma"
+
+\end_inset
+ and reads it as the a priori versus post hoc comparison. That reading is exact when the ideas are identically distributed, which the model assumes.
+\end_layout
+
+\begin_layout Itemize
+The explicit-weighting version writes out the averaging in 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:l2-weights"
+
+\end_inset
+ . This shows the a priori versus post hoc comparison needs only a common prior 
+\emph on
+mean
+\emph default
+ across ideas, not the full identical-distribution assumption — equal variances and the shape of the quality density are irrelevant to validity. It also exhibits the failure boundary: with heterogeneous means the per-idea inequality still holds, but the winner-weighted average can fall below the uniform average, and the lemma reverses.
+\end_layout
+
+\begin_layout Standard
+This extra generality is modest. A priori theorizing is modeled as a uniform draw from 
+\begin_inset Formula $S$
+\end_inset
+ , which already presumes the ideas in 
+\begin_inset Formula $S$
+\end_inset
+ look equally good beforehand; if one had a higher known mean, a priori theorizing would just pick it rather than draw at random. So the common-mean condition is close to forced by the setup. The one genuinely new degree of freedom is that ideas may differ in dispersion and in measurement precision, so long as they are equal in ex-ante mean.
+\end_layout
+
+\begin_layout Section
+Bottom line
+\end_layout
+
+\begin_layout Standard
+Both proofs of Lemma 2 turn on the same monotonicity step — the paper's cut-off-the-lower-tail and the alternative's 
+\begin_inset Formula $g_{i}=F_{W_{i}}$
+\end_inset
+ — so neither is independence-free. But that step needs less than independence: it needs the measurement to track the truth, which permits positive noise-quality dependence and only forbids negative dependence. The explicit-weighting form adds nothing to the engine; it just makes the final averaging visible, which isolates the remaining requirement as a common mean across ideas and shows that homoskedasticity and the density shape are red herrings for whether the lemma holds.
+\end_layout
+
+\end_body
+\end_document
