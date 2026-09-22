@@ -911,20 +911,27 @@
     \end{column}
     \begin{column}{0.54\textwidth}
         \begin{itemize}
-            \item Straightforward mapping
+            \item Chen-Lopez'-Zimm' 2024: 
+            \begin{itemize}
+                \item Compare return predictors
+                \item Published vs data-mined
+            \end{itemize}
+
+            \item Straightforward mapping to model:
         \begin{itemize}
-            \item $\istar$ = selected stock return predictor \bigskip \pause
+            \item $\istar$ = selected stock return predictor  \pause
 
-            \item $\muhat_{\istar}$ = \purple{original-sample return} \bigskip \pause
+            \item $\muhat_{\istar}$ = \purple{original-sample return} \pause
 
-            \item $\mu_{\istar}$ = \green{post-sample return} \bigskip \pause
+            \item $\mu_{\istar}$ = \green{post-sample return}  \pause
 
         \end{itemize}
           \item Hard to do much with this \medskip
 
-          \item Key variables are unobserved:
+          \item Key variable is unobserved:
             \begin{itemize}
                 \item Whether $\istar$ is selected \emph{a priori} or \emph{post hoc}
+                \item Cannot infer from $\mu_i$ (Prop 2)
             \end{itemize}
 
         \end{itemize}
@@ -953,11 +960,17 @@
     \begin{column}{0.54\textwidth}
     \begin{itemize}
         \setlength{\itemsep}{0.9em}
-        \item Post-sample returns as $\muhat_{\istar}$: all papers are \emph{a priori} to this data
+        \item \purple{Re-interpret post-sample returns as $\muhat_{\istar}$}
+        \begin{itemize}
+            \item Papers make (implicit) predictions about this region, \emph{a priori} 
+        \end{itemize}
 
-        \item \red{Data-mined predictors represent $B$ theories}
+        \item \red{Intepret data-mined as $B$ theory ideas}
+        \begin{itemize}
+            \item Can use AI / cheap labor to add a ``theory'' to these predictors
+        \end{itemize}
 
-        \item Are any published theories $G$?
+        \item Question: are any published theories $G$?
     \end{itemize}
 
     \hspace*{2.5em}\begin{minipage}{\dimexpr\linewidth-2.5em\relax}
@@ -968,10 +981,10 @@
                 &> P(\muhat_{\istar} > h \mid B, \Tcal)
             \end{align*}
         \end{propositionblock}
-    \end{minipage}
+    \end{minipage} \smallskip
 
     \begin{itemize}
-        \item Implication: $G$ theories are rare
+        \item \blue{Implication: $G$ theories are rare}
     \end{itemize}
     \end{column}
     \end{columns}
@@ -997,9 +1010,9 @@
     \end{column}
     \begin{column}{0.54\textwidth}
         \begin{itemize}
-            \item $G$ types are rare (last slide)
+            \item \blue{$G$ types are rare (last slide)}
             \begin{itemize}
-                \item Theories are homogeneous
+                \item [$\Rightarrow$]Theories are homogeneous
                 \item[$\Rightarrow$] \red{Darwinian Learning is small}
             \end{itemize} \medskip \pause
 
@@ -1035,7 +1048,7 @@
 
             \item But are other fields different? \medskip
 
-            \item Preliminary finding: Muravyev (2026)
+            \item \blue{Preliminary finding: Muravyev (2026)}
             \begin{itemize}
                 \item Replicates every feasible JF/JFE/RFS paper, 2000--2020
             \end{itemize} \medskip
@@ -1051,7 +1064,7 @@
         \renewcommand{\arraystretch}{1.3}
         \begin{tabular}{lcc}
             \toprule
-            & \multicolumn{2}{c}{\shortstack{Replicated Coeff\\ / Published}} \\
+            & \multicolumn{2}{c}{\shortstack{Replicated Coeff\\ / Published Coeff}} \\
             \cmidrule(lr){2-3}
             Field & In-Samp & \red{Post-Samp} \\
             \midrule
@@ -1081,17 +1094,17 @@
             \item Yet, some of the best ideas in science were formed \emph{post hoc}
         \end{itemize} \medskip \pause
 
-        \item \blue{This paper}: a model for understanding this ``paradox''
+        \item \blue{This paper: a model for understanding this ``paradox''}
         \begin{itemize}
             \item \emph{post hoc} theory is biased, but performance is often more important \pause
             \item If performance is the goal, then optimal theorizing trades off
             \begin{itemize}
-                \item \red{Darwinian Learning}: weeding out bad theories
-                \item \green{Statistical Learning}: improving ideas with data
+                \item \red{Darwinian Learning: weeding out bad theories}
+                \item \green{Statistical Learning: improving ideas with data}
             \end{itemize}
         \end{itemize} \medskip \pause
 
-        \item Conjecture: with mature theories and enormous datasets, \emph{post hoc} is typically optimal
+        \item \emph{Conjecture: with mature theories and enormous datasets, \emph{post hoc} is typically optimal}
     \end{itemize}
 \end{frame}
 
