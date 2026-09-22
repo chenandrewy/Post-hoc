@@ -1068,78 +1068,79 @@
     \end{columns}
 \end{frame}
 
-%-SLIDE-26 Conjecture from CLZ: Darwinian Learning is used up
-\begin{frame}[t]{Conjecture from CLZ: Darwinian Learning is used up}
+%-SLIDE-26 The tradeoff, based on Chen-Lopez'-Zimm' 2024
+\begin{frame}[t]{The tradeoff, based on Chen-Lopez'-Zimm' 2024}
     \begin{columns}[T]
     \begin{column}{0.56\textwidth}
         \begin{itemize}
-            \item Reframed CLZ: \blue{published} $\approx$ \red{data-mined}
+            \item Theories are homogeneous
             \begin{itemize}
-                \item Lemma 3: $G$ and $B$ are similar
-                \item \red{Theories are homogeneous} $\Rightarrow$ Darwinian Learning is small
+                \item Data-mined theories are $B$ type
+                \item Lack of outpeformance by published $\Rightarrow$ $G$ theories are rare (Lemma 3)
+                \item \red{Darwinian Learning is small}
             \end{itemize} \medskip \pause
 
-            \item We are in a \green{big data} world: 29,000 candidate ratios $\gg 1{,}000$
+            \item Data is huge
+            
             \begin{itemize}
-                \item $\Rightarrow$ Statistical Learning is large
+                \item Here, 29,000 accounting ratios
+                \item \blue{Statistical Learning is large}
             \end{itemize} \medskip \pause
 
-            \item Prop 2 $\Rightarrow$ \blue{\emph{post hoc} theory is optimal in asset pricing}
+            \item Prop 2 $\Rightarrow$ \blue{\emph{post hoc} theory is optimal}
             \begin{itemize}
-                \item A conjecture, based on CLZ
+                \item At least, in cross-sectional asset pricing
             \end{itemize}
         \end{itemize}
     \end{column}
     \begin{column}{0.42\textwidth}
         \centering
-        \onslide<1->
-        \begin{tikzpicture}
-            \node[anchor=south west, inner sep=0] (fig) at (0,0)
-                {\includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}};
-            \begin{scope}[x={(fig.south east)}, y={(fig.north west)}]
-                \fill[ChenGreen, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
-                \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
-                    at (0.80,0.85) {\green{gap $\approx 0$}};
-            \end{scope}
-        \end{tikzpicture}
-
+        \includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}
     \end{column}
     \end{columns}
 \end{frame}
 
-%-SLIDE-27 A broader lesson?
-\begin{frame}[t]{A broader lesson?}
-    \hl{placeholder. merge the ideas below; clean up}
-    \scriptsize
-    \begin{itemize}
-        \item Dima Muravyev's recent paper hints that this is a broader lesson
+%-SLIDE-27 Is cross-sectional asset pricing an outlier?
+\begin{frame}[t]{Is cross-sectional asset pricing an outlier?}
+    \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
         \begin{itemize}
-            \item \hl{cite, summarize, connect to Darwinian Learning being small}
-        \end{itemize} \medskip
+            \item Common response to Chen-Lopez'-Zimm': \\
+            \emph{We all knew asset pricing is problematic} \medskip
 
-        \item \red{Darwinian Learning is small}: economic theory is mature
-        \begin{itemize}
-            \item Wild variety before the 1950s; solidified with Arrow, Samuelson
-            \item Basic structure stable since the 1980s $\Rightarrow$ theories homogeneous in quality
-        \end{itemize} \medskip
+            \item But are other fields different? \medskip
 
-        \item \green{Statistical Learning is large}: huge datasets, enormous computing power
-        \medskip
+            \item Preliminary finding: Muravyev (2026)
+            \begin{itemize}
+                \item Replicates every feasible JF/JFE/RFS paper, 2000--2020
+            \end{itemize} \medskip
 
-        \item $\Rightarrow$ \blue{\emph{Post hoc} theory is typically optimal in modern economics}
-        \medskip
-
-        \item Surprising implications (if the goal is the best ideas, not unbiasedness)
-        \begin{itemize}
-            \item Pre-analysis plans should \emph{not} be followed
-            \item Journals should \emph{favor} theories that accommodate the data
-        \end{itemize} \medskip
-
-        \item This is precisely what computer science does
-        \begin{itemize}
-            \item ...and CS took over machine learning from statisticians
+            \item \red{Most fields have similar post-sample decay} \medskip
+            
+            \item Perhaps, in other fields, \emph{post hoc} theory is also optimal
         \end{itemize}
-    \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+        \centering
+        \vspace{0.5em}
+        \renewcommand{\arraystretch}{1.3}
+        \begin{tabular}{lcc}
+            \toprule
+            & \multicolumn{2}{c}{\shortstack{Replicated Coeff\\ / Published}} \\
+            \cmidrule(lr){2-3}
+            Field & In-Samp & \red{Post-Samp} \\
+            \midrule
+            Asset pricing      & 0.95 & \red{0.42} \\
+            Corporate finance  & 0.89 & \red{0.49} \\
+            Intermediation     & 0.84 & \red{0.48} \\
+            Investments        & 0.97 & \red{0.45} \\
+            Microstructure     & 0.87 & \red{0.46} \\
+            Household / other  & 0.98 & \red{0.82} \\
+            \bottomrule
+        \end{tabular}
+
+    \end{column}
+    \end{columns}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1150,24 +1151,22 @@
 %-SLIDE-28 Conclusion
 \begin{frame}[t]{Conclusion}
     \begin{itemize}
-        \item Distrust of \emph{post hoc} theory is largely a relic of idealized, pre-modern statistics
+        \item \emph{Post hoc} theory is viewed with suspicion
         \begin{itemize}
-            \item Limited time $+$ focus on results $\Rightarrow$ \emph{a priori} theory not always superior
+            \item Yet, some of the best ideas in science were formed \emph{post hoc}
         \end{itemize} \medskip \pause
 
-        \item Trade-off: \red{Darwinian Learning} vs \green{Statistical Learning}
+        \item \blue{This paper}: a model for understanding this ``paradox''
         \begin{itemize}
-            \item Modern data and computing: Statistical Learning is clearly significant
-            \item Mature theories: unclear Darwinian Learning still matters
+            \item \emph{post hoc} theory is biased, but performance is often more important \pause
+            \item If performance is the goal, then optimal theorizing trades off
+            \begin{itemize}
+                \item \red{Darwinian Learning}: weeding out bad theories
+                \item \green{Statistical Learning}: improving ideas with data
+            \end{itemize}
         \end{itemize} \medskip \pause
 
-        \item Caveats
-        \begin{itemize}
-            \item Prediction contests are democratic; peer review is inscrutable (Barnes 2008)
-            \item None of this matters if theories are never tested with post-research data
-        \end{itemize} \medskip \pause
-
-        \item Paper and code: \texttt{https://github.com/chenandrewy/Post-hoc/}
+        \item Conjecture: with mature theories and enormous datasets, \emph{post hoc} is typically optimal
     \end{itemize}
 \end{frame}
 
