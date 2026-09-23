@@ -1,0 +1,1360 @@
+% Slides for "Optimal Post-Hoc Theorizing" (60 minute brownbag)
+% Build: ../build-slides.sh   (pdflatex + biber; figures come from ../paper/exhibits/)
+% Preamble adapted from Live_AIWorkFlow/yolobox-writing/beamer/slides.tex
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%                       Preamble
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newif\ifanimate
+\animatetrue
+% \animatefalse   % uncomment for handout (no overlays)
+
+\ifanimate
+\documentclass[xcolor=dvipsnames, onlymath, aspectratio=169]{beamer}
+\else
+\documentclass[xcolor=dvipsnames, onlymath, aspectratio=169, handout]{beamer}
+\fi
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}                        % Latin Modern: has sans bold-italic, so \emph survives inside \blue{}
+\usepackage{subfig}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage{pifont}
+\usepackage{fontawesome5}
+\usepackage[normalem]{ulem}
+\usepackage[backend=biber,style=authoryear,maxcitenames=2]{biblatex}
+\addbibresource{../paper/post_hoc.bib}
+
+% define colors
+\definecolor{ChenBlue}{rgb}{0,0,.5}
+\definecolor{ChenRed}{rgb}{0.6,0,0}
+\definecolor{ChenGreen}{rgb}{0,.6,0}
+\definecolor{ChenGray}{rgb}{0.6,.6,0.6}
+\definecolor{ChenPurple}{rgb}{0.45,0.00,0.65}
+
+%% --- Set Theme --- %%
+\usetheme{Boadilla}
+\usecolortheme[named=ChenBlue]{structure}
+\setbeamertemplate{navigation symbols}{}    % remove goofy navigation buttons
+\usefonttheme{structurebold}                % bold frametitles
+\setbeamertemplate{footline}[frame number]  % page numbers
+\usefonttheme{serif}                        % keep serifs in Math font
+
+\setbeamertemplate{frametitle}
+{
+    \color{ChenBlue}\blue{\Large\insertframetitle}
+    \par
+}
+
+%% --- Set itemize --- %%
+\setbeamertemplate{itemize items}[default]
+\setbeamertemplate{enumerate items}[default]
+\setbeamertemplate{itemize subitem}{{\textendash}}
+
+\makeatletter
+\def\@listii{\leftmargin\leftmarginii
+            \topsep    1.5ex
+            \parsep    0\p@   \@plus\p@
+            \itemsep   1ex}
+\makeatother
+
+% ---  Usability --- %
+\newcommand{\blue}[1]{\textbf{\textcolor{ChenBlue}{#1}}}
+\newcommand{\red}[1]{\textbf{\textcolor{ChenRed}{#1}}}
+\newcommand{\green}[1]{\textbf{\textcolor{ChenGreen}{#1}}}
+\newcommand{\gray}[1]{\textcolor{ChenGray}{#1}}
+\newcommand{\purple}[1]{\textbf{\textcolor{ChenPurple}{#1}}}
+\newcommand{\hl}[1]{%
+  \begingroup
+  \setlength{\fboxsep}{4pt}%
+  \colorbox{yellow}{\scriptsize\textbf{Note:} #1}%
+  \endgroup
+}
+\newcommand{\skipcount}{\addtocounter{framenumber}{-1}}
+\newcommand{\pauseeq}[1][-2ex]{\pause\vspace{#1}}
+\newcommand{\scholarquote}[1]{{\fontfamily{pzc}\selectfont\large #1}}
+
+% math shorthands
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\muhat}{\hat{\mu}}
+\newcommand{\istar}{i^{\ast}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Tcal}{\mathcal{T}}
+\newcommand{\Ical}{\mathcal{I}}
+\newcommand{\DL}{\textcolor{ChenRed}{\left[\text{Darwinian Learning}\right]}}
+\newcommand{\SL}{\textcolor{ChenGreen}{\left[\text{Statistical Learning}\right]}}
+\newcommand{\optimalposthocblock}{%
+    \begin{propositionblock}{Proposition 2: Optimal Post Hoc Theory}
+        \begin{equation}\tag{1}
+            E(\mu_{\istar} \mid \Dcal, \muhat_{\istar} > h) > E(\mu_{\istar} \mid \Tcal, \muhat_{\istar} > h)
+        \end{equation}
+        \vspace{-0ex}
+        iff
+        \begin{align*}
+            \SL &> \DL
+        \end{align*}
+        \vspace{-0ex}
+        where
+        \begin{align*}
+            \DL &\equiv
+            \underbrace{\bigl[ P(G \mid \Tcal, \cdot) - P(G \mid \Dcal, \cdot) \bigr]}_{\text{Darwinian selection (Prop 1)}}
+            \times
+            \underbrace{\bigl[ E(\mu_{\istar} \mid G, \Tcal, \cdot) - E(\mu_{\istar} \mid B, \Tcal, \cdot) \bigr]}_{\text{how much better $G$ ideas are, \emph{a priori}}} \\[0.5em]
+            \SL &\equiv
+            \sum_{\theta \in \{G, B\}} P(\theta \mid \Dcal, \cdot)
+            \underbrace{\bigl[ E(\mu_{\istar} \mid \theta, \Dcal, \cdot) - E(\mu_{\istar} \mid \theta, \Tcal, \cdot) \bigr]}_{\text{how much ideas improve with data}}
+        \end{align*}
+        and $\cdot$ denotes conditioning on $\muhat_{\istar} > h$
+    \end{propositionblock}%
+}
+
+% --- aside slide: light-gray canvas with an italic frame title --- %
+\newenvironment{asideframe}{%
+    \begingroup
+    \setbeamercolor{background canvas}{bg=gray!08}%
+    \setbeamertemplate{frametitle}{%
+        {\normalfont\itshape\Large\color{ChenBlue}\insertframetitle}\par
+    }%
+}{%
+    \endgroup
+}
+
+% --- block environments --- %
+\definecolor{lightgray}{gray}{0.90}
+\setbeamertemplate{blocks}[default]
+\setbeamercolor{block body}{bg=lightgray}
+\setbeamercolor{block title}{bg=ChenBlue, fg=white}
+\setbeamercolor{editor quote}{fg=black,bg=blue!7}
+
+\newenvironment<>{propositionblock}[1]{%
+\begin{actionenv}#2%
+    \def\insertblocktitle{#1}%
+    \par%
+    \mode<presentation>{%
+        \setbeamercolor{block title}{fg=white,bg=blue!70!black}
+        \setbeamercolor{block body}{fg=black,bg=blue!10}
+    }%
+    \usebeamertemplate{block begin}%
+    % Every propositionblock starts with align*. A display that opens a paragraph
+    % leaves an empty text line above it; pull that back out.
+    \vspace{-\baselineskip}%
+    % tight display-math skips: align* inside the box otherwise adds ~1em above/below
+    \setlength{\abovedisplayskip}{1ex}%
+    \setlength{\belowdisplayskip}{0.4ex}%
+    \setlength{\abovedisplayshortskip}{1ex}%
+    \setlength{\belowdisplayshortskip}{0.4ex}%
+}
+{\par\usebeamertemplate{block end}\end{actionenv}}
+
+% --- Limit Warnings --- %
+\hfuzz=5.64pt
+
+% --- backup slides --- %
+\newcommand{\backupbegin}{
+\newcounter{finalframe}
+\setcounter{finalframe}{\value{framenumber}}
+}
+\newcommand{\backupend}{
+\setcounter{framenumber}{\value{finalframe}}
+}
+
+% --- appendix back button --- %
+\newcommand{\backbutton}[1]{%
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=south west, xshift=1.2em, yshift=0.8em] at (current page.south west)
+            {\hyperlink{#1}{\beamerbutton{Back}}};
+    \end{tikzpicture}%
+}
+
+% Simulation figures come straight from results/ (regenerated by code/);
+% paper/exhibits/ holds the paper's own copies and is a fallback only.
+\graphicspath{
+    {../results/}
+    {./exhibits/}
+    {../paper/exhibits/}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%                                   End Preamble
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\title{Optimal Post-Hoc Theorizing}
+
+\author{Andrew Y. Chen}
+\institute{Federal Reserve Board}
+
+\setbeamerfont{date}{size=\small}
+\setbeamercolor{date}{fg=ChenGray!60!black}
+\date{University of Maryland Finance Brownbag \\ September 2026}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%                              Begin Document
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%-SLIDE-01 Title page
+\begin{frame}
+    \titlepage
+    \vspace*{-0.2cm}
+    \tiny{
+        \par{
+            $^*$  The views expressed in this presentation are those of the author
+            and do not necessarily reflect the position of the Board of Governors
+            of the Federal Reserve or the Federal Reserve System.
+        }
+    }
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                              Section 0: Intro
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Intro}
+
+\skipcount
+%-SLIDE-01 Motivation: Chen/Lopez-Lira/Zimmermann 2024
+\begin{frame}[t]{Motivation: Chen/Lopez-Lira/Zimmermann 2024}
+    \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+        \begin{itemize}
+            \item Compare cross-sectional predictors
+            \begin{itemize}
+                \item \blue{Published in finance journals}
+                \item [] \hphantom{\blue{Published in }}vs 
+                \item \red{Found by searching 29,000 accounting ratios for $|t| > 2$}
+            \end{itemize} \medskip \pause
+
+            \item Metric:
+            \begin{itemize}
+                \item Post-sample performance
+                \item Same weighting / risk adjustments used in published papers
+            \end{itemize}
+        \end{itemize}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+        \centering
+        \onslide<3->{\includegraphics[width=\textwidth]{whowouldwin.png}}
+    \end{column}
+    \end{columns}
+\end{frame}
+
+%-SLIDE-02 Result: publications' performance $\approx$ data mining
+\begin{frame}[t]{Result: publications' performance $\approx$ data mining}
+    \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+        \begin{itemize}
+            \item \blue{Published}: $\approx50\%$ survives post-sample
+            \begin{itemize}
+                \item [] McLean-Pontiff (2016)
+            \end{itemize} \medskip 
+
+            \item \red{Data-mined}: $\approx 50\%$ survives too 
+            \begin{itemize}
+                \item [] Chen-Lopez'-Zimm' 2024
+            \end{itemize}
+            \medskip 
+
+        \end{itemize}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+        \centering
+        \ifanimate
+            \includegraphics<1>[width=\textwidth]{Fig_DM_t_min_2_0.pdf}%
+            \includegraphics<2->[width=\textwidth]{Fig_DM_t_min_2.pdf}%
+            % \includegraphics<2->[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}%
+        \else
+            \includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}%
+        \fi
+    \end{column}
+    \end{columns}
+\end{frame}
+
+%-SLIDE-03 Equilibrium theory does not seem to help
+\begin{frame}[t]{Equilibrium theory does not seem to help}
+    \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+        \begin{itemize}
+            \item Most pubs have little theory
+            \begin{itemize}
+                \item e.g Fama--French 1992 (BMdec) is largely empirical
+            \end{itemize} \smallskip
+
+            \onslide<2->{
+            \item Theory $\not\Rightarrow$  higher post-sample ret%
+        }%
+        \onslide<3->{
+            \begin{itemize}
+                \item \red{More structure $\approx$ lower post-sample returns}
+        }%
+        \onslide<4->{
+                \item Quantitative dynamic equilibrium models $\approx$ lowest returns
+                \item [] \emph{e.g. Eisfeldt--Papanikolaou's 2013 model of organizational capital risk (OrgCap)}
+                }%
+            \end{itemize}
+
+        \end{itemize}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+        \centering
+        \ifanimate
+            % \includegraphics<1-2>[width=\textwidth]{Fig_DecayVsModel_NamesMeans_0_relabel.pdf}%
+            \includegraphics<1->[width=\textwidth]{Fig_DecayVsModel_NamesMeans_relabel.pdf}%
+        \else
+            \includegraphics[width=\textwidth]{Fig_DecayVsModel_NamesMeans_relabel.pdf}%
+        \fi
+    \end{column}
+    \end{columns}
+\end{frame}
+
+%-SLIDE-04 Is this because the data are examined first?
+\begin{frame}[t]{Is this because the data are examined first?}
+    \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+        \begin{itemize}
+        \item Common view in finance: \emph{Post hoc} theories are suspicious
+        \begin{itemize}
+            \item  ``\emph{Only the CAPM is a real theory. The others were made after looking at the data}''
+            \item See also Harvey 2017; Kerr 1998 
+        \end{itemize} 
+
+        \onslide<2->{
+        \item \blue{Yet some of the most best ideas in science were formed \emph{post hoc}}
+        \begin{itemize}
+            \item Newtonian gravity
+            \item Quantum mechanics
+        \end{itemize} 
+        }%
+
+        \onslide<3->{
+        \item \red{Philosophy: suspiciousness of \emph{post hoc} theories is unclear} 
+        \begin{itemize}
+            \item Leibniz 1678, Newton 1726, Keynes 1921, ..., Barnes 2022
+        \end{itemize}
+        }%
+
+        \end{itemize}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Fig_DecayVsModel_NamesMeans_relabel.pdf}%
+    \end{column}
+    \end{columns}
+\end{frame}
+
+
+%-SLIDE-05 This paper: a Bayesian model of the ``paradox''
+\begin{frame}[t]{This paper: a Bayesian model of the ``paradox''}
+    \begin{itemize}
+        \item If the goal is \blue{unbiased estimates}: \emph{a priori} theory is optimal
+        \begin{itemize}
+            \item Statistics was obsessed with unbiasedness (Efron 2001) $\Rightarrow$ no wonder we're suspicious
+        \end{itemize} \medskip \pause
+
+        \item If the goal is the \blue{ highest quality idea}:
+        \begin{itemize}
+            \item Optimal method trades off two effects
+            \item \red{Darwinian Learning}: \emph{a priori} theorizing weeds out bad theories
+            \item \green{Statistical Learning}: theorists improve ideas after looking at data
+        \end{itemize} \medskip \pause
+
+        \item \blue{Conjecture}: the modern era of mature theory, enormous datasets
+        \begin{itemize}
+            \item [$\Rightarrow$] \emph{post hoc} theorizing is typically optimal
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+%-SLIDE-06 Related literature
+\begin{frame}[t]{Related literature}
+    \begin{itemize}
+        \item \blue{Stats/Metrics: Publication bias models}
+        \begin{itemize}
+            \item Hedges (1984); Andrews-Kasy (2019); Chen-Zimmermann (2020); Jensen et al. (2023); Kasy (2024)
+            \item Unclear whether \emph{post hoc} theory is harmful (an irrelevance result)
+            \item \blue{This paper: connect to philosophy lit, explain harm}
+        \end{itemize} \medskip \pause
+
+        \item \blue{Philosophy: formalize why post hoc is harmful}
+        \begin{itemize}
+            \item Maher (1988, 1990); Kahn--Landsburg--Stockman (1992, BJPS; 1996, JET)
+            \item ``the closest thing to an illuminating account of predictivism'' (Barnes 1996)
+            \item \emph{Debate: Howson--Franklin (1991) critique; Maher (1993) reply}
+            \item \blue{This paper: reconcile debate, show when post hoc is net positive}
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+%-SLIDE-07 Plan for the talk
+\begin{frame}{Plan for the talk}
+    \begin{enumerate}
+        \item \blue{A very simple model}
+        \item[]
+        \item \blue{Heterogeneous theories}
+        \item[]
+        \item \blue{Optimal \emph{post hoc} theorizing}
+    \end{enumerate}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                        Section 1: Very simple model
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{A very simple model of research}
+
+%-SLIDE-08 Untitled
+\begin{frame}
+    \vfill
+    \begin{center}
+        {\Huge\blue{A very simple model of research}}
+    \end{center}
+    \vfill
+\end{frame}
+\skipcount
+
+%-SLIDE-08 Setup
+\begin{frame}[t]{Setup}
+    \begin{itemize}
+        \item Ideas $\{1, 2, ..., N\}$, each with unobserved, \red{post-research quality $\mu_i$}
+        \begin{itemize}
+            \item e.g.  is a set of investment strategies, or a set of obesity models
+            \item e.g. $\mu_i$ is a (future) replication of a strategy's return
+        \end{itemize} \pause
+        \item \blue{Theory}: set $S$ is consistent with theory
+        \begin{align*}
+            S \subset \{1, 2, ..., N\}
+        \end{align*}  \vspace{-3ex}
+        \pause
+        \item \blue{Measurement} is noisy:
+        \begin{align*}
+            \muhat_i = \mu_i + \varepsilon_i, \qquad E(\varepsilon_i) = 0
+        \end{align*} \vspace{-3ex}
+        \begin{itemize}
+            \item $\varepsilon_i \perp \mu_i$, ideas independent, and the $\mu_i$ share a common mean $E(\mu_i) = \bar\mu$
+        \end{itemize} \pause
+        \item ``Theorizing'' selects an idea $\istar$
+        \begin{itemize}
+            \item \blue{\emph{a priori}}: use theory only. $\istar$ randomly selected from $S$
+            \item \blue{\emph{post hoc}}: use theory and measurement. $\istar = \arg\max_{i \in S} \muhat_i$
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+%-SLIDE-09 Aside: \emph{post-hoc} theory is consistent with Popper
+\begin{frame}[t,label=falsifiability]{Aside: \emph{post-hoc} theory is consistent with Popper}
+    \begin{itemize}
+        \item I assume theories are \blue{falsifiable (Popper 1959)}
+        \begin{itemize}
+            \item $S \neq \{1, ..., N\}$
+            \item $S$ does not change
+            \item $\istar$ is eventually re-examined with post-research data ($\mu_{\istar}$)
+        \end{itemize} \medskip
+
+        \onslide<2->{
+        \item Model does \red{not} address:
+        \begin{itemize}
+            \item Freudianism: $S = \{1, ..., N\}$
+        }%
+        \onslide<3->{
+            \item Marxism: $S$ changes after Lenin, after Mao
+        }%
+        \onslide<4->{
+            \item \emph{Finance that does not aim for post-research performance}
+        \end{itemize} \medskip
+        }%
+
+        \onslide<5->{
+        \item \blue{Model $\Rightarrow$ \emph{Post hoc} theorizing is consistent with Popper}
+        \begin{itemize}
+            \item Nothing in Popper's framework says that theorists should ignore data
+            \item Key is aiming for post-research re-evaluation $\mu_{\istar}$
+
+        \end{itemize} \medskip
+        }%
+
+    \end{itemize}
+    \vfill
+    \hfill\hyperlink{kerr-harking}{\beamerbutton{Kerr 1998 and ``HARKing''}}
+    \hyperlink{finance-falsifiability}{\beamerbutton{Finance editor's view on post-research performance}}
+\end{frame}
+
+%-SLIDE-10 Unbiasedness vs performance
+\begin{frame}[t,label=lemma2opt]{Unbiasedness vs performance}
+    \begin{propositionblock}{Lemma 1: \emph{Post hoc} theorizing is biased}
+        \begin{align*}
+            E\Bigl(\muhat_i \,\big|\, i = \arg\max_{i' \in S} \muhat_{i'}\Bigr)
+            > E\Bigl(\mu_i \,\big|\, i = \arg\max_{i' \in S} \muhat_{i'}\Bigr)
+        \end{align*}
+    \end{propositionblock}
+    \begin{itemize}
+        \item Intuition: selecting on large $\muhat_i$ selects for positive $\varepsilon_i$
+        \pause \medskip
+        \item Efron (2001): \emph{the twentieth century might be labeled ``100 years of unbiasedness''} \\[0.4em]
+            $\Rightarrow$ \red{No wonder economists are suspicious of \emph{post hoc} theory}
+    \end{itemize}
+    \pause
+    \begin{propositionblock}{Lemma 2: \emph{Post hoc} theorizing finds better ideas}
+        \begin{align*}
+            E\Bigl(\mu_i \,\big|\, i = \arg\max_{i' \in S} \muhat_{i'}\Bigr)
+            > E(\mu_i \mid i \sim \mathrm{Unif}(S))
+        \end{align*}
+    \end{propositionblock}
+    \begin{itemize}
+        \item In words: choosing the largest $\muhat_i$, post-hoc, leads to higher $\mu_i$ \pause
+        \item Intuition: \emph{post hoc} uses both theory ($S$) and data ($\muhat_i$)
+    \end{itemize}
+    \hyperlink{proof-lemma2}{\beamerbutton{Proof}}
+\end{frame}
+
+%-SLIDE-11 Lemmas 1 and 2 in a simulation
+\begin{frame}[t]{Lemmas 1 and 2 in a simulation}
+    \begin{center}
+        \includegraphics[width=0.78\textwidth]{simple-scatter.pdf}
+    \end{center}
+    \vspace{-0.5em}
+    \begin{itemize}
+        \item \blue{a priori} estimates are unbiased (around 45 deg line) \pause
+        \item \red{post hoc} ideas have higher quality (further to the right)
+    \end{itemize}
+\end{frame}
+
+%-SLIDE-12 An irrelevance result
+\begin{frame}[t]{An irrelevance result}
+    \begin{itemize}
+        \item In practice, only the ``best'' ideas get attention \smallskip
+
+        \item Suppose \emph{a priori} theory has two steps
+        \begin{enumerate}
+            \item Researchers study all $i \in S$, write working papers
+            \item Only the largest $\muhat_i$ becomes well-known
+        \end{enumerate} \medskip \pause
+
+        \item Then the well-known idea from \emph{a priori} theorizing has expected quality
+        \begin{align*}
+            E\Bigl(\mu_i \,\big|\, i \in S, i = \arg\max_{i' \in S} \muhat_{i'}\Bigr)
+            = E\Bigl(\mu_i \,\big|\, i = \arg\max_{i' \in S} \muhat_{i'}\Bigr)
+        \end{align*}
+        \red{Exactly the same as \emph{post hoc} theorizing} \medskip \pause
+
+        \item This irrelevance is well-known in philosophy (Hempel 1966; Lakatos 1970)
+        \begin{itemize}
+            \item Broken if theories differ in \blue{unobserved quality} (Maher 1988; KLS 1992, 1996)
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                      Section 2: Heterogeneous theories
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Heterogeneous theories}
+
+%-SLIDE-13 Untitled
+\begin{frame}
+    \vfill
+    \begin{center}
+        {\Huge\blue{Heterogeneous theories}}
+    \end{center}
+    \vfill
+\end{frame}
+\skipcount
+
+%-SLIDE-13 Additional assumptions (1/2): theory types and publication
+\begin{frame}[t]{Additional assumptions (1/2): theory types and publication}
+    \begin{itemize}
+        \item \blue{Theory type} $\theta \in \{G, B\}$ (unknown): good or bad \medskip \pause
+        \item \blue{Info set} $\Ical \in \{\Tcal, \Dcal\}$ (known)
+        \begin{itemize}
+            \item $\Dcal$: theorist sees $\muhat_1, ..., \muhat_N$ (\emph{post hoc})
+            \item $\Tcal$: theorist sees none of them (\emph{a priori})
+        \end{itemize} \medskip
+        \pause
+        \item Combining (Theory type, info set) leads to an idea    
+        \begin{itemize}
+            \item e.g. $\istar \mid G, \Tcal$ = idea from a good type theorizing \emph{a priori}
+        \end{itemize} \medskip \pause
+        \item \blue{Publication hurdle}: readers uninterested unless $\muhat_{\istar} > h$
+        \begin{itemize}
+            \item $h$ = economic and/or statistical hurdle 
+        \end{itemize} \medskip \pause
+        \item Timing
+        \begin{center}
+        \begin{tikzpicture}[
+            node distance=6mm and 4mm,
+            box/.style={draw, rounded corners, align=center, font=\small, inner sep=4pt, minimum height=9mm},
+            arr/.style={-{Stealth}, thick}
+        ]
+            \node[box] (n1) {Nature draws\\ $\mu_i$, $\varepsilon_i$, $\theta$};
+            \node[box, right=of n1] (n2) {Theorist gets info set\\ $\Ical \in \{\Tcal, \Dcal\}$};
+            \node[box, right=of n2] (n3) {Theorist picks\\ $\istar \mid \theta, \Ical$};
+            \node[box, right=of n3] (n4) {Readers see $\muhat_{\istar}$\\ publish or not};
+            \draw[arr] (n1) -- (n2);
+            \draw[arr] (n2) -- (n3);
+            \draw[arr] (n3) -- (n4);
+        \end{tikzpicture}
+        \end{center}
+    \end{itemize}
+\end{frame}
+
+%-SLIDE-14 Additional assumptions (2/2): good theories vs bad theories
+\begin{frame}[t]{Additional assumptions (2/2): good theories vs bad theories}
+    \begin{itemize}
+        \item \blue{If \emph{a priori} theorizing ($\Tcal$), good ($G$) generates higher $\mu_{\istar}$}
+        \begin{align*}
+            P(\mu_{\istar} > x \mid G, \Tcal) \geq P(\mu_{\istar} > x \mid B, \Tcal) \quad \forall x
+        \end{align*}
+        \vspace{-2ex}
+        \begin{itemize}
+            \item (First order stochastic dominance)
+            \item Clean way of modeling ``good theories are better''
+        \end{itemize}
+        \vspace{2ex} \pause
+        \item \blue{If \emph{post hoc} theorizing ($\Dcal$), bad $B$ just picks the max}
+        \begin{align*}
+            P\Bigl(\istar = \arg\max_{i \in S} \muhat_i \,\big|\, B, \Dcal\Bigr) = 1
+        \end{align*}
+        \vspace{-2ex}
+        \begin{itemize}
+            \item e.g. $B$ has a flat prior on $S$ (for simplicity)
+            \item How $G$ theories work under \emph{post hoc} is unrestricted
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+%-SLIDE-15 Darwinian selection of theories
+\begin{frame}[t]{Darwinian selection of theories}
+    \begin{propositionblock}{Lemma 3: good theories have higher measured quality, a priori}
+        \begin{align*}
+            P(\muhat_{\istar} > h \mid G, \Tcal) > P(\muhat_{\istar} > h \mid B, \Tcal)
+        \end{align*}
+    \end{propositionblock} \pause
+    \begin{itemize}
+        \item A priori, bad theories can't ``cheat''
+    \end{itemize} \pause
+    \begin{propositionblock}{Proposition 1 (Maher / KLS): Darwinian Selection}
+        \begin{align*}
+            P(G \mid \Tcal, \muhat_{\istar} > h)   > P(G \mid \Dcal, \muhat_{\istar} > h)
+        \end{align*}
+    \end{propositionblock} \pause
+    \begin{itemize}
+        \item Formalizes ``\emph{a priori} theory provides discipline,'' ``\emph{post hoc} is too easy''
+        \begin{itemize}
+            \item \blue{The core argument for a priori theorizing (Maher 1988, 1990; KLS 1992, 1996)}
+        \end{itemize} \medskip \pause
+        \item A virtue of publication bias: $\muhat_{\istar} > h$ weeds out bad theory types
+    \end{itemize}
+\end{frame}
+
+%-SLIDE-16 Darwinian selection illustrated
+\begin{frame}[t]{Darwinian selection illustrated}
+    \vspace{-0.8em}
+    \vspace{2.79pt}% align the figure stack with slide 17
+    \begin{columns}[T]
+    \begin{column}{0.60\textwidth}
+        \centering
+        \small \emph{A priori} theorizing \\
+        \includegraphics[width=\textwidth]{many-par0-ap.pdf} \\[-0.6em]
+        \onslide<2->{
+        \small \emph{Post hoc} theorizing \\
+        \includegraphics[width=\textwidth]{many-par0-ph.pdf}}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+        \begin{itemize}
+            \item \blue{\emph{A priori}}: 
+            \begin{itemize}
+                \item Good types are more likely to clear the hurdle (left)
+                \item Published ideas have high actual quality (right)
+            \end{itemize}
+            \vspace{8ex}
+            \onslide<2->{
+            \item \red{\emph{Post hoc}}: 
+            \begin{itemize}
+                \item Bad types publish more (left)
+                \item Actual quality is lower than under \emph{a priori} theorizing (right)
+            \end{itemize}}
+        \end{itemize}
+    \end{column}
+    \end{columns}
+    % \vspace{+0.5ex}
+    % {\tiny
+    % Parameters:
+    % $N = 100$, $\mu_i \sim N(0, 1)$, $\varepsilon_i \sim N(0,1)$, $h = 2$, $P(G) = 50\%$.
+    % Bad types weight all ideas equally; good types weight the best one.}
+\end{frame}
+
+%-SLIDE-17 Prop 1 is the predictivist argument
+\begin{frame}[t]{Prop 1 is the predictivist argument}
+    \vspace{-0.8em}
+    \begin{columns}[T]
+    \begin{column}{0.60\textwidth}
+        \centering
+        \small \emph{A priori} theorizing \\
+        \includegraphics[width=\textwidth]{many-par0-ap.pdf} \\[-0.6em]
+        \small \emph{Post hoc} theorizing \\
+        \includegraphics[width=\textwidth]{many-par0-ph.pdf}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+        \begin{itemize}
+            \item Prop 1 (Maher / KLS) is about the \blue{left panels}
+            \begin{itemize}
+                \item \blue{Good types} are selected under \emph{a priori} theorizing
+            \end{itemize} \vspace{8ex}
+            \pause
+
+            \item The optimality of \emph{a priori} theory is about \red{right panels}
+            \begin{itemize}
+                \item Prop 1 $\not \Rightarrow$ published $\mu_{\istar}$ is under \emph{a priori} theorizing
+                \item \red{Bad types} can still produce quality ideas if they learn from the data
+            \end{itemize}
+
+
+        \end{itemize}
+    \end{column}
+    \end{columns}
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                  Section 3: When is post hoc optimal?
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Optimal Post-Hoc Theorizing}
+
+%-SLIDE-18 Untitled
+\begin{frame}
+    \vfill
+    \begin{center}
+        {\Huge\blue{Optimal \emph{post-hoc} theory}}
+    \end{center}
+    \vfill
+\end{frame}
+\skipcount
+
+
+%-SLIDE-18 Untitled
+\begin{frame}[t,label=prop2]
+    \optimalposthocblock
+    \begin{itemize} \pause
+        \item (1) means: \emph{post hoc} theory finds higher quality ideas \pause
+        \item Prop 2: (1) holds depending on a tradeoff between two types of learning
+    \end{itemize}
+    \hyperlink{proof2}{\beamerbutton{Proof}}
+\end{frame}
+
+%-SLIDE-19 Untitled
+\begin{frame}[t]
+    \optimalposthocblock
+    \begin{itemize}
+        \item (1) \red{Darwinian Learning}: The Maher / Kahn-Lands'-Stock' selection mechanism \pause
+        \item (2) \green{Statistical Learning}: Ideas improve after observing the data
+    \end{itemize}
+    \hyperlink{proof2}{\beamerbutton{Proof}}
+\end{frame}
+\skipcount % short slide
+
+%-SLIDE-19 Untitled
+\begin{frame}[t]
+    \optimalposthocblock
+    \begin{itemize}
+        \item No hard and fast rule on whether \emph{a priori} or \emph{post hoc} is optimal \pause
+        \item Consistent w/ history: \red{some great ideas emerged \emph{post hoc} (quantum mechanics)}
+    \end{itemize}
+    \hyperlink{proof2}{\beamerbutton{Proof}}
+\end{frame}
+\skipcount % short slide
+
+
+%-SLIDE-19 Drivers of Learning
+\begin{frame}[t]{Drivers of Learning}
+    \begin{itemize}
+        \item Two types of learning
+        {\small
+        \begin{align*}
+            \SL &\equiv
+            \sum_{\theta \in \{G, B\}} P(\theta \mid \Dcal, \cdot)
+            \underbrace{\bigl[ E(\mu_{\istar} \mid \theta, \Dcal, \cdot) - E(\mu_{\istar} \mid \theta, \Tcal, \cdot) \bigr]}_{\text{how much ideas improve with data}} \\[0.5em]
+            \DL &\equiv
+            \underbrace{\bigl[ P(G \mid \Tcal, \cdot) - P(G \mid \Dcal, \cdot) \bigr]}_{\text{Darwinian selection (Prop 1)}}
+            \times
+            \underbrace{\bigl[ E(\mu_{\istar} \mid G, \Tcal, \cdot) - E(\mu_{\istar} \mid B, \Tcal, \cdot) \bigr]}_{\text{how much better $G$ ideas are, \emph{a priori}}}
+        \end{align*}}
+        \pause
+
+        \item What drives these objects? \medskip
+
+        \pause
+
+        \item Two intuitive factors:
+        \begin{enumerate}
+            \item \blue{Heterogeneity of theories}: how much better are good theories?
+            \item \blue{Big data}: how many ideas are available?
+        \end{enumerate}
+    \end{itemize}
+\end{frame}
+
+%-SLIDE-20 Comparative statics: Heterogeneity of theories
+\begin{frame}[t]{Comparative statics: Heterogeneity of theories}
+    \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+        \centering
+        \includegraphics[height=0.80\textheight]{many-qgood.pdf}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+        \begin{itemize}
+            \item Each point is one parameter set
+            \begin{itemize}
+                \item \blue{x-axis: share of ideas good theories can identify as low quality }
+            \end{itemize} \medskip \pause
+
+            \item Moving left to right
+            \begin{itemize}
+                \item Post-hoc theory becomes worse and worse
+                \item \green{Statistical Learning} decreases
+                \item \red{Darwinian Learning} increases
+            \end{itemize} \medskip \pause
+
+
+            \item Implication:
+            \begin{itemize}
+                \item \red{Homogeneous theories $\Rightarrow$ no Darwinian Learning $\Rightarrow$ \emph{post hoc} optimal}
+            \end{itemize}
+
+            
+        \end{itemize}
+    \end{column}
+    \end{columns}
+\end{frame}
+
+%-SLIDE-21 Comparative statics: Big data
+\begin{frame}[t,label=bigN]{Comparative statics: Big data}
+
+    \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+        \centering
+        \includegraphics[height=0.80\textheight]{many-n_ideas.pdf}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+        \begin{itemize}
+            \item Each point is one parameter set
+            \begin{itemize}
+                \item \blue{x-axis: candidate ideas $N$ per theorist (log scale)}
+            \end{itemize} \smallskip \pause
+
+            \item Moving left to right
+            \begin{itemize}
+                \item Post-hoc theory becomes better and better
+                \item \green{Statistical Learning} increases
+                \item \red{Darwinian Learning} decreases
+            \end{itemize} \smallskip \pause
+
+            \item Implication:
+            \begin{itemize}
+                \item \red{Big data $\Rightarrow$ Statistical Learning is Strong $\Rightarrow$ \emph{post hoc} optimal}
+            \end{itemize} \smallskip
+
+            \item Also see: \hyperlink{bigJ}{\beamerbutton{big $J$}}\, \hyperlink{smallN}{\beamerbutton{small-$N$ hump}}
+        \end{itemize}
+    \end{column}
+    \end{columns}
+\end{frame}
+
+\section{Application}
+
+%-SLIDE-22 Untitled
+\begin{frame}
+    \vfill
+    \begin{center}
+        {\Huge\blue{Application: Finance Theories}}
+    \end{center}
+    \vfill
+\end{frame}
+\skipcount
+
+%-SLIDE-22 Mapping the model to asset pricing
+\begin{frame}[t]{Mapping the model to asset pricing}
+    \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+        \centering
+        \onslide<1->  % show the figure throughout, regardless of the text column's pauses
+        \begin{tikzpicture}
+            \node[anchor=south west, inner sep=0] (fig) at (0,0)
+                {\includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}};
+            % Coordinates are fractions of the image: zero line at x=0.635,
+            % plot area x in [0.135, 0.975], 100 bps line at y=0.78.
+            \begin{scope}[x={(fig.south east)}, y={(fig.north west)}]
+                \visible<2->{
+                    \fill[ChenPurple, opacity=0.12] (0.135,0.14) rectangle (0.635,0.97);
+                    \node[fill=white, draw=ChenPurple, thick, rounded corners, inner sep=3pt]
+                        at (0.40,0.86) {\purple{$\muhat_i$}};
+                }
+                \visible<3->{
+                    \fill[ChenGreen, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
+                    \node[fill=white, draw=ChenGreen, thick, rounded corners, inner sep=3pt]
+                        at (0.75,0.44) {\green{$\mu_i$}};
+                }
+            \end{scope}
+        \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+        \begin{itemize}
+            \item Chen-Lopez'-Zimm' 2024: 
+            \begin{itemize}
+                \item Compare return predictors
+                \item Published vs data-mined
+            \end{itemize}
+
+            \item Straightforward mapping:
+        \begin{itemize}
+            \item $\istar$ = selected stock return predictor  \pause
+
+            \item $\muhat_{\istar}$ = \purple{original-sample return} \pause
+
+            \item $\mu_{\istar}$ = \green{post-sample return}  \pause
+
+        \end{itemize}
+          \item Hard to do much with this \medskip
+
+          \item Key variables unobserved:
+            \begin{itemize}
+                \item Whether $\istar$ is selected \emph{a priori} or \emph{post hoc}
+                \item Cannot infer \emph{post hoc} from $\mu_i$ (\blue{Prop 2})
+            \end{itemize}
+
+        \end{itemize}
+    \end{column}
+    \end{columns}
+\end{frame}
+
+
+%-SLIDE-23 Flipping the Perspective
+\begin{frame}[t]{Flipping the Perspective}
+    \vfill
+    \begin{columns}[c]
+    \begin{column}{0.46\textwidth}
+        \centering
+        \onslide<1->  % keep the figure visible throughout
+        \begin{tikzpicture}
+            \node[anchor=south west, inner sep=0] (fig) at (0,0)
+                {\includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}};
+            \begin{scope}[x={(fig.south east)}, y={(fig.north west)}]
+                \fill[ChenPurple, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
+                \node[fill=white, draw=ChenPurple, thick, rounded corners, inner sep=3pt]
+                    at (0.75,0.44) {\purple{$\muhat_{\istar}$}};
+            \end{scope}
+        \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+    \begin{itemize}
+        \setlength{\itemsep}{0.9em}
+        \item \purple{Re-interpret post-sample returns as $\muhat_{\istar}$} \pause
+        \begin{itemize}
+            \item Must argue: Papers make (implicit) predictions about this region, \emph{a priori}
+        \end{itemize} \pause
+
+        \item \red{Intepret data-mined as $B$ theory ideas}
+        \begin{itemize}
+            \item Can use AI / cheap labor to add a ``theory'' to these predictors
+        \end{itemize} \pause
+
+        \item Question: are any published theories $G$?
+    \end{itemize}
+
+    \hspace*{2.5em}\begin{minipage}{\dimexpr\linewidth-2.5em\relax}
+        \small
+        \begin{propositionblock}{Lemma 3: \emph{a priori} measured quality}
+            \begin{align*}
+                P(\muhat_{\istar} > h \mid G, \Tcal)
+                &> P(\muhat_{\istar} > h \mid B, \Tcal)
+            \end{align*}
+        \end{propositionblock}
+    \end{minipage} \smallskip \pause
+
+    \begin{itemize}
+        \item \blue{Implication: $G$ theories are rare}
+    \end{itemize}
+    \end{column}
+    \end{columns}
+    \vfill
+\end{frame}
+
+%-SLIDE-24 Implications for Darwinian Learning and Statistical Learning
+\begin{frame}[t]{Implications for Darwinian Learning and Statistical Learning}
+    \begin{columns}[c]
+    \begin{column}{0.46\textwidth}
+        \centering
+        \vspace{0.75cm}
+        \onslide<1->  % show the figure throughout, regardless of the text column's pauses
+        \begin{tikzpicture}
+            \node[anchor=south west, inner sep=0] (fig) at (0,0)
+                {\includegraphics[width=\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}};
+            \begin{scope}[x={(fig.south east)}, y={(fig.north west)}]
+                \fill[ChenPurple, opacity=0.12] (0.635,0.14) rectangle (0.975,0.97);
+                \node[fill=white, draw=ChenPurple, thick, rounded corners, inner sep=3pt]
+                    at (0.75,0.44) {\purple{$\muhat_{\istar}$}};
+            \end{scope}
+        \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+        \begin{itemize}
+            \item \blue{$G$ types are rare (last slide)}
+            \begin{itemize}
+                \item [$\Rightarrow$]Theories are homogeneous
+                \item[$\Rightarrow$] \red{Darwinian Learning is small}
+            \end{itemize} \medskip \pause
+
+            \item Big data: 29,000 accounting ratios
+            \begin{itemize}
+                \item[$\Rightarrow$] \green{Statistical Learning is large}
+            \end{itemize} \medskip \pause
+        \end{itemize}
+        \hspace*{2.5em}\begin{minipage}{\dimexpr\linewidth-2.5em\relax}
+        \small
+        \begin{propositionblock}{Proposition 2}
+            \begin{align*}
+                \text{\emph{Post hoc} optimal} &\iff \\[-0.25em]
+                \textcolor{ChenGreen}{\text{Statistical Learning}}
+                    &> \textcolor{ChenRed}{\text{Darwinian Learning}}
+            \end{align*}
+        \end{propositionblock}
+        \end{minipage} \smallskip \pause
+        \begin{itemize}
+            \item [$\Rightarrow$] \blue{\emph{post hoc} theory is optimal}
+        \end{itemize}
+    \end{column}
+    \end{columns}
+\end{frame}
+
+%-SLIDE-25 Is cross-sectional asset pricing an outlier?
+\begin{frame}[t]{Is cross-sectional asset pricing an outlier?}
+    \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+        \begin{itemize}
+            \onslide<1->{
+            \item Common response to Chen-Lopez'-Zimm': \\ \vspace{0.5ex}
+            \emph{We all knew asset pricing is problematic} \medskip}
+
+            \onslide<2->{\item But are other fields different? \medskip}
+
+            \onslide<3->{
+            \item \blue{Preliminary finding: Muravyev (2026)}
+            \begin{itemize}
+                \onslide<4->{
+                \item Replicates every feasible JF/JFE/RFS paper, 2000--2020
+                }
+            \end{itemize} \medskip
+            }
+
+            \onslide<5->{\item \red{Most fields have similar post-samp decay} \medskip}
+            
+            \onslide<6->{
+                \item Perhaps, in most fields,
+                \begin{itemize}
+                    \item Theories are homogeneous in quality
+                    \item Data is abundant
+                    \item \blue{\emph{post hoc} theory is optimal}
+                \end{itemize}
+            }
+        \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+        \centering
+        \vspace{0.5em}
+        \renewcommand{\arraystretch}{1.3}
+        \onslide<1->{
+        \begin{tabular}{lcc}
+            \toprule
+            & \multicolumn{2}{c}{\shortstack{Replicated Coeff\\ / Published Coeff}} \\
+            \cmidrule(lr){2-3}
+            Field & In-Samp & \red{Post-Samp} \\
+            \midrule
+            Asset pricing      & 0.95 & \red{0.42} \\
+            Corporate finance  & 0.89 & \red{0.49} \\
+            Intermediation     & 0.84 & \red{0.48} \\
+            Investments        & 0.97 & \red{0.45} \\
+            Microstructure     & 0.87 & \red{0.46} \\
+            Household / other  & 0.98 & \red{0.82} \\
+            \bottomrule
+        \end{tabular}
+        }
+
+    \end{column}
+    \end{columns}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                              Conclusion
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conclusion}
+
+%-SLIDE-26 Conclusion
+\begin{frame}[t]{Conclusion}
+    \begin{itemize}
+        \setlength{\itemsep}{1.4em}
+        \item \emph{Post hoc} theory is viewed with suspicion
+        \begin{itemize}
+            \item Yet, some of the best ideas in science were formed \emph{post hoc}
+        \end{itemize} \pause
+
+        \item \blue{This paper: a model for understanding this ``paradox''}
+        \begin{itemize}
+            \setlength{\itemsep}{0.6em}
+            \item \emph{post hoc} theory is biased, but performance is often more important \pause
+            \item If performance is the goal, then optimal theorizing trades off
+            \begin{itemize}
+                \small
+                \setlength{\itemsep}{0.6em}
+                \item \red{Darwinian Learning: weeding out bad theories}
+                \item \green{Statistical Learning: improving ideas with data}
+            \end{itemize}
+        \end{itemize} \pause
+
+        \item \emph{Conjecture: with mature theories and enormous datasets, \emph{post hoc} is typically optimal}
+    \end{itemize}
+\end{frame}
+
+% Keep the conclusion as the final counted slide; appendix slides are backup.
+\backupbegin
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                              Appendix
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\appendix
+
+%-SLIDE-27 Untitled
+\begin{frame}
+    \vfill
+    \begin{center}
+        {\Huge\blue{Appendix}}
+    \end{center}
+    \vfill
+\end{frame}
+\skipcount
+
+%-SLIDE-27 Does finance seek falsifiable ideas?
+\begin{frame}[t,label=finance-falsifiability]{Does finance seek falsifiable ideas?}
+    \vspace{-0.25em}
+    \blue{\faQuoteLeft\ An editor's view of peer review}
+    \vspace{0.35em}
+
+    \begin{beamercolorbox}[wd=\textwidth,sep=0.75em,rounded=true]{editor quote}
+        \footnotesize
+        \emph{The paper's title implies that the goal is to explore the peer-review
+        research process, and the paper seems to interpret the results as impugning
+        the quality of the process. In my view, the goal of peer review is:}
+
+        \vspace{0.3em}
+        \begin{enumerate}
+            \setlength{\itemsep}{0.25em}
+            \item[(i)] to evaluate whether a proposed predictor is economically reasonable;
+            \item[(ii)] to make sure that the empirical tests are rigorous and well-documented;
+            \item[(iii)] to evaluate whether the pattern is sufficiently strong and pervasive
+                in the cross section to be interesting (and the results are not redundant
+                relative to prior work);
+            \item[(iv)] to make sure that there is an interesting, plausible story for the
+                results; and
+            \item[(v)] to make sure the paper doesn't have obvious errors or draw obviously
+                incorrect inferences.
+        \end{enumerate}
+    \end{beamercolorbox}
+
+
+    \backbutton{falsifiability}
+\end{frame}
+
+%-APPENDIX Kerr 1998 on HARKing
+%-SLIDE-28 Kerr (1998): HARKing $\neq$ unfalsifiable
+\begin{frame}[t,label=kerr-harking]{Kerr (1998): HARKing $\neq$ unfalsifiable}
+    \begin{itemize}
+        \item Many equate \emph{post hoc} theorizing with unfalsifiability, likely because of Kerr (1998)
+        \item Kerr's section title: \blue{``HARKed Hypotheses Fail Popper's Criterion of Disconfirmability''}
+        \item But the text under the title says:
+    \end{itemize}
+    \begin{beamercolorbox}[wd=\textwidth,sep=0.6em,rounded=true]{editor quote}
+        \footnotesize
+        \emph{[A] HARKed hypothesis fails this criterion, \textbf{at least in a narrow, temporal sense}.
+        [...] Of course, this objection may be only immediate and temporary---such a HARKed
+        hypothesis could still be falsified through other observations (e.g., a new study).} (p.~206)
+    \end{beamercolorbox}
+    \begin{itemize}
+        \item The section title is not necessarily true, by Kerr's own account
+        \item Equally reasonable: HARKed hypotheses fail Popper's criterion
+            \red{\emph{only}} in a narrow, temporal sense
+        \item In the model: the ``new study'' is the post-research re-examination $\mu_{\istar}$
+        \item Errors like this are found throughout Kerr (1998); see Rubin (2022) for a thorough critique
+    \end{itemize}
+    \backbutton{falsifiability}
+\end{frame}
+
+%-SLIDE-29 Proof of Proposition 2
+\begin{frame}[t,label=proof2]{Proof of Proposition 2}
+    Let $\tilde{E}$, $\tilde{P}$ condition on $\muhat_{\istar} > h$. For $\Ical, \Ical' \in \{\Tcal, \Dcal\}$ define
+    \begin{align*}
+        \tilde{E}\{\tilde{E}(\mu \mid \theta, \Ical) \mid \Ical'\}
+        &\equiv \tilde{P}(G \mid \Ical') \tilde{E}(\mu \mid G, \Ical) + \tilde{P}(B \mid \Ical') \tilde{E}(\mu \mid B, \Ical) \\
+        &= \tilde{E}(\mu \mid B, \Ical) + \tilde{P}(G \mid \Ical') \{\tilde{E}(\mu \mid G, \Ical) - \tilde{E}(\mu \mid B, \Ical)\}
+    \end{align*} \pause
+    Add and subtract $\tilde{E}\{\tilde{E}[\mu_{\istar} \mid \theta, \Tcal] \mid \Dcal\}$:
+    \begin{align*}
+        \tilde{E}\{\mu_{\istar} \mid \Tcal\} - \tilde{E}\{\mu_{\istar} \mid \Dcal\}
+        &= \underbrace{\tilde{E}\{\tilde{E}[\mu_{\istar} \mid \theta, \Tcal] \mid \Tcal\} - \tilde{E}\{\tilde{E}[\mu_{\istar} \mid \theta, \Tcal] \mid \Dcal\}}_{\DL} \\
+        &\quad - \underbrace{\bigl\{ \tilde{E}[\mu_{\istar} \mid \Dcal] - \tilde{E}\{\tilde{E}[\mu_{\istar} \mid \theta, \Tcal] \mid \Dcal\} \bigr\}}_{\SL}
+    \end{align*} \pause
+    \begin{itemize}
+        \item First line: apply the identity above, the $\tilde{E}(\mu \mid B, \Tcal)$ terms cancel
+        \item Second line: iterated expectations on $\tilde{E}[\mu_{\istar} \mid \Dcal]$
+    \end{itemize}
+    \backbutton{prop2}
+\end{frame}
+
+%-SLIDE-30 Proof of Lemma 2
+\begin{frame}[t,label=proof-lemma2]{Proof of Lemma 2}
+    Ideas $i\in S$ with pairs $(\mu_i,\varepsilon_i)$ independent across $i$, each
+    $\varepsilon_i$ independent of its own $\mu_i$, and common mean $E(\mu_i)=\bar\mu$.
+    Post hoc picks $\istar=\arg\max_{i\in S}\muhat_i$ (no ties). \medskip \pause
+    \begin{itemize}
+        \item For a fixed $i$, define the rival threshold
+        \begin{align*}
+            W_i=\max_{j\in S\setminus\{i\}}\muhat_j-\varepsilon_i,
+            \qquad \{i=\istar\}=\{\mu_i>W_i\}
+        \end{align*}
+        \item Independence $\Rightarrow W_i \perp \mu_i$, so the win probability
+        \begin{align*}
+            g_i(x)=P(i=\istar\mid \mu_i=x)=P(W_i<x)
+        \end{align*}
+        is non-decreasing in $x$ \pause
+        \item A non-decreasing $g_i$ has $\Cov(\mu_i,g_i(\mu_i))\ge 0$. With $p_i=P(i=\istar)$,
+        \begin{align*}
+            E(\mu_{\istar})
+            =\sum_{i\in S}E\{\mu_i\,g_i(\mu_i)\}
+            =\bar\mu+\sum_{i\in S}\Cov(\mu_i,g_i(\mu_i))\ \ge\ \bar\mu
+        \end{align*}
+        \item RHS is $E(\mu_i\mid i\sim\mathrm{Unif}(S))=\bar\mu$; strict if some $\Cov>0$
+    \end{itemize}
+    \backbutton{lemma2opt}
+\end{frame}
+
+%-SLIDE-31 Big data as sample size: $\muhat_i$ as a t-statistic
+\begin{frame}[t,label=bigJ]{Big data as sample size: $\muhat_i$ as a t-statistic}
+    \begin{itemize}
+        \item For each idea $i = 1, \ldots, N$, observe $J$ data points indexed by $j$:
+        \begin{align*}
+            x_{i,j} = \underbrace{\chi_i}_{\substack{\text{true effect}\\\text{of idea }i}}
+            + \underbrace{e_{i,j}}_{\text{sampling noise}},
+            \qquad j = 1, \ldots, J, \qquad \Var(e_{i,j}) = \sigma^2
+        \end{align*} \pause
+        \item With $h = 2.0$, measured quality $\muhat_i$ is the t-statistic for idea $i$'s effect $\chi_i$:
+        \begin{align*}
+            \muhat_i = \frac{\bar{x}_i}{\sigma} \sqrt{J}
+            = \underbrace{\frac{\sqrt{J}}{\sigma} \chi_i}_{\mu_i}
+            + \underbrace{\frac{\sqrt{J}}{\sigma} \bar{e}_i}_{\varepsilon_i},
+            \qquad \Var_i(\varepsilon_i) = 1
+        \end{align*} \pause
+        \item \blue{Sample size $J \uparrow$ $\Rightarrow$ $\Var(\mu_i) \uparrow$ $\Rightarrow$ dispersion of t-stats $\uparrow$}
+        \begin{itemize}
+            \item Same logic as \textcite{abadie2020statistical}: big data $\Rightarrow$ significance is easy
+        \end{itemize}
+    \end{itemize}
+    \backbutton{bigN}
+\end{frame}
+
+%-SLIDE-32 Big data as sample size
+\begin{frame}[t]{Big data as sample size}
+    \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+        \centering
+        \includegraphics[height=0.80\textheight]{many-sd_muhat.pdf}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+        \begin{itemize}
+            \item Previous model, varying $\Var(\mu_i)$
+            \begin{itemize}
+                \item x-axis: $\sqrt{\Var(\muhat_i)}$ = dispersion of t-stats $\approx$ sample size
+            \end{itemize} \medskip \pause
+
+            \item \red{Far left}: baseline $\Var(\mu_i) = 1$, \emph{post hoc} 14\% worse
+            \begin{itemize}
+                \item \green{Statistical Learning} small, \emph{a priori} optimal
+            \end{itemize} \medskip \pause
+
+            \item \blue{\emph{Post hoc} optimal once $\sqrt{\Var(\muhat_i)} \gtrsim 2$}
+            \medskip \pause
+
+            \item For comparison: $\sqrt{\Var(\mu_i)} \approx 3.0$ in empirical asset pricing
+            \begin{itemize}
+                \item Chen-Zimmermann (2020); Jensen et al. (2023)
+            \end{itemize}
+        \end{itemize}
+    \end{column}
+    \end{columns}
+    \backbutton{bigN}
+\end{frame}
+
+%-SLIDE-33 Few candidate ideas: a \red{Darwinian Learning} hump
+\begin{frame}[t,label=smallN]{Few candidate ideas: a \red{Darwinian Learning} hump}
+    \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+        \centering
+        \includegraphics[height=0.80\textheight]{many-n_ideas-small.pdf}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+        \begin{itemize}
+            \item Same model, extended to $N < 100$ (good types know at least one idea)
+            \smallskip \pause
+
+            \item \red{$N = 1$}: same idea for both types $\Rightarrow$ no \red{Darwinian Learning}
+            \smallskip \pause
+
+            \item \red{$N \uparrow$ to 100}: good types' best idea improves $\Rightarrow$ Darwinian $\uparrow$
+            \smallskip \pause
+
+            \item \blue{$N > 100$}: good types know several ideas
+            \begin{itemize}
+                \item \emph{Post hoc}, good types nearly always clear $h$
+                \item $h$ no longer screens types $\Rightarrow$ Darwinian $\downarrow$, then flat
+            \end{itemize} \smallskip \pause
+
+            \item Hump: $N$ large enough to find better ideas, small enough that $h$ screens
+        \end{itemize}
+    \end{column}
+    \end{columns}
+    \backbutton{bigN}
+\end{frame}
+
+%-SLIDE-34 What if $\mu$ changes post-sample?
+\begin{frame}[t,label=deltamu]{What if $\mu$ changes post-sample?}
+    \begin{itemize}
+        \item Arbitrage (McLean-Pontiff 2016) or secular decline: in-sample $= \mu_i + \Delta\mu_i + e_i$, post-sample $= \mu_i + \Delta\mu_i$ \smallskip \pause
+
+        \item Relabel $\tilde{\mu}_i \equiv \mu_i + \Delta\mu_i$ (post-sample quality), $\tilde{\varepsilon}_i \equiv e_i - \Delta\mu_i$:
+        \begin{align*}
+            \muhat_i = \tilde{\mu}_i + \tilde{\varepsilon}_i, \qquad E(\tilde{\varepsilon}_i) = -E(\Delta\mu_i)
+        \end{align*} \pause
+
+        \item A common $E(\Delta\mu) < 0$ is a constant shift of every $\tilde{\varepsilon}_i$
+        \begin{itemize}
+            \item Ranks of $\muhat_i$ unchanged $\Rightarrow$ $\istar$ unchanged, $E(\tilde{\mu}_{\istar})$ unchanged
+            \item Every comparison across theorizing strategies is unchanged
+        \end{itemize} \smallskip \pause
+
+        \item What changes: the \emph{level} of decay
+        \begin{itemize}
+            \item Selection bias is the decay in \emph{excess} of $-E(\Delta\mu)$
+            \item CLZ's calendar-matched data-mined benchmark differences out the common $\Delta\mu$
+        \end{itemize} \smallskip \pause
+
+        \item So $\varepsilon_i$ = everything between measured and realized quality; $E(\varepsilon_i) = 0$ is a normalization
+    \end{itemize}
+    \backbutton{clzmap}
+\end{frame}
+
+\backupend
+
+\end{document}

@@ -1,0 +1,621 @@
+#LyX file created by tex2lyx 2.4
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin /workspace/Live,Post-hoc/.worktrees/big-data/docs/
+\textclass article
+\use_default_options false
+\maintain_unincluded_children no
+\language english
+\language_package none
+\inputencoding utf8
+\fontencoding T1
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize 11
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry true
+\use_package amsmath 2
+\use_package amssymb 2
+\use_package cancel 0
+\use_package esint 1
+\use_package mathdots 0
+\use_package mathtools 0
+\use_package mhchem 0
+\use_package stackrel 0
+\use_package stmaryrd 0
+\use_package undertilde 0
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_minted 0
+\use_lineno false
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Big Data as Large 
+\begin_inset Formula $N$
+\end_inset
+
+ vs Large 
+\begin_inset Formula $M$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Author
+Notes for “Optimal Post-Hoc Theorizing”
+\end_layout
+
+\begin_layout Date
+September 2026
+\end_layout
+
+\begin_layout Section
+The question
+\end_layout
+
+\begin_layout Standard
+The paper's big-data figure (
+\family typewriter
+many-sd_muhat.pdf
+\family default
+) interprets 
+\begin_inset Quotes eld
+\end_inset
+
+big data
+\begin_inset Quotes erd
+\end_inset
+
+ as many observations 
+\begin_inset Formula $M$
+\end_inset
+
+ per idea, which raises 
+\begin_inset Formula $\sqrt{\text{Var}(\hat{\mu}_i)}$
+\end_inset
+
+. An alternative reading is many candidate ideas 
+\begin_inset Formula $N$
+\end_inset
+
+ (many predictors, many specifications). 
+\family typewriter
+Code/many_n_ideas.r
+\family default
+ sweeps 
+\begin_inset Formula $N$
+\end_inset
+
+ and finds that the comparative statics are much weaker: at 
+\begin_inset Formula $\sigma_{\mu}=1$
+\end_inset
+
+ 
+\emph on
+post hoc
+\emph default
+ becomes optimal around 
+\begin_inset Formula $N\approx 1000$
+\end_inset
+
+, but at the paper's baseline 
+\begin_inset Formula $\sigma_{\mu}=0.5$
+\end_inset
+
+ the order does not flip for any 
+\begin_inset Formula $N$
+\end_inset
+
+ up to 5000. This note explains why, with a back-of-the-envelope calculation.
+\end_layout
+
+\begin_layout Section
+Setup
+\end_layout
+
+\begin_layout Standard
+Each theorist has 
+\begin_inset Formula $N$
+\end_inset
+
+ ideas with actual quality 
+\begin_inset Formula $\mu_i\sim\text{Normal}(0,\sigma_{\mu}^2)$
+\end_inset
+
+ and measured quality 
+\begin_inset Formula \begin{equation}
+\hat{\mu}_i=\mu_i+\varepsilon_i,\qquad\varepsilon_i\sim\text{Normal}(0,1).\label{eq:muhat}
+\end{equation}
+\end_inset
+
+Good types know the top share 
+\begin_inset Formula $\bar{q}$
+\end_inset
+
+ of ideas by 
+\begin_inset Formula $\mu_i$
+\end_inset
+
+ (the paper uses 
+\begin_inset Formula $\bar{q}=1\%$
+\end_inset
+
+); bad types know essentially nothing. 
+\emph on
+A priori
+\emph default
+, a theorist picks a random idea from her known set. 
+\emph on
+Post hoc
+\emph default
+, she picks the known idea with the highest 
+\begin_inset Formula $\hat{\mu}_i$
+\end_inset
+
+. An idea is published if 
+\begin_inset Formula $\hat{\mu}_i>h=2$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Two facts about normals do all the work. First, the conditional expectation of quality given measured quality is 
+\begin_inset Formula \begin{equation}
+E(\mu_i\mid\hat{\mu}_i)=\frac{\sigma_{\mu}^2}{\sigma_{\mu}^2+1}\,\hat{\mu}_i,\label{eq:shrink}
+\end{equation}
+\end_inset
+
+so only the fraction 
+\begin_inset Formula $\sigma_{\mu}^2/(\sigma_{\mu}^2+1)$
+\end_inset
+
+ of an extreme 
+\begin_inset Formula $\hat{\mu}_i$
+\end_inset
+
+ is real. Second, the expected maximum of 
+\begin_inset Formula $N$
+\end_inset
+
+ standard normals, call it 
+\begin_inset Formula $m_N$
+\end_inset
+
+, grows like 
+\begin_inset Formula $\sqrt{2\ln N}$
+\end_inset
+
+: 
+\begin_inset Formula \begin{equation}
+m_N\sim\sqrt{2\ln N}\qquad\text{as }N\to\infty.\label{eq:mN}
+\end{equation}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Large 
+\begin_inset Formula $N$
+\end_inset
+
+: a 
+\begin_inset Formula $\sqrt{\ln N}$
+\end_inset
+
+ effect at fixed signal-to-noise
+\end_layout
+
+\begin_layout Paragraph
+Post hoc, bad type.
+\end_layout
+
+\begin_layout Standard
+She scans all 
+\begin_inset Formula $N$
+\end_inset
+
+ ideas and takes the largest 
+\begin_inset Formula $\hat{\mu}_i$
+\end_inset
+
+, which has expectation 
+\begin_inset Formula $\sqrt{\sigma_{\mu}^2+1}\,m_N$
+\end_inset
+
+. By 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:shrink"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+, 
+\begin_inset Formula \begin{equation}
+E(\mu_{i^{*}}\mid\text{post hoc, bad})\approx\frac{\sigma_{\mu}^2}{\sqrt{\sigma_{\mu}^2+1}}\,m_N.\label{eq:ph-bad}
+\end{equation}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Paragraph
+A priori, good type.
+\end_layout
+
+\begin_layout Standard
+She picks a random idea from the top 
+\begin_inset Formula $\bar{q}$
+\end_inset
+
+ share, so 
+\begin_inset Formula \begin{equation}
+E(\mu_{i^{*}}\mid\text{a priori, good})\approx\sigma_{\mu}\,E(Z\mid Z>z_{1-\bar{q}})=2.67\,\sigma_{\mu}\qquad(\bar{q}=1\%).\label{eq:ap-good}
+\end{equation}
+\end_inset
+
+This is a 
+\emph on
+level
+\emph default
+ that does not depend on 
+\begin_inset Formula $N$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Paragraph
+Post hoc, good type.
+\end_layout
+
+\begin_layout Standard
+She takes the largest measured quality within her top-share set.
+ Because the set already contains high-quality ideas, much of the extra measured quality comes from selecting noise.
+ Actual quality still improves with more candidates; it should not be treated as constant when extrapolating far beyond the simulated range.
+\end_layout
+
+\begin_layout Paragraph
+Composition.
+\end_layout
+
+\begin_layout Standard
+As the number of candidates grows, publication becomes easier under post hoc selection.
+ Eventually, most theorists of either type clear the hurdle, and the published composition approaches the equal type shares in the population.
+ Good types search only their admissible set, so this convergence can be slower when signals are weak.
+ A priori publication continues to favor good types.
+ Darwinian Learning therefore tends to level off.
+\end_layout
+
+\begin_layout Paragraph
+Putting it together.
+\end_layout
+
+\begin_layout Standard
+With stronger signals, Statistical Learning overtakes Darwinian Learning within the range illustrated by the simulation.
+ With weaker signals, a priori theorizing remains better throughout that range, and a crossover would require many more candidates.
+ The point is the slow growth of the benefit from searching more ideas, not a particular crossover value.
+ These approximations are qualitative and should not be used to locate a distant crossover.
+\end_layout
+
+\begin_layout Section
+Why: two forces
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+Extreme values grow slowly.
+\series default
+ By 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:mN"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+, going from 
+\begin_inset Formula $N=100$
+\end_inset
+
+ to 
+\begin_inset Formula $N=10^6$
+\end_inset
+
+ raises the best measured quality only modestly relative to the enormous increase in the number of candidates.
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+The signal-to-noise discount.
+\series default
+ By 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:shrink"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+, the 
+\emph on
+post hoc
+\emph default
+ harvest is discounted by 
+\begin_inset Formula $\sigma_{\mu}^2/\sqrt{\sigma_{\mu}^2+1}$
+\end_inset
+
+, which is 
+\begin_inset Formula $0.22$
+\end_inset
+
+ at 
+\begin_inset Formula $\sigma_{\mu}=0.5$
+\end_inset
+
+ but 
+\begin_inset Formula $0.71$
+\end_inset
+
+ at 
+\begin_inset Formula $\sigma_{\mu}=1$
+\end_inset
+
+: quadratic in 
+\begin_inset Formula $\sigma_{\mu}$
+\end_inset
+
+ for small 
+\begin_inset Formula $\sigma_{\mu}$
+\end_inset
+
+. The 
+\emph on
+a priori
+\emph default
+ level 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:ap-good"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ is only linear in 
+\begin_inset Formula $\sigma_{\mu}$
+\end_inset
+
+. So when signals are weak, an extreme 
+\begin_inset Formula $\hat{\mu}_i$
+\end_inset
+
+ is mostly selected noise, and larger 
+\begin_inset Formula $N$
+\end_inset
+
+ mostly means a bigger lottery. This is the familiar multiple-testing / winner's-curse logic behind the pejorative sense of 
+\begin_inset Quotes eld
+\end_inset
+
+data mining.
+\begin_inset Quotes erd
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Section
+Contrast with large 
+\begin_inset Formula $M$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+In the panel-data interpretation of the paper, 
+\begin_inset Formula $\hat{\mu}_i$
+\end_inset
+
+ is a 
+\begin_inset Formula $t$
+\end_inset
+
+-statistic, and more observations per idea scale actual quality as 
+\begin_inset Formula $\sigma_{\mu}\to\sigma_{\mu}\sqrt{M}$
+\end_inset
+
+ while 
+\begin_inset Formula $\text{Var}(\varepsilon_i)$
+\end_inset
+
+ stays at 1. This does two things that large 
+\begin_inset Formula $N$
+\end_inset
+
+ does not: 
+\end_layout
+
+\begin_layout Itemize
+It raises the signal-to-noise discount itself, 
+\begin_inset Formula $\sigma_{\mu}^2/(\sigma_{\mu}^2+1)\to 1$
+\end_inset
+
+, so extreme 
+\begin_inset Formula $\hat{\mu}_i$
+\end_inset
+
+ become informative. 
+\end_layout
+
+\begin_layout Itemize
+It raises the level of quality by 
+\begin_inset Formula $\sqrt{M}$
+\end_inset
+
+, a polynomial rate, rather than the 
+\begin_inset Formula $\sqrt{\ln N}$
+\end_inset
+
+ rate of extreme values. 
+\end_layout
+
+\begin_layout Standard
+Hence the two routes to 
+\begin_inset Quotes eld
+\end_inset
+
+big data
+\begin_inset Quotes erd
+\end_inset
+
+ are not symmetric. Long samples make Statistical Learning powerful at any 
+\begin_inset Formula $N$
+\end_inset
+
+; many candidates make it powerful only when signals are already strong enough that the extremes are worth trusting.
+\end_layout
+
+\begin_layout Section
+A caveat: whose insight scales with 
+\begin_inset Formula $N$
+\end_inset
+
+?
+\end_layout
+
+\begin_layout Standard
+The calculation assumes a good type knows a fixed 
+\emph on
+share
+\emph default
+ of ideas, so her 
+\emph on
+a priori
+\emph default
+ payoff is the flat level 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:ap-good"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+. If instead she knows a fixed 
+\emph on
+count
+\emph default
+, say the single best idea, then her payoff is 
+\begin_inset Formula $\sigma_{\mu}m_N$
+\end_inset
+
+, which grows at the same 
+\begin_inset Formula $\sqrt{\ln N}$
+\end_inset
+
+ rate as the 
+\emph on
+post hoc
+\emph default
+ harvest, so their ratio can be roughly stable over the illustrated range of 
+\begin_inset Formula $N$
+\end_inset
+
+ (
+\family typewriter
+many-n_ideas-fixed.pdf
+\family default
+). So large 
+\begin_inset Formula $N$
+\end_inset
+
+ favors 
+\emph on
+post hoc
+\emph default
+ only to the extent that theoretical insight does not sharpen with the size of the idea space—which seems the natural assumption, since finding the best of 
+\begin_inset Formula $10^4$
+\end_inset
+
+ candidates by pure thought is precisely what 
+\emph on
+a priori
+\emph default
+ theorizing is not good at.
+\end_layout
+
+\end_body
+\end_document

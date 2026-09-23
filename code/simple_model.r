@@ -7,7 +7,8 @@
 
 rm(list = ls())
 library(here)
-source(here("Code", "utils.r"))
+source(here("Code", "helpers", "setup.r"))
+source(here("Code", "helpers", "simulate.r"))
 
 # simulation parameters
 n_theorist = 200 # number of selected ideas for each method (ap and ph)

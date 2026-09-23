@@ -1,5 +1,6 @@
-Notes/*
+notes/*
 zzz*
+dev/ 
 
 # ignore latex auxiliary files
 *.aux
@@ -14,6 +15,8 @@ zzz*
 *.run.xml
 *.synctex*
 *.lyx~
+*.nav
+*.snm
 
 # Rproj extra stuff
 .Rproj.user
@@ -22,4 +25,10 @@ zzz*
 # ignore Mac 
 *.DS_Store
 # ignore draft submissions
-Drafts/
+drafts/
+
+# built slide deck
+slides/slides.pdf
+
+# worktrees
+.wt/
