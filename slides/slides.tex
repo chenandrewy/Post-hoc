@@ -11,6 +11,9 @@
 \newif\ifanimate
 \animatetrue
 % \animatefalse   % uncomment for handout (no overlays)
+% Command-line overrides from ../build-slides.sh --anim / --handout / --both
+\ifdefined\forceanimate \animatetrue \fi
+\ifdefined\forcehandout \animatefalse \fi
 
 \ifanimate
 \documentclass[xcolor=dvipsnames, onlymath, aspectratio=169]{beamer}
