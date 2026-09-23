@@ -1,0 +1,1964 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\use_default_options true
+\begin_modules
+theorems-ams-bytype
+\end_modules
+\maintain_unincluded_children no
+\language english
+\language_package default
+\inputencoding auto-legacy
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement class
+\float_alignment class
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref true
+\pdf_bookmarks true
+\pdf_bookmarksnumbered false
+\pdf_bookmarksopen false
+\pdf_bookmarksopenlevel 1
+\pdf_breaklinks false
+\pdf_pdfborder false
+\pdf_colorlinks false
+\pdf_backref false
+\pdf_pdfusetitle true
+\papersize default
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\leftmargin 1in
+\topmargin 1in
+\rightmargin 1in
+\bottommargin 1in
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Refining Maher v3
+\end_layout
+
+\begin_layout Date
+Dec 2024
+\end_layout
+
+\begin_layout Standard
+Andrew Chen 2024 12
+\end_layout
+
+\begin_layout Standard
+Version 2 had the problem that it assumed signal identities are unknown,
+ which is confusing.
+\end_layout
+
+\begin_layout Section
+Notation
+\end_layout
+
+\begin_layout Standard
+Tildes indicate r.v.s.
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $S$
+\end_inset
+
+ is a set of signals (e.g.
+ B/M,
+ Asset Growth,
+ ...)
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+A signal 
+\begin_inset Formula $s\in S$
+\end_inset
+
+ has in-sample return 
+\begin_inset Formula $\tilde{r}_{s}$
+\end_inset
+
+,
+ which may be known
+\end_layout
+
+\begin_layout Itemize
+The post-sample return 
+\begin_inset Formula $\tilde{\mu}_{s}$
+\end_inset
+
+ is unknown
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+A method 
+\begin_inset Formula $M\left(q,I\right)$
+\end_inset
+
+ produces a (stochastic) signal 
+\begin_inset Formula $\tilde{s}\in S$
+\end_inset
+
+ by combining
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Theorist with quality 
+\begin_inset Formula $q\in\left\{ g,b\right\} $
+\end_inset
+
+.
+ Often 
+\begin_inset Formula $q$
+\end_inset
+
+ is unknown,
+ in which case we use 
+\begin_inset Formula $\tilde{q}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+Data input 
+\begin_inset Formula $I\in\left\{ D,\emptyset\right\} $
+\end_inset
+
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+\begin_inset Formula $D$
+\end_inset
+
+ always includes the produced-signal's return 
+\begin_inset Formula $r_{M\left(q,D\right)}\in D$
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Assume the data input is known and exogeneous (this is relaxed in KLS's endogeneous research strategy model) 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+We often impose a selection hurdle 
+\begin_inset Formula $\tilde{r}_{s}>h$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This model is difficult to express in standard math notation.
+\end_layout
+
+\begin_layout Standard
+Suppose you know that 
+\begin_inset Formula $q$
+\end_inset
+
+ and 
+\begin_inset Formula $I$
+\end_inset
+
+ have been fed into 
+\begin_inset Formula $M$
+\end_inset
+
+ and produced some signal 
+\begin_inset Formula $\tilde{s}$
+\end_inset
+
+ that satisfies 
+\begin_inset Formula $\tilde{r}_{\tilde{s}}>h$
+\end_inset
+
+.
+ There's not a very nice way to write down the expected post-sample return without getting into integrals.
+ The best I can come up with is an algorithm:
+ 
+\end_layout
+
+\begin_layout Enumerate
+Let 
+\begin_inset Formula $\tilde{s}=M\left(q,I\right)$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+Find 
+\begin_inset Formula $E\left(\tilde{\mu}_{\tilde{s}}|\tilde{r}_{\tilde{s}}>h\right)$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Let's represent this algorithm in shorthand,
+ by writing down known things in the conditioning side:
+\begin_inset Formula 
+\begin{align*}
+E\left(\tilde{\mu}|q,I,\tilde{r}>h\right)
+\end{align*}
+
+\end_inset
+
+So we've made 
+\begin_inset Formula $\tilde{s}=M\left(q,I\right)$
+\end_inset
+
+ implicit throughout this expression.
+\end_layout
+
+\begin_layout Standard
+We're also concerned with the density of 
+\begin_inset Formula $\tilde{r}_{\tilde{s}},$
+\end_inset
+
+ where once again 
+\begin_inset Formula $\tilde{s}$
+\end_inset
+
+ is the output of 
+\begin_inset Formula $M$
+\end_inset
+
+.
+ Once again,
+ this density is best described as an algo:
+\end_layout
+
+\begin_layout Enumerate
+Let 
+\begin_inset Formula $\tilde{s}=M\left(q,I\right)$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+Differentiate 
+\begin_inset Formula $\forall r\in\mathbb{R},\quad\Pr\left(\tilde{r}_{\tilde{s}}\le r\right)$
+\end_inset
+
+ to find the density 
+\end_layout
+
+\begin_layout Standard
+Let's use the shorthand for this algorithm:
+ 
+\begin_inset Formula 
+\begin{align*}
+f\left(r\mid q,I\right)
+\end{align*}
+
+\end_inset
+
+And one can similarly define 
+\begin_inset Formula $P\left(\tilde{q}=g|\emptyset,\tilde{r}>h\right),E\left(\tilde{\mu}|\emptyset,\tilde{r}>h\right),$
+\end_inset
+
+ and so on similarly.
+ 
+\end_layout
+
+\begin_layout Standard
+Specifying the rest of the model amounts to placing restrictions when conditioning on 
+\begin_inset Formula $q$
+\end_inset
+
+ and 
+\begin_inset Formula $I$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Section
+General Assumptions and Intuition
+\end_layout
+
+\begin_layout Standard
+Let's first try to lay out some general assumptions and get a feel for how these settings work.
+\end_layout
+
+\begin_layout Subsection
+Theory-First Assumptions
+\end_layout
+
+\begin_layout Standard
+Theory-First means 
+\begin_inset Formula $I=\emptyset$
+\end_inset
+
+,
+ so we'll condition on 
+\begin_inset Formula $\emptyset$
+\end_inset
+
+.
+ It's natural to think good theorists produce higher returns,
+ holding fixed the observables 
+\begin_inset Formula 
+\begin{align}
+E\left(\tilde{\mu}|g,\emptyset,\tilde{r}\right) & >E\left(\tilde{\mu}|b,\emptyset,\tilde{r}\right)\label{eq:tf mu}
+\end{align}
+
+\end_inset
+
+It's also natural to think that good theorists are more likely to produce high in-sample returns 
+\begin_inset Formula 
+\begin{align}
+f\left(r|g,\emptyset,r>h\right) & >f\left(r|b,\emptyset,r>h\right)\label{eq:tf r}
+\end{align}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+These assumptions are isomorphic to the Cochrane's Hope assumptions in CLZ,
+ with good theorists being peer-review.
+ As a result,
+ we have this analogous lemma
+\end_layout
+
+\begin_layout Lemma
+\begin_inset CommandInset label
+LatexCommand label
+name "lem-1"
+
+\end_inset
+
+Under theory-first,
+ good theorists generate higher post-sample returns 
+\begin_inset Formula 
+\begin{align*}
+E\left(\tilde{\mu}|g,\emptyset,\tilde{r}>h\right) & >E\left(\tilde{\mu}|b,\emptyset,\tilde{r}>h\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This is kind of trivial.
+ You just need to multiply Equations 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:tf mu"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:tf r"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ and integrate.
+\end_layout
+
+\begin_layout Standard
+Lemma 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "lem-1"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ is an alternative way to think about the CLZ result.
+ The data-mined signals are a model of bad theorists—
+theorists who write random text would generate such signals.
+ Ideally,
+ the peer-reviewed signals come from good theorists.
+ The result of Lemma 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "lem-1"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ fails to hold,
+ so we lack the kind of good theorists defined in Equations 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:tf mu"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ and 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:tf r"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+.
+ But this is just a more colorful (and offensive) way to state what we have in the paper.
+\end_layout
+
+\begin_layout Subsection
+Data-First Assumptions
+\end_layout
+
+\begin_layout Standard
+Now let's try to think about 
+\begin_inset Formula $I=D$
+\end_inset
+
+,
+ where 
+\begin_inset Formula $\tilde{r}_{M\left(q,D\right)}\in D.$
+\end_inset
+
+ This setting is unnatural to imagine,
+ despite it being quite realistic!
+ 
+\end_layout
+
+\begin_layout Standard
+But it's easy to imagine that 
+\begin_inset Formula $I=D$
+\end_inset
+
+ means it's easier for researchers to generate large in-sample returns:
+ 
+\begin_inset Formula 
+\begin{align}
+P\left(\tilde{r}>h|q,D\right)-P\left(\tilde{r}>h|q,\emptyset\right) & >0.\label{eq:df-learn-r0}
+\end{align}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-learn-r"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ says researchers learn about in-sample returns from data.
+ But researchers should also be able to (weakly) learn about post-sample returns:
+ 
+\begin_inset Formula 
+\begin{align}
+E\left(\tilde{\mu}|q,D,\tilde{r}\right)-E\left(\tilde{\mu}|q,\emptyset,\tilde{r}\right) & \ge0.\label{eq:df-learn-mu}
+\end{align}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+By putting additional restrictions on these two types of learning,
+ we can get some intuition on how these two settings affect research.
+\end_layout
+
+\begin_layout Subsubsection
+An Irrelevance Result
+\end_layout
+
+\begin_layout Standard
+Assumptions 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-learn-r0"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ and 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-learn-mu"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ hold fixed the theorist quality.
+ So they say little about how good and bad theorists compare.
+ It could be the net effect of learning is 
+\begin_inset Quotes eld
+\end_inset
+
+neutral
+\begin_inset Quotes erd
+\end_inset
+
+ with respect to theorist quality,
+ and so Lemma 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "lem-1"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ continues to hold:
+\end_layout
+
+\begin_layout Lemma
+\begin_inset CommandInset label
+LatexCommand label
+name "lem-3"
+
+\end_inset
+
+If data-first research satisfies
+\begin_inset Formula 
+\begin{align}
+E\left(\tilde{\mu}|g,D,\tilde{r}\right) & >E\left(\tilde{\mu}|b,D,\tilde{r}\right)\label{eq:df-mu-rank}
+\end{align}
+
+\end_inset
+
+
+\begin_inset Formula 
+\begin{align}
+f\left(r|g,D,r>h\right) & >f\left(r|b,D,r>h\right)\label{eq:df-r-rank}
+\end{align}
+
+\end_inset
+
+Then good theorists generate higher post-sample returns under data-first
+\begin_inset Formula 
+\begin{align*}
+E\left(\tilde{\mu}|g,D,\tilde{r}>h\right) & >E\left(\tilde{\mu}|b,D,\tilde{r}>h\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Like Lemma 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "lem-1"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+,
+ this Lemma is analogous to Cochrane's Hope.
+ Data mining is basically a special case of bad theory.
+ When I present CLZ,
+ I often say that it doesn't matter if the signal is found in peer review before or after observing the in-sample return.
+ Lemmas 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "lem-1"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ and 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "lem-3"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ formalize this.
+\end_layout
+
+\begin_layout Standard
+However,
+ one could imagine that 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-r-rank"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ fails.
+ For example,
+ one could imagine that given access to the data means good and bad theorists are equally likely to produce 
+\begin_inset Formula $\tilde{r}_{\tilde{s}}=r$
+\end_inset
+
+.
+ Something like this seems to be happening in Maher 1990,
+ Eq (15).
+ 
+\end_layout
+
+\begin_layout Standard
+In my view,
+ it's more reasonable to think that good theorists always have an edge over bad ones,
+ even when given researchers have access to the data.
+ Thus,
+ 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-r-rank"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ should hold in real life.
+\end_layout
+
+\begin_layout Section
+How Theory-First Can Help or Hurt
+\end_layout
+
+\begin_layout Standard
+If we make more assumptions,
+ we can get more interesting results.
+ 
+\end_layout
+
+\begin_layout Subsection
+How Theory-First Improves Research (Maher,
+ KLS)
+\end_layout
+
+\begin_layout Standard
+The statistical hurdle creates a selection effect that helps screen out bad theories.
+ We often think about this selection effect as a bad thing (publication bias).
+ Nevertheless,
+ there was some wisdom behind Fisher's idea,
+ that statistical hurdles help identify true effects.
+\end_layout
+
+\begin_layout Standard
+As pointed out by Maher and KLS,
+ this selection effect may be stronger under theory-first research:
+\end_layout
+
+\begin_layout Proposition
+\begin_inset CommandInset label
+LatexCommand label
+name "prop-1"
+
+\end_inset
+
+If learning from the data satisfies
+\begin_inset Formula 
+\begin{align}
+\frac{P\left(\tilde{r}>h|g,\emptyset\right)}{P\left(\tilde{r}>h|b,\emptyset\right)} & >\frac{P\left(\tilde{r}>h|g,D\right)}{P\left(\tilde{r}>h|b,D\right)}\label{eq:df-pred-cond}
+\end{align}
+
+\end_inset
+
+then theory-first research is more likely to result in signals by good theorists:
+\begin_inset Formula 
+\begin{align}
+P\left(g|\emptyset,\tilde{r}>h\right) & >P\left(g|D,\tilde{r}>h\right).\label{eq:df-predictivism}
+\end{align}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Proof
+Apply Bayes rule to 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-predictivism"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ 
+\begin_inset Formula 
+\begin{align}
+\frac{P\left(\tilde{r}>h|g,\emptyset\right)P\left(g\right)}{P\left(\tilde{r}>h|g,\emptyset\right)P\left(g\right)+P\left(\tilde{r}>h|b,\emptyset\right)P\left(b\right)} & >\frac{P\left(\tilde{r}>h|g,D\right)P\left(g\right)}{P\left(\tilde{r}>h|g,D\right)P\left(g\right)+P\left(\tilde{r}>h|b,D\right)P\left(b\right)}\label{eq:df-pred-p1}
+\end{align}
+
+\end_inset
+
+Define the 
+\begin_inset Quotes eld
+\end_inset
+
+good-bad ratios
+\begin_inset Quotes erd
+\end_inset
+
+:
+\begin_inset Formula 
+\begin{align*}
+\pi & \equiv\frac{P\left(g\right)}{P\left(b\right)},L_{p}\equiv\frac{P\left(\tilde{r}>h|g,\emptyset\right)}{P\left(\tilde{r}>h|b,\emptyset\right)},L_{a}\equiv\frac{P\left(\tilde{r}>h|g,D\right)}{P\left(\tilde{r}>h|b,D\right)}
+\end{align*}
+
+\end_inset
+
+And simplify
+\begin_inset Formula 
+\begin{align*}
+\frac{L_{p}\pi}{L_{p}\pi+1} & >\frac{L_{a}\pi}{L_{a}\pi+1}\\
+\Leftrightarrow\left(L_{a}\pi+1\right)L_{p}\pi & >\left(L_{p}\pi+1\right)L_{a}\pi\\
+\Leftrightarrow L_{a}L_{p}\pi^{2}+L_{p}\pi & >L_{p}L_{a}\pi^{2}+L_{a}\pi\\
+\Leftrightarrow L_{p} & >L_{a}
+\end{align*}
+
+\end_inset
+
+
+\begin_inset Formula $L_{p}>L_{a}$
+\end_inset
+
+ is equivalent to 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-pred-cond"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+,
+ completing the proof.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Maher and KLS go further.
+ They say that not only does theory-first lead to more good theorists' work being selected,
+ but that it leads to theories that are more likely to be true.
+ The analogue here would be that theory-first implies higher post-sample returns.
+ But we'll see that additional assumptions,
+ which are not quite reasonable,
+ are required.
+ Howson and Franklin 1991 provide a similar critique of Maher (see notes below).
+\end_layout
+
+\begin_layout Standard
+Barnes 1996 revisits Maher (1988,
+ 1990,
+ 1993) and does 
+\emph on
+not
+\emph default
+ go further.
+ His Equation (4) basically plugs some numbers into the LHS of 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-pred-p1"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+,
+ using Maher's 99 coin flip example and the extreme 
+\begin_inset Quotes eld
+\end_inset
+
+completely reliable
+\begin_inset Quotes erd
+\end_inset
+
+ vs 
+\begin_inset Quotes eld
+\end_inset
+
+random
+\begin_inset Quotes erd
+\end_inset
+
+ method setting.
+ The equation amounts to assuming 
+\begin_inset Formula $P\left(\tilde{r}>h|b,\emptyset\right)=(1/2)^{99}\approx0$
+\end_inset
+
+,
+ and so our condition 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-pred-cond"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ holds.
+ Barnes is about thinking more deeply about the different terms in this Bayes rule expression.
+\end_layout
+
+\begin_layout Standard
+Without going further,
+ one cannot derive observable predictions.
+ The quality of the theorist is latent,
+ so the kind of predictivism in Prop 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "prop-1"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ is not empirically relevant.
+ As a result,
+ I don't think we can use this prop in CLZ.
+ 
+\end_layout
+
+\begin_layout Standard
+Nevertheless,
+ Prop 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "prop-1"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ does provide value in illustrating one of the two forces that drive observable predictions.
+\end_layout
+
+\begin_layout Subsection
+How Data-First Improves Research
+\end_layout
+
+\begin_layout Standard
+Researchers learn from the data,
+ as formalized in assumptions 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-learn-r0"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ and 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-learn-mu"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+.
+ If we have a strict form of 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-learn-r0"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+,
+ then data-first has a clear benefit:
+\end_layout
+
+\begin_layout Proposition
+\begin_inset CommandInset label
+LatexCommand label
+name "prop-2"
+
+\end_inset
+
+ If 
+\begin_inset Formula $E\left(\tilde{\mu}|q,\emptyset,\tilde{r}\right)>0$
+\end_inset
+
+ and learning about returns weakly increases the density of in-sample returns everywhere for 
+\begin_inset Formula $r>h$
+\end_inset
+
+:
+\begin_inset Formula 
+\begin{align}
+f\left(r|q,D,r>h\right)-f\left(r|q,\emptyset,r>h\right)\ge0.\label{eq:df-learn-r}
+\end{align}
+
+\end_inset
+
+Then data-first weakly improves post-sample returns holding fixed quality:
+\begin_inset Formula 
+\begin{align*}
+E\left(\tilde{\mu}|q,D,\tilde{r}>h\right) & \ge E\left(\tilde{\mu}|q,\emptyset,\tilde{r}>h\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The proof is kinda trivial.
+ Like Lemma 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "lem-1"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+,
+ you just multiply Equations 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-learn-mu"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ and 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-learn-r"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ and integrate.
+\end_layout
+
+\begin_layout Standard
+Though the proof is trivial,
+ this kind of data-based improvement is ruled out in both Maher 1988 and KLS.
+ In essence,
+ they both enforce equality in Equation 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-learn-mu"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ (see note below).
+ 
+\end_layout
+
+\begin_layout Standard
+Planck's law of radiation is an example of data-first research.
+ Based on data from black-body radiation experiments,
+ Plank learned how to fit his model (like 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-learn-r0"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+) and how to predict the future (like 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-learn-mu"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+).
+ 
+\end_layout
+
+\begin_layout Standard
+When presenting CLZ,
+ people frequently suggest that the data-mined strategies are a simulation of data-first research.
+ But I'm not fond of this interpretation.
+ It would be absurd to say our data-mined strategies are anything like Planck's law.
+ The data-mined strategies are more like bad theories.
+ Like data mining,
+ these bad theories are completely useless noise,
+ that produce useful trading strategies only because of the statistical hurdle.
+\end_layout
+
+\begin_layout Standard
+Similarly,
+ it is tempting to say that data-first research is at odds with the scientific method,
+ following Popper.
+ But I think this is a misreading of Popper.
+ Popper does not say the researchers should ignore data when making theories.
+ Thus,
+ 
+\begin_inset Formula $I=D$
+\end_inset
+
+ may be optimal,
+ as hinted by Prop 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "prop-2"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+.
+ Instead,
+ he says that theories should be used to make predictions.
+ Thus,
+ examining 
+\begin_inset Formula $\tilde{\mu}_{M\left(\tilde{q},D\right)}$
+\end_inset
+
+ is critical,
+ as is done in Prop 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "prop-2"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+Popper does say that the worst theories are those that make no predictions.
+ This is captured in the model by 
+\begin_inset Formula $b$
+\end_inset
+
+ quality theorists,
+ who in the extreme case produce research with no value beyond the statistical hurdle (as in the CLZ data mining exercise).
+\end_layout
+
+\begin_layout Standard
+[tbc Discuss whether Mendeleev,
+ as emphasized by Maher,
+ is really theory first.]
+\end_layout
+
+\begin_layout Section
+The Net Benefit of Theory-First Research
+\end_layout
+
+\begin_layout Standard
+We can summarize everything by defining the net benefit of theory-first research 
+\begin_inset Formula 
+\begin{align*}
+NB & \equiv E\left(\tilde{\mu}|\emptyset,\tilde{r}>h\right)-E\left(\tilde{\mu}|D,\tilde{r}>h\right).
+\end{align*}
+
+\end_inset
+
+
+\begin_inset Formula $NB$
+\end_inset
+
+ can be decomposed as follows:
+ 
+\begin_inset Formula 
+\begin{align*}
+NB & =\left[\text{Selection Effect}\right]-\left[\text{Learning Effect}\right]
+\end{align*}
+
+\end_inset
+
+where 
+\begin_inset Formula 
+\begin{align*}
+\left[\text{Selection Effect}\right] & =\left[P\left(g|\emptyset,\tilde{r}>h\right)-P\left(g|D,\tilde{r}>h\right)\right]\left[E\left(\tilde{\mu}|g,\emptyset,\tilde{r}>h\right)-E\left(\tilde{\mu}|b,\emptyset,\tilde{r}>h\right)\right]\\
+\left[\text{Learning Effect}\right] & =\sum_{q\in\left\{ g,b\right\} }P\left(q|D,\tilde{r}>h\right)\left[E\left(\tilde{\mu}|q,D,\tilde{r}>h\right)-E\left(\tilde{\mu}|q,\emptyset,\tilde{r}>h\right)\right].
+\end{align*}
+
+\end_inset
+
+[The algebra is at the end]
+\end_layout
+
+\begin_layout Standard
+These effects are typically offsetting:
+\end_layout
+
+\begin_layout Enumerate
+Under Prop 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "prop-1"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+'s conditions,
+ the Selection Effect is positive
+\end_layout
+
+\begin_layout Enumerate
+Under Prop 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "prop-2"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+'s conditions,
+ the Learning Effect is positive
+\end_layout
+
+\begin_layout Standard
+There is,
+ unfortunately,
+ no real way to bound either effect,
+ at least not without more details on the setting.
+ The selection effect may be huge,
+ as there's no telling how many good theorists there are,
+ nor how large their post-sample returns are.
+ Similarly,
+ there's no telling how much researc
+\end_layout
+
+\begin_layout Subsection
+Intuition about different settings
+\end_layout
+
+\begin_layout Subsubsection
+Noisy Data
+\end_layout
+
+\begin_layout Standard
+If the 
+\begin_inset Formula $r$
+\end_inset
+
+ is a very noisy signal of 
+\begin_inset Formula $\mu$
+\end_inset
+
+,
+ then learning about quality dominates.
+ For example,
+ if 
+\begin_inset Formula $r$
+\end_inset
+
+ is one month of CRSP-Compustat data,
+ then there's little learning about 
+\begin_inset Formula $\mu$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+But could if 
+\begin_inset Formula $r$
+\end_inset
+
+ is so noisy,
+ you also can't learn much about quality.
+ A high 
+\begin_inset Formula $r$
+\end_inset
+
+ is likely to mean the researcher is just lucky,
+ not that he's skilled.
+\end_layout
+
+\begin_layout Subsubsection
+Homogeneous Theories
+\end_layout
+
+\begin_layout Standard
+If the heterogeneity in theories is small,
+ and researchers can learn from the data,
+ then accommodation is actually better!
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+This seems to be the setting we have in asset pricing.
+ 
+\series default
+The theories all suck,
+ according to the CLZ estimates.
+ At the same time,
+ data mining shows we can learn a 
+\emph on
+lot 
+\emph default
+from the data.
+ This is intuitive,
+ a person off the street would not be that bad of a stock market predictor compared to our best asset pricing researchers.
+ But I would much rather have a trained nuclear physicist to predict quantum effects.
+\end_layout
+
+\begin_layout Standard
+This setting is hard to establish.
+ But if theories are truly homogeneous,
+ we have some wild implications:
+\end_layout
+
+\begin_layout Itemize
+If a researcher presents a theory that is consistent with data,
+ one should be 
+\emph on
+less
+\emph default
+ confident in him if he didn't take advantage of the data in his theory construction!
+\end_layout
+
+\begin_layout Itemize
+The papers we publish in journals should be the ones that accommodate.
+ The papers that are formed without looking at the data are less informed.
+\end_layout
+
+\begin_layout Itemize
+Pre analysis plans are pointless.
+ If all theories are bad,
+ you won't learn anything from the quality of the theory from the analysis.
+ You might as well fully explore the data.
+\end_layout
+
+\begin_layout Itemize
+Dynamically,
+ we eventually hope to have some good theories.
+ So the conclusion that accommodation is always better is not warranted.
+ It's hopefully a temporary measure.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+If we fully explore the data (more accommodation),
+ we can hopefully get to have some good theories sooner.
+\end_layout
+
+\end_deeper
+\begin_layout Section
+Other Reasons for Theory-First [tbc]
+\end_layout
+
+\begin_layout Enumerate
+KLS:
+ endogenous choice of 
+\begin_inset Formula $D$
+\end_inset
+
+ vs 
+\begin_inset Formula $\emptyset$
+\end_inset
+
+:
+ good researchers are more likely to choose 
+\begin_inset Formula $\emptyset$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Enumerate
+Democratizing research
+\end_layout
+
+\begin_layout Section
+Notes
+\end_layout
+
+\begin_layout Enumerate
+On Prop 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "prop-1"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+Maher's 1988 proof has an un-numbered equation (a few lines after Eq (15)) that is analogous to Eq 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-pred-cond"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+.
+ Thus his model provides sufficient conditions for 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-pred-cond"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+—
+though his model is both complicated (many more assumptions) and at the same time restrictive.
+ The methods are either 
+\begin_inset Quotes eld
+\end_inset
+
+completely reliable
+\begin_inset Quotes erd
+\end_inset
+
+ or 
+\begin_inset Quotes eld
+\end_inset
+
+random
+\begin_inset Quotes erd
+\end_inset
+
+ and there are critical independence assumptions about 
+\begin_inset Formula $I$
+\end_inset
+
+.
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+In my view,
+ jumping to assuming 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-pred-cond"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ is more intuitive.
+\end_layout
+
+\begin_layout Enumerate
+Maher's key asumption seems to be (6) 
+\begin_inset Formula 
+\begin{align*}
+P\left(R|E\bar{O}\right) & =P\left(R|EO\right)
+\end{align*}
+
+\end_inset
+
+Maher describes this as something we expect in 
+\begin_inset Quotes eld
+\end_inset
+
+normal scientific circumstances.
+\begin_inset Quotes erd
+\end_inset
+
+ It basically says knowledge that 
+\begin_inset Formula $E$
+\end_inset
+
+ was used does not change the probability that the method is reliable.
+ It seems from his discussion that he thinks of reliability as an intrinsic property of the method,
+ and not something that can improve with more data.
+ He also describes violation of this condition as happening in 
+\begin_inset Quotes eld
+\end_inset
+
+pathological
+\begin_inset Quotes erd
+\end_inset
+
+ settings.
+ 
+\end_layout
+
+\begin_layout Enumerate
+Howson and Franklin 1991 criticize (6) 
+\begin_inset Quotes eld
+\end_inset
+
+But (m6) is more than just questionable:
+ it seems to us simply wrong....
+ ...there is every reason to think that the subject who has looked at the data—
+especially data like that—
+is going to propose reliable hypotheses—
+or at any rate,
+ more reliable hypotheses than someone who has not looked at the data.
+ However,
+ if (m6) is weakened to the more plausible 
+\begin_inset Formula $P\left(R|E.\bar{O}\right)\le P\left(R|E.O\right)$
+\end_inset
+
+then the derivation of (m13) no longer goes through.
+\begin_inset Quotes erd
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+Maher (1993) responds in Sectoin 5 
+\begin_inset Quotes eld
+\end_inset
+
+The term 
+\begin_inset Quotes eld
+\end_inset
+
+reliable hypotheses
+\begin_inset Quotes erd
+\end_inset
+
+ is a category mistake;
+ hypotheses are true or false,
+ not reliable or unreliable.
+ It is methods of proposing hypotheses that are reliable or reliable.
+ I will show that their confusion on this point is what causes Howson and Franklin to think [this key equation] is false.
+\begin_inset Quotes erd
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+Maher 1990 relaxes the 
+\begin_inset Quotes eld
+\end_inset
+
+completely reliable
+\begin_inset Quotes erd
+\end_inset
+
+ vs 
+\begin_inset Quotes eld
+\end_inset
+
+random
+\begin_inset Quotes erd
+\end_inset
+
+ assumption.
+ But some independence w.r.t.
+ 
+\begin_inset Formula $I$
+\end_inset
+
+ assumptions remain,
+ and you can see the importance of Bayesian updating if you squint at Equation (15).
+ This equation says,
+ in a sense,
+ there's no Bayesian updating in a data-first setting,
+ which is like assuming 
+\begin_inset Formula $\frac{P\left(\tilde{r}>h|g,D\right)}{P\left(\tilde{r}>h|b,D\right)}=1$
+\end_inset
+
+.
+ Then a condition like 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-pred-cond"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ follows from how Maher transforms the model.
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+A key assumption seems (10),
+ which Maher describes as a 
+\begin_inset Quotes eld
+\end_inset
+
+fair coin
+\begin_inset Quotes erd
+\end_inset
+
+ assumption,
+ and I believe is related to the critiques in Howson and Franklin 1991.
+ This equation implies 
+\begin_inset Formula 
+\begin{align*}
+dF\left(r|M_{E,E'}.\bar{O}\right) & =dF\left(r|M_{E,E'}.E.O\right)
+\end{align*}
+
+\end_inset
+
+where
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $dF\left(r|X\right)$
+\end_inset
+
+ is the pdf of reliability 
+\begin_inset Formula $R$
+\end_inset
+
+ conditional on 
+\begin_inset Formula $X$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $R=$
+\end_inset
+
+ probability 
+\begin_inset Formula $M$
+\end_inset
+
+ makes a correct prediction about either coin toss
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $M_{E,E'}.\bar{O}$
+\end_inset
+
+ says method 
+\begin_inset Formula $M$
+\end_inset
+
+ entails 
+\begin_inset Formula $E,E'$
+\end_inset
+
+ without using 
+\begin_inset Formula $E$
+\end_inset
+
+ as an input
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $M_{E,E'}.E.O$
+\end_inset
+
+ says method 
+\begin_inset Formula $M$
+\end_inset
+
+ entails 
+\begin_inset Formula $E,E'$
+\end_inset
+
+ with using 
+\begin_inset Formula $E$
+\end_inset
+
+ as an input
+\end_layout
+
+\begin_layout Standard
+Maher motivates this by saying 
+\begin_inset Formula $E,E'$
+\end_inset
+
+ are outcomes of fair coin tosses.
+ But if one can learn from the first coin toss,
+ we would have 
+\begin_inset Formula 
+\begin{align*}
+dF\left(r|M_{E,E'}.E.O\right) & >dF\left(r|M_{E,E'}.\bar{O}\right).
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+KLS Equations 2.1 and 2.2 imply that good theorists are more likely to have their results confirmed under theory-first.
+ This is analogous to 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-pred-cond"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+On Prop 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "prop-2"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+Maher 1988 rules out the strict inquality in 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-learn-mu"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+.
+ As pointed out by Howson and Franklin 1991,
+ his Eq (6) 
+\begin_inset Quotes eld
+\end_inset
+
+asserts that the probability of an arbitrary hypothesis-generating procedure being reliable,
+ given observational data,
+ is independent of whether the data are input to the procedure.
+\begin_inset Quotes erd
+\end_inset
+
+ Maher 1993 calls this a 
+\begin_inset Quotes eld
+\end_inset
+
+category error,
+\begin_inset Quotes erd
+\end_inset
+
+ saying 
+\begin_inset Quotes eld
+\end_inset
+
+hypotheses are true or false,
+ not reliable or unreliable.
+ It is methods of proposing hypotheses that are reliable or unreliable.
+\begin_inset Quotes erd
+\end_inset
+
+ But one can of course easily imagine a type of reliability applying to hypotheses,
+ which is what we do,
+ in effect,
+ in Equation 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-learn-mu"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Enumerate
+The intuition for this prop can also be seen in Maher's coin flip example,
+ if it is tweaked.
+ What if the coin flip sequence was 
+\begin_inset Formula $H,T,H,T,H,T,H,T,....,T$
+\end_inset
+
+?
+ Then it is clear that the researcher can make a better prediction having seen this data.
+ Maher seems to try to rule this out by refering to the coin flip as 
+\begin_inset Quotes eld
+\end_inset
+
+fair.
+\begin_inset Quotes erd
+\end_inset
+
+ But why is a fair coin flip a good model of research?
+\end_layout
+
+\begin_layout Enumerate
+KLS has a very simple model,
+ with three sets of theories:
+ A (true),
+ B (false and consistent with data),
+ and C (false and inconsistent with data).
+ To them,
+ data-first simply means eliminating type C from the potential theories,
+ and drawing randomly from the set 
+\begin_inset Formula $A\cup B$
+\end_inset
+
+.
+ This rules out the possibility that the sets of theories can change if data is used as in input into generating theories,
+ as is assumed in 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-learn-r0"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ and 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:df-learn-mu"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+,
+ and thus excludes the learning channel.
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+On the Net Benefit Algebra:
+ simplify probs
+\begin_inset Formula 
+\begin{align*}
+NB & =\mu_{g,\emptyset}P_{g,\emptyset}+\mu_{b,\emptyset}P_{b,\emptyset}-\mu_{g,D}P_{g,D}-\mu_{b,D}P_{b,D}\\
+ & =\mu_{g,\emptyset}P_{g,\emptyset}+\mu_{b,\emptyset}\left(1-P_{g,\emptyset}\right)-\mu_{g,D}P_{g,D}-\mu_{b,D}\left(1-P_{g,D}\right)\\
+ & =\mu_{b,\emptyset}+P_{g,\emptyset}\left(\mu_{g,\emptyset}-\mu_{b,\emptyset}\right)-\mu_{b,D}-P_{g,D}\left(\mu_{g,D}-\mu_{b,D}\right)\\
+ & =-\left(\mu_{b,D}-\mu_{b,\emptyset}\right)+P_{g,\emptyset}\left(\mu_{g,\emptyset}-\mu_{b,\emptyset}\right)-P_{g,D}\left(\mu_{g,D}-\mu_{b,D}\right)
+\end{align*}
+
+\end_inset
+
+Define selection effect
+\begin_inset Formula 
+\begin{align*}
+P_{g,\emptyset} & =P_{g,D}+\Delta_{P}
+\end{align*}
+
+\end_inset
+
+and plug in 
+\begin_inset Formula 
+\begin{align*}
+NB & =-\left(\mu_{b,D}-\mu_{b,\emptyset}\right)+\left(P_{g,D}+\Delta_{P}\right)\left(\mu_{g,\emptyset}-\mu_{b,\emptyset}\right)-P_{g,D}\left(\mu_{g,D}-\mu_{b,D}\right)\\
+ & =-\left(\mu_{b,D}-\mu_{b,\emptyset}\right)+P_{g,D}\left(\mu_{g,\emptyset}-\mu_{b,\emptyset}\right)+\Delta_{P}\left(\mu_{g,\emptyset}-\mu_{b,\emptyset}\right)-P_{g,D}\left(\mu_{g,D}-\mu_{b,D}\right)\\
+ & =-\left(\mu_{b,D}-\mu_{b,\emptyset}\right)+P_{g,D}\left[\left(\mu_{g,\emptyset}-\mu_{g,D}\right)+\left(\mu_{b,D}-\mu_{b,\emptyset}\right)\right]+\Delta_{P}\left(\mu_{g,\emptyset}-\mu_{b,\emptyset}\right)\\
+ & =-\left(\mu_{b,D}-\mu_{b,\emptyset}\right)-P_{g,D}\left[\left(\mu_{g,D}-\mu_{g,\emptyset}\right)+\left(\mu_{b,\emptyset}-\mu_{b,D}\right)\right]+\Delta_{P}\left(\mu_{g,\emptyset}-\mu_{b,\emptyset}\right)\\
+ & =-\left(1-P_{g,D}\right)\left(\mu_{b,D}-\mu_{b,\emptyset}\right)-P_{g,D}\left(\mu_{g,D}-\mu_{g,\emptyset}\right)+\Delta_{P}\left(\mu_{g,\emptyset}-\mu_{b,\emptyset}\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_body
+\end_document

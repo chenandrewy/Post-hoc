@@ -1,0 +1,373 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\use_default_options true
+\begin_modules
+theorems-ams-bytype
+\end_modules
+\maintain_unincluded_children no
+\language english
+\language_package default
+\inputencoding auto-legacy
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement class
+\float_alignment class
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref true
+\pdf_bookmarks true
+\pdf_bookmarksnumbered false
+\pdf_bookmarksopen false
+\pdf_bookmarksopenlevel 1
+\pdf_breaklinks false
+\pdf_pdfborder false
+\pdf_colorlinks false
+\pdf_backref false
+\pdf_pdfusetitle true
+\papersize default
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\leftmargin 1in
+\topmargin 1in
+\rightmargin 1in
+\bottommargin 1in
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Section
+2025 04 08 revisiting for cleaner notatino
+\end_layout
+
+\begin_layout Standard
+realized I forgot a conditioning thing on the P's
+\end_layout
+
+\begin_layout Standard
+Once again proving 
+\begin_inset Formula 
+\begin{align*}
+E\left(\mu_{i^{\ast}}|\mathcal{\mathcal{D}},\hat{\mu}_{i^{\ast}}>h\right) & >E\left(\mu_{i^{\ast}}|\mathcal{O},\hat{\mu}_{i^{\ast}}>h\right)
+\end{align*}
+
+\end_inset
+
+again.
+ Because I lose track of the notation and the notes get confusing.
+\end_layout
+
+\begin_layout Standard
+Net Effect Elegant Form has the closest notes to this one.
+ This combines those notes with the current paper draft.
+\end_layout
+
+\begin_layout Subsection
+Notation
+\end_layout
+
+\begin_layout Itemize
+Data input 
+\begin_inset Formula $I\in\left\{ D,O\right\} $
+\end_inset
+
+ is known
+\end_layout
+
+\begin_layout Itemize
+Theory type 
+\begin_inset Formula $T\in\left\{ G,B\right\} $
+\end_inset
+
+ is unknown
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $\mu$
+\end_inset
+
+ depends on 
+\begin_inset Formula $I$
+\end_inset
+
+ and 
+\begin_inset Formula $T$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Goal is to show sufficient conditions for
+\begin_inset Formula 
+\begin{align*}
+E\left(\mu|D\right)> & E\left(\mu|O\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+We can implicitly assume 
+\begin_inset Formula $E$
+\end_inset
+
+ and 
+\begin_inset Formula $P$
+\end_inset
+
+ condition on 
+\begin_inset Formula $\mu>h$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+I previously forgot 
+\begin_inset Formula $P$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Proof
+\end_layout
+
+\begin_layout Standard
+Define the notation,
+ for 
+\begin_inset Formula $I\in\left\{ O,D\right\} $
+\end_inset
+
+ and 
+\begin_inset Formula $I'\in\left\{ O,D\right\} $
+\end_inset
+
+
+\begin_inset Formula 
+\begin{align*}
+E\left\{ E\left(\mu|T,I\right)|I'\right\}  & \equiv P\left(G|I'\right)E\left(\mu|G,I\right)+P\left(B|I'\right)E\left(\mu|B,I\right)
+\end{align*}
+
+\end_inset
+
+Then we can rewrite the RHS of the goal 
+\begin_inset Formula 
+\begin{align*}
+E\left(\mu|O\right) & =E\left\{ E\left(\mu|T,O\right)|O\right\} -E\left\{ E\left(\mu|T,O\right)|D\right\} +E\left\{ E\left(\mu|T,O\right)|D\right\} 
+\end{align*}
+
+\end_inset
+
+where the first term is iterated expectations and the last two terms sum to zero.
+\end_layout
+
+\begin_layout Standard
+Then we can write the difference 
+\begin_inset Formula 
+\begin{align*}
+E\left(\mu|O\right)-E\left(\mu|D\right) & =E\left\{ E\left(\mu|T,O\right)|O\right\} -E\left\{ E\left(\mu|T,O\right)|D\right\} \\
+ & \quad-\left\{ E\left(\mu|D\right)-E\left\{ E\left(\mu|T,O\right)|D\right\} \right\} 
+\end{align*}
+
+\end_inset
+
+and using the weird notation,
+ rewrite 
+\begin_inset Formula $E\left(\mu|D\right)$
+\end_inset
+
+
+\begin_inset Formula 
+\begin{align}
+E\left(\mu|O\right)-E\left(\mu|D\right) & =E\left\{ E\left(\mu|T,O\right)|O\right\} -E\left\{ E\left(\mu|T,O\right)|D\right\} \nonumber \\
+ & \quad-\left\{ E\left[E\left(\mu|T,D\right)|D\right]-E\left\{ E\left(\mu|T,O\right)|D\right\} \right\} \label{eq:key}
+\end{align}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The second line of the RHS of 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:key"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ is Statistical Learning.
+ It measures how much improvement in 
+\begin_inset Formula $\mu$
+\end_inset
+
+ we get from using data vs not.
+ 
+\end_layout
+
+\begin_layout Standard
+The first line of the RHS of 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:key"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ is Darwinian learning.
+ To see this,
+ rewrite the funny notation 
+\begin_inset Formula 
+\begin{align*}
+E\left\{ E\left(\mu|T,I\right)|I'\right\}  & =P\left(G|I'\right)E\left(\mu|G,I\right)+\left[1-P\left(G|I'\right)\right]E\left(\mu|B,I\right)\\
+ & =E\left(\mu|B,I\right)+P\left(G|I'\right)\left[E\left(\mu|G,I\right)-E\left(\mu|B,I\right)\right]
+\end{align*}
+
+\end_inset
+
+and plug this into the first line of the RHS of 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:key"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ 
+\begin_inset Formula 
+\begin{align*}
+E\left\{ E\left(\mu|T,O\right)|O\right\} -E\left\{ E\left(\mu|T,O\right)|D\right\}  & =E\left(\mu|B,O\right)+P\left(G|O\right)\left[E\left(\mu|G,O\right)-E\left(\mu|B,O\right)\right]\\
+ & \quad-E\left(\mu|B,O\right)+P\left(G|D\right)\left[E\left(\mu|G,O\right)-E\left(\mu|B,O\right)\right]\\
+ & =\left[P\left(G|O\right)-P\left(G|D\right)\right]\left[E\left(\mu|G,O\right)-E\left(\mu|B,O\right)\right]
+\end{align*}
+
+\end_inset
+
+Then we're done!
+ So the goal is true,
+ iff,
+ Statistical Learning > Darwinian Learning
+\end_layout
+
+\begin_layout Section
+Alternative Forms
+\end_layout
+
+\begin_layout Standard
+The notation gets messy when you put the conditioning back in.
+ Especially statistical learning,
+ which looks like 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{align*}
+\text{Stat Learn} & =E\left\{ E\left(\mu|T,D,\hat{\mu}>h\right)-E\left(\mu|T,O,\hat{\mu}>h\right)|D,\hat{\mu}>h\right\} 
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+One can alternatively factor out the probabilities.
+ 
+\begin_inset Formula 
+\begin{align*}
+\text{Stat Learn} & =P\left(G|D,\hat{\mu}>h\right)\left[E\left(\mu|G,D,\hat{\mu}>h\right)-E\left(\mu|G,O,\hat{\mu}>h\right)\right]\\
+ & +\quad P\left(B|D,\hat{\mu}>h\right)\left[E\left(\mu|B,D,\hat{\mu}>h\right)-E\left(\mu|B,O,\hat{\mu}>h\right)\right]
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_body
+\end_document

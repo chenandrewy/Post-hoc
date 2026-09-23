@@ -1,0 +1,327 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\use_default_options true
+\begin_modules
+theorems-ams-bytype
+\end_modules
+\maintain_unincluded_children no
+\language english
+\language_package default
+\inputencoding auto-legacy
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement class
+\float_alignment class
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref true
+\pdf_bookmarks true
+\pdf_bookmarksnumbered false
+\pdf_bookmarksopen false
+\pdf_bookmarksopenlevel 1
+\pdf_breaklinks false
+\pdf_pdfborder false
+\pdf_colorlinks false
+\pdf_backref false
+\pdf_pdfusetitle true
+\papersize default
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\leftmargin 1in
+\topmargin 1in
+\rightmargin 1in
+\bottommargin 1in
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+Trying to make clear the unbiased ideal vs the real world.
+ As minimal as possible.
+\end_layout
+
+\begin_layout Section
+Simplest Model
+\end_layout
+
+\begin_layout Standard
+Policy 
+\begin_inset Formula $i\in\mathcal{I}$
+\end_inset
+
+ has 
+\begin_inset Formula 
+\begin{align*}
+\tilde{y}_{i} & =\tilde{\mu}_{i}+\tilde{\varepsilon}_{i}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A priori theory limits the proposed 
+\begin_inset Formula $i^{\ast}$
+\end_inset
+
+ to a subset,
+ 
+\begin_inset Formula $\mathcal{T}.$
+\end_inset
+
+ 
+\begin_inset Formula $\mathcal{T}$
+\end_inset
+
+ is chosen without knowledge of 
+\begin_inset Formula $\tilde{y}_{i}$
+\end_inset
+
+,
+ so 
+\begin_inset Formula 
+\begin{align*}
+E\left(\tilde{y}_{i}|i\in\mathcal{T}\right) & =E\left(\tilde{\mu}_{i}|i\in\mathcal{T}\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Post-hoc theory instead examines all 
+\begin_inset Formula $\left\{ \tilde{y}_{1},\tilde{y}_{2},...,\tilde{y}_{N}\right\} $
+\end_inset
+
+,
+ filters to 
+\begin_inset Formula $\tilde{y}_{i}>h$
+\end_inset
+
+,
+ and then examines whether 
+\begin_inset Formula $i\in\mathcal{T}$
+\end_inset
+
+.
+ It proposes 
+\begin_inset Formula $i^{\ast}$
+\end_inset
+
+ that satisfies both 
+\begin_inset Formula $i^{\ast}\in\mathcal{T}$
+\end_inset
+
+ and 
+\begin_inset Formula $\tilde{y}_{i^{\ast}}>h.$
+\end_inset
+
+ This results in a bias:
+ 
+\begin_inset Formula 
+\begin{align*}
+E\left(y_{i}|i\in T,y_{i}>h\right) & =E\left(\tilde{\mu}_{i}+\tilde{\varepsilon}_{i}|i\in T,y_{i}>h\right)\\
+ & >E\left(\tilde{\mu}_{i}|i\in T,y_{i}>h\right)
+\end{align*}
+
+\end_inset
+
+[necessary conditions?]
+\end_layout
+
+\begin_layout Subsection
+Unbiased vs Practical Research
+\end_layout
+
+\begin_layout Standard
+If the goal of research is unbiased estimates of policy effects,
+ then clearly a priori theory is better.
+\end_layout
+
+\begin_layout Standard
+But in practice,
+ the goal of research is also to identify strong policies,
+ then post-hoc theory is actually better.
+\begin_inset Formula 
+\begin{align*}
+E\left(\tilde{\mu}_{i}|i\in T,y_{i}>h\right) & >E\left(\tilde{y}_{i}|i\in\mathcal{T}\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+An Irrelevance Result
+\end_layout
+
+\begin_layout Standard
+In the end,
+ the publication process imposes 
+\begin_inset Formula $y_{i}>h$
+\end_inset
+
+ regardless even on a priori theory papers.
+ In this case,
+ a priori theory ends up producing expected mu of 
+\begin_inset Formula 
+\begin{align*}
+E\left(\tilde{\mu}_{i}|i\in T,y_{i}>h\right)
+\end{align*}
+
+\end_inset
+
+ and so there is a sense in which a priori theory is irrelevant.
+\end_layout
+
+\begin_layout Subsection
+Empirical Example
+\end_layout
+
+\begin_layout Standard
+Using CLZ strategies?
+\end_layout
+
+\begin_layout Section
+Endogenous,
+ Heterogeneous Theories 
+\end_layout
+
+\begin_layout Standard
+Think about 
+\begin_inset Formula $\mathcal{T}$
+\end_inset
+
+ as generated by combining a theorist of quality 
+\begin_inset Formula $q$
+\end_inset
+
+ with a data input 
+\begin_inset Formula $I$
+\end_inset
+
+ using a function 
+\begin_inset Formula $M$
+\end_inset
+
+ 
+\begin_inset Formula 
+\begin{align*}
+\mathcal{T} & =M\left(q,I\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The data input 
+\begin_inset Formula $I$
+\end_inset
+
+ is either 
+\begin_inset Formula $\mathcal{Y}=\left\{ y_{1},y_{2},...,y_{N}\right\} $
+\end_inset
+
+ or 
+\begin_inset Formula $\emptyset$
+\end_inset
+
+.
+ This is the key to modeling post-hoc theory.
+ Post-hoc theory means looking at the data,
+ and then forming a theory,
+ or 
+\begin_inset Formula $M\left(q,\mathcal{Y}\right)$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The theorist quality is good 
+\begin_inset Formula $g$
+\end_inset
+
+ or bad 
+\begin_inset Formula $b$
+\end_inset
+
+.
+\end_layout
+
+\end_body
+\end_document

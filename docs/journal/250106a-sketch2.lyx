@@ -1,0 +1,926 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\use_default_options true
+\begin_modules
+theorems-ams-bytype
+\end_modules
+\maintain_unincluded_children no
+\language english
+\language_package default
+\inputencoding auto-legacy
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement class
+\float_alignment class
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref true
+\pdf_bookmarks true
+\pdf_bookmarksnumbered false
+\pdf_bookmarksopen false
+\pdf_bookmarksopenlevel 1
+\pdf_breaklinks false
+\pdf_pdfborder false
+\pdf_colorlinks false
+\pdf_backref false
+\pdf_pdfusetitle true
+\papersize default
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\leftmargin 1in
+\topmargin 1in
+\rightmargin 1in
+\bottommargin 1in
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+Trying to be as clear as possible,
+ stick to well -understood math?
+\end_layout
+
+\begin_layout Section
+Just two kinds of policies?
+\end_layout
+
+\begin_layout Standard
+I tried this back in November but ultimately felt it was artificial.
+ It built in the reader knowing which signal is good or bad.
+ I guess that's not the worst thing in the world,
+ since the December version of the notes gets pretty weird in a different way.
+\end_layout
+
+\begin_layout Section
+Simplest Model
+\end_layout
+
+\begin_layout Standard
+Three kinds of policies 
+\begin_inset Formula $p\in\left\{ a,b,c\right\} $
+\end_inset
+
+with (unobserved) true effect 
+\begin_inset Formula 
+\begin{align}
+\mu_{a} & >\mu_{b}>\mu_{c}.\label{eq:mua>}
+\end{align}
+
+\end_inset
+
+We observe a measured effect 
+\begin_inset Formula 
+\begin{align*}
+y_{p} & =\mu_{p}+\varepsilon_{p}\\
+\varepsilon_{p} & \sim N\left(0,1\right).
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+For now,
+ let's have theory represented by a set:
+\begin_inset Formula 
+\begin{align*}
+T & =\left\{ a,b\right\} 
+\end{align*}
+
+\end_inset
+
+that is,
+ only policies 
+\begin_inset Formula $a$
+\end_inset
+
+ and 
+\begin_inset Formula $b$
+\end_inset
+
+ are consistent with theory.
+ Moreover,
+ theory is just this simple consistency check (as in CLZ).
+\end_layout
+
+\begin_layout Subsection
+A Priori and Post-Hoc Theory
+\end_layout
+
+\begin_layout Itemize
+A priori theory selects one policy (randomly) from 
+\begin_inset Formula $T$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+Post-hoc theory (1) looks at the measured effects,
+ considers only 
+\begin_inset Formula $y_{p}>h$
+\end_inset
+
+,
+ and then (2) selects one policy that satisfies both 
+\begin_inset Formula $y_{p}>h$
+\end_inset
+
+ and 
+\begin_inset Formula $p\in T$
+\end_inset
+
+ (randomly).
+\end_layout
+
+\begin_layout Subsection
+Unbiased vs Practical Research
+\end_layout
+
+\begin_layout Standard
+If the goal of research is unbiased estimates of policy effects,
+ then a priori theory is better.
+ Using a priori theory,
+ the expected measured effect of the chosen policy is 
+\begin_inset Formula 
+\begin{align}
+E\left(y_{pre}\right) & =E\left(\mu_{p}|p\in T\right)=E\left(\mu_{pre}\right),\label{eq:Eypre}
+\end{align}
+
+\end_inset
+
+and so it is unbiased.
+ In contrast,
+ the expected measured effect of post-hoc theory is 
+\begin_inset Formula 
+\begin{align}
+E\left(y_{post}\right) & =E\left(\mu_{p}+\varepsilon_{p}|p\in T,y_{p}>h\right)\label{eq:Eypost}\\
+ & >E\left(\mu_{p}|p\in T,y_{p}>h\right)\nonumber \\
+ & =E\left(\mu_{post}\right)\nonumber 
+\end{align}
+
+\end_inset
+
+since the first step of post-hoc theory selects for large 
+\begin_inset Formula $y_{p}$
+\end_inset
+
+,
+ it also selects for positive 
+\begin_inset Formula $\varepsilon_{p}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+However,
+ in practice the goal of research is to also have policies with strong effects,
+ in which case post-hoc theory is more effectivey.
+ Combining 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:Eypre"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ and 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:Eypost"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ implies 
+\begin_inset Formula 
+\begin{align*}
+E\left(\mu_{post}\right) & >E\left(\mu_{pre}\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+[simulation]
+\end_layout
+
+\begin_layout Subsection
+An Irrelevance Result
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:An-Irrelevance-Result"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+In a perfect world,
+ unbiased,
+ a priori theory estimates like 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:Eypre"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ are all you need.
+ With enough of these estimates,
+ one can span the whole space of theory-consistent policies,
+ and also cover the strongest policies.
+\end_layout
+
+\begin_layout Standard
+But in our imperfect world,
+ consumers of research lack the time to study every possible policy.
+ As a result,
+ even if research is conducted using a priori theory,
+ readers are more likely to read about the theory if its measured effect is large.
+\end_layout
+
+\begin_layout Standard
+Suppose that this selectiveness on the part of the reader implies that a priori theories are only read if 
+\begin_inset Formula $y_{pre}>h$
+\end_inset
+
+.
+ In this case,
+ the expected measured effect of a priori theory is 
+\begin_inset Formula 
+\begin{align*}
+E\left(y_{pre}|y_{pre}>h\right) & =E\left(y_{p}|p\in T,y_{p}>h\right)\\
+ & =E\left(\mu_{post}\right)
+\end{align*}
+
+\end_inset
+
+and the order of theory vs data does not matter.
+\end_layout
+
+\begin_layout Standard
+Let's focus on the realistic setting,
+ in which readers of research have limited time.
+ Readers want to policies that are both (1) consistent with theory and (2) have empirical support.
+ The question,
+ now,
+ is whether readers should also worry about post-hoc theorizing or welcome it.
+\end_layout
+
+\begin_layout Section
+Endogeneous,
+ Heterogeneous Theories
+\end_layout
+
+\begin_layout Standard
+As we saw in Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:An-Irrelevance-Result"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+,
+ in the simplest model post-hoc theory does not matter.
+ Let's enrich the model with endogeneous,
+ heterogeneous theories.
+\end_layout
+
+\begin_layout Subsection
+Additional Assumptions
+\end_layout
+
+\begin_layout Standard
+Theories are created by combining a theorist 
+\begin_inset Formula $\tau$
+\end_inset
+
+ with a data input 
+\begin_inset Formula $I$
+\end_inset
+
+,
+ resulting in a policy output 
+\begin_inset Formula $p$
+\end_inset
+
+.
+ For simplicity,
+ suppose there are two theorists 
+\begin_inset Formula $\tau\in\left\{ \alpha,\beta\right\} $
+\end_inset
+
+ and the data input is either all of the measured outcomes or nothing 
+\begin_inset Formula $I\in\left\{ Y,\emptyset\right\} $
+\end_inset
+
+ where 
+\begin_inset Formula $Y\equiv\left\{ y_{a},y_{b},y_{c}\right\} $
+\end_inset
+
+.
+ As before,
+ assume that theorists never suggest policy 
+\begin_inset Formula $c$
+\end_inset
+
+.
+ Importantly,
+ assume that 
+\begin_inset Formula $\tau$
+\end_inset
+
+ is unknown,
+ but that 
+\begin_inset Formula $I$
+\end_inset
+
+ is.
+\end_layout
+
+\begin_layout Standard
+Putting this together research is a function that transforms 
+\begin_inset Formula $I$
+\end_inset
+
+ and 
+\begin_inset Formula $\tau$
+\end_inset
+
+ into a policy 
+\begin_inset Formula 
+\begin{align*}
+p & =R\left(I,\tau\right).
+\end{align*}
+
+\end_inset
+
+where 
+\begin_inset Formula $p\in\left\{ a,b\right\} $
+\end_inset
+
+.
+ Our goal now is to characterize this function,
+ by coming up with assumptions that are hard to argue against.
+\end_layout
+
+\begin_layout Enumerate
+It's intuitive that one type of theorists is better than the other.
+ Let's say 
+\begin_inset Formula $\alpha$
+\end_inset
+
+ theorists are better.
+ Then,
+ if theory is done a priori,
+ 
+\begin_inset Formula $\alpha$
+\end_inset
+
+ theorists are more likely to choose policy 
+\begin_inset Formula $a$
+\end_inset
+
+
+\begin_inset Formula 
+\begin{align}
+\Pr\left(a=R\left(\alpha,\emptyset\right)\right) & >\Pr\left(a=R\left(\beta,\emptyset\right)\right).\label{eq:a1}
+\end{align}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+It's also intuitive that,
+ if theory is done post-hoc,
+ 
+\begin_inset Formula $\beta$
+\end_inset
+
+ theorists will reverse engineer their theories to look good empirically.
+ For simplicity,
+ assume that 
+\begin_inset Formula $\beta$
+\end_inset
+
+ theorists always choose the policy with the highest measured outcome 
+\begin_inset Formula 
+\begin{align}
+R\left(\beta,Y\right) & =\arg\max_{p\in\left\{ \alpha,\beta\right\} }y_{p}\label{eq:a2}
+\end{align}
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+I believe this can be justified by thinking of 
+\begin_inset Formula $\beta$
+\end_inset
+
+ theorists as having identical priors for 
+\begin_inset Formula $\mu_{a}$
+\end_inset
+
+ and 
+\begin_inset Formula $\mu_{b}$
+\end_inset
+
+.
+ Then whichever 
+\begin_inset Formula $y_{p}$
+\end_inset
+
+ is higher is rationally then,
+ the better choice
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+Last,
+ it's intuitive that access to data weakly increases the odds that theorists choose policy 
+\begin_inset Formula $a$
+\end_inset
+
+,
+ regardless of their type.
+ For 
+\begin_inset Formula $\tau\in\left\{ \alpha,\beta\right\} $
+\end_inset
+
+,
+ 
+\begin_inset Formula 
+\begin{align}
+\Pr\left(a=R\left(\tau,D\right)\right) & \ge\Pr\left(a=R\left(\tau,\emptyset\right)\right)\label{eq:a3}
+\end{align}
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+If the theorists are Bayesian,
+ maximize 
+\begin_inset Formula $\mu$
+\end_inset
+
+,
+ and not dogmatic,
+ this has to be true (prove me).
+\end_layout
+
+\end_deeper
+\begin_layout Subsection
+Darwinian Learning
+\end_layout
+
+\begin_layout Proposition
+[Darwinian Learning]:
+ 
+\begin_inset Formula 
+\begin{align*}
+\Pr\left(\tau=\alpha|y_{R\left(\tau,\emptyset\right)}>h\right) & >\Pr\left(\tau=\alpha|y_{R\left(\tau,Y\right)}>h\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Proof
+Apply Bayes rule to the result
+\begin_inset Formula 
+\begin{align*}
+ & \frac{\Pr\left(y_{R\left(\tau,\emptyset\right)}>h|\alpha\right)\Pr\left(\alpha\right)}{\Pr\left(y_{R\left(\tau,\emptyset\right)}>h|\alpha\right)\Pr\left(\alpha\right)+\Pr\left(y_{R\left(\tau,\emptyset\right)}>h|\beta\right)\Pr\left(\beta\right)}\\
+> & \frac{\Pr\left(y_{R\left(\tau,Y\right)}>h|\alpha\right)\Pr\left(\alpha\right)}{\Pr\left(y_{R\left(\tau,Y\right)}>h|\alpha\right)\Pr\left(\alpha\right)+\Pr\left(y_{R\left(\tau,Y\right)}>h|\beta\right)\Pr\left(\beta\right)}
+\end{align*}
+
+\end_inset
+
+With some algebra,
+ one can show this is equivalent to 
+\begin_inset Formula 
+\begin{align}
+\frac{\Pr\left(y_{R\left(\alpha,\emptyset\right)}>h\right)}{\Pr\left(y_{R\left(\beta,\emptyset\right)}>h\right)} & >\frac{\Pr\left(y_{R\left(\alpha,Y\right)}>h\right)}{\Pr\left(y_{R\left(\beta,Y\right)}>h\right)}.\label{eq:prop1-equiv}
+\end{align}
+
+\end_inset
+
+To prove this,
+ apply FOSD to 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:a1"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+:
+\begin_inset Formula 
+\begin{align*}
+\frac{\Pr\left(y_{R\left(\alpha,\emptyset\right)}>h\right)}{\Pr\left(y_{R\left(\beta,\emptyset\right)}>h\right)} & >1.
+\end{align*}
+
+\end_inset
+
+But by 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:a2"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+,
+ 
+\begin_inset Formula 
+\begin{align*}
+1 & \ge\frac{\Pr\left(y_{R\left(\alpha,Y\right)}>h\right)}{\Pr\left(y_{R\left(\beta,Y\right)}>h\right)}
+\end{align*}
+
+\end_inset
+
+Putting these two together,
+ proves 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:prop1-equiv"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+So post-hoc theory makes it less likely that good theorists get published.
+ 
+\end_layout
+
+\begin_layout Standard
+But finding good theorists isn't the point.
+ Finding good policies is.
+\end_layout
+
+\begin_layout Subsection
+Statistical Learning
+\end_layout
+
+\begin_layout Standard
+A direct implication of 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:a3"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ is that good policies are more likely to happen,
+ holding fixed 
+\begin_inset Formula $\tau$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Proposition
+[Statistical Learning]:
+ for 
+\begin_inset Formula $\tau\in\left\{ \alpha,\beta\right\} $
+\end_inset
+
+
+\begin_inset Formula 
+\begin{align*}
+E\left(\mu_{R\left(\tau,Y\right)}\right) & \ge E\left(\mu_{R\left(\tau,\emptyset\right)}\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Proof
+write out the LHS 
+\begin_inset Formula 
+\begin{align*}
+E\left(\mu_{R\left(\tau,Y\right)}\right) & =\mu_{a}\Pr\left(a=R\left(\tau,D\right)\right)+\mu_{b}\left[1-\Pr\left(b=R\left(\tau,Y\right)\right)\right]\\
+ & =\mu_{b}+\left(\mu_{a}-\mu_{b}\right)\Pr\left(a=R\left(\tau,Y\right)\right)\\
+ & \ge\mu_{b}+\left(\mu_{a}-\mu_{b}\right)\Pr\left(a=R\left(\tau,\emptyset\right)\right)\\
+ & =E\left(\mu_{R\left(\tau,\emptyset\right)}\right)
+\end{align*}
+
+\end_inset
+
+where the inequality uses 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:a3"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+[It's tempting to condition on large 
+\begin_inset Formula $y$
+\end_inset
+
+ in this prop,
+ but I don't think you can prove that without stronger,
+ and less intuitive assumptions.
+\end_layout
+
+\begin_layout Standard
+Perhaps it's more beautiful if we just say good theorists have better priors and that they're all Bayesian?
+ Then everything is endogenous.
+ But it's also more restrictive.]
+\end_layout
+
+\begin_layout Subsection
+The Net Effect of Post-Hoc Theory
+\end_layout
+
+\begin_layout Standard
+The net effect is captured in
+\begin_inset Formula 
+\begin{align*}
+E\left(\mu_{R\left(\tau,Y\right)}|y_{R\left(\tau,Y\right)}>h\right) & =E\left(\mu_{R\left(\tau,Y\right)}|y_{R\left(\tau,Y\right)}>h\right)\\
+ & =\sum_{\tau}E\left(\mu_{R\left(\tau,Y\right)}|y_{R\left(\tau,Y\right)}>h\right)P\left(\tau|y_{R\left(\tau,Y\right)}>h\right)\\
+ & =\sum_{\tau}E\left(\mu_{R\left(\tau,Y\right)}|y_{R\left(\tau,Y\right)}>h\right)P\left(\tau|y_{R\left(\tau,Y\right)}>h\right)
+\end{align*}
+
+\end_inset
+
+try 2
+\end_layout
+
+\begin_layout Standard
+The net effect is captured in 
+\begin_inset Formula 
+\begin{align*}
+\Pr\left(a=R\left(\tilde{\tau},Y\right)|y_{R\left(\tilde{\tau},Y\right)}>h\right) & =\frac{\Pr\left(y_{R\left(\tilde{\tau},Y\right)}>h|a=R\left(\tilde{\tau},Y\right)\right)}{\Pr\left(y_{R\left(\tilde{\tau},Y\right)}>h\right)}\Pr\left(a=R\left(\tilde{\tau},Y\right)\right)\\
+ & =\frac{\Pr\left(y_{a}>h\right)\Pr\left(a=R\left(\tilde{\tau},Y\right)\right)}{\Pr\left(y_{R\left(\tilde{\tau},Y\right)}>h\right)}\\
+ & =\frac{\Pr\left(y_{a}>h\right)\Pr\left(a=R\left(\tilde{\tau},Y\right)\right)}{\Pr\left(y_{a}>h\right)\Pr\left(a=R\left(\tilde{\tau},Y\right)\right)+\Pr\left(y_{b}>h\right)\Pr\left(b=R\left(\tilde{\tau},Y\right)\right)}
+\end{align*}
+
+\end_inset
+
+try 3
+\end_layout
+
+\begin_layout Standard
+The net effect is captured in 
+\begin_inset Formula 
+\begin{align*}
+\Pr\left(a|y>h\right) & =\sum_{\tau}\Pr\left(a,\tau|y>h\right)P\left(\tau|y>h\right)
+\end{align*}
+
+\end_inset
+
+where 
+\begin_inset Formula 
+\begin{align*}
+P\left(a,\tau|y>h\right) & =\frac{P\left(y>h,\tau|a\right)P\left(a\right)}{P\left(y>h\right)}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Scratch
+\end_layout
+
+\begin_layout Standard
+Darwinian learning
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{align*}
+P\left(\alpha|O,S\right) & \ge P\left(\alpha|Y,S\right)
+\end{align*}
+
+\end_inset
+
+Statistical learning (idealized)
+\begin_inset Formula 
+\begin{align*}
+P\left(a|\tau,Y,S\right) & \ge P\left(a|\tau,O,S\right)
+\end{align*}
+
+\end_inset
+
+Net effect 
+\begin_inset Formula 
+\begin{align*}
+P\left(a|Y,S\right)-P\left(a|O,S\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+First term of net effect,
+ dropping 
+\begin_inset Formula $S$
+\end_inset
+
+ 
+\begin_inset Formula 
+\begin{align*}
+P\left(a|Y\right) & =P\left(a|\alpha,Y\right)P\left(\alpha|Y\right)+P\left(a|\beta,Y\right)P\left(\beta|Y\right)\\
+ & =P\left(a|\alpha,Y\right)P\left(\alpha|Y\right)+P\left(a|\beta,Y\right)\left[1-P\left(\alpha|Y\right)\right]\\
+ & =P\left(a|\beta,Y\right)+\left[P\left(a|\alpha,Y\right)-P\left(a|\beta,Y\right)\right]P\left(\alpha|Y\right)
+\end{align*}
+
+\end_inset
+
+Taking on both terms of the net effect 
+\begin_inset Formula 
+\begin{align*}
+P\left(a|Y\right)-P\left(a|O\right) & =P\left(a|\beta,Y\right)-P\left(a|\beta,O\right)\\
+ & \quad+\left[P\left(a|\alpha,Y\right)-P\left(a|\beta,Y\right)\right]P\left(\alpha|Y\right)\\
+ & \quad-\left[P\left(a|\alpha,O\right)-P\left(a|\beta,O\right)\right]P\left(\alpha|O\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+First line is statistical learning,
+ and is positive
+\end_layout
+
+\begin_layout Itemize
+2nd and third lines are mostly about Darwinian learning
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+the terms in brackets are positive,
+ and measure the advantage of having an 
+\begin_inset Formula $\alpha$
+\end_inset
+
+ theorist
+\end_layout
+
+\begin_layout Itemize
+the multiplying terms measure the probability of getting an 
+\begin_inset Formula $\alpha$
+\end_inset
+
+ theorist
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+In the simple setting that the 
+\begin_inset Formula $\alpha$
+\end_inset
+
+ theorist advantage is constant across data inputs,
+ the net effect is 
+\begin_inset Formula 
+\begin{align*}
+P\left(a|Y\right)-P\left(a|O\right) & =P\left(a|\beta,Y\right)-P\left(a|\beta,O\right)\\
+ & \quad-\left[P\left(a|\alpha,Y\right)-P\left(a|\beta,Y\right)\right]\left[P\left(\alpha|O\right)-P\left(\alpha|Y\right)\right]
+\end{align*}
+
+\end_inset
+
+and here it's simple 
+\end_layout
+
+\begin_layout Enumerate
+First line is positive,
+ measures statistical learning
+\end_layout
+
+\begin_layout Enumerate
+Second line is negative,
+ measures Darwinian learning
+\end_layout
+
+\end_body
+\end_document

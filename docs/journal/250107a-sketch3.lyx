@@ -1,0 +1,461 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\use_default_options true
+\begin_modules
+theorems-ams-bytype
+\end_modules
+\maintain_unincluded_children no
+\language english
+\language_package default
+\inputencoding auto-legacy
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement class
+\float_alignment class
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref true
+\pdf_bookmarks true
+\pdf_bookmarksnumbered false
+\pdf_bookmarksopen false
+\pdf_bookmarksopenlevel 1
+\pdf_breaklinks false
+\pdf_pdfborder false
+\pdf_colorlinks false
+\pdf_backref false
+\pdf_pdfusetitle true
+\papersize default
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\leftmargin 1in
+\topmargin 1in
+\rightmargin 1in
+\bottommargin 1in
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+Even simpler 2025 01
+\end_layout
+
+\begin_layout Section
+Simplest Model
+\end_layout
+
+\begin_layout Standard
+True effect of policy 
+\begin_inset Formula $\rho$
+\end_inset
+
+
+\begin_inset Formula 
+\begin{align*}
+\mu_{\alpha} & >\mu_{\beta}>\mu_{\gamma}
+\end{align*}
+
+\end_inset
+
+Measured effect 
+\begin_inset Formula 
+\begin{align*}
+y_{\rho} & \sim N\left(\mu_{\rho},1\right)
+\end{align*}
+
+\end_inset
+
+Theory means 
+\begin_inset Formula $\rho\in T=\left\{ \alpha,\beta\right\} $
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+A priori theory leads to 
+\begin_inset Formula 
+\begin{align*}
+E\left(y_{\rho}|\rho\in T\right) & =E\left(\mu_{\rho}|\rho\in T\right)
+\end{align*}
+
+\end_inset
+
+But post-hoc theory leads to 
+\begin_inset Formula 
+\begin{align*}
+E\left(y_{\rho}|\rho=\arg\max_{\rho'\in T}y_{\rho'}\right) & >E\left(\mu_{\rho}|\rho=\arg\max_{\rho'\in T}y_{\rho'}\right)
+\end{align*}
+
+\end_inset
+
+But we often are Ok with that,
+ since 
+\begin_inset Formula 
+\begin{align*}
+E\left(y_{\rho}|\rho=\arg\max_{\rho'\in T}y_{\rho'}\right) & >E\left(\mu_{\rho}|\rho\in T\right)
+\end{align*}
+
+\end_inset
+
+[check me]
+\end_layout
+
+\begin_layout Standard
+[then,
+ irrelevance]
+\end_layout
+
+\begin_layout Section
+Richer Model
+\end_layout
+
+\begin_layout Standard
+The chosen policy comes from 
+\begin_inset Formula 
+\begin{align*}
+\rho & =R\left(T,I\right)
+\end{align*}
+
+\end_inset
+
+where 
+\begin_inset Formula $I\in\left\{ Y,\emptyset\right\} $
+\end_inset
+
+ is data input and 
+\begin_inset Formula $T\in\left\{ G,B\right\} $
+\end_inset
+
+ is a theorist.
+ and 
+\begin_inset Formula $Y=\left\{ y_{\rho}\right\} $
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+\begin_inset Formula $G$
+\end_inset
+
+ theorists are better 
+\begin_inset Formula 
+\begin{align*}
+P\left(\alpha|G,\emptyset\right) & >P\left(\alpha|B,\emptyset\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+LHS is shorthand 
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+\begin_inset Formula $B$
+\end_inset
+
+ theorists choose the highest 
+\begin_inset Formula $y_{\rho}$
+\end_inset
+
+ and 
+\begin_inset Quotes eld
+\end_inset
+
+reverse engineer
+\begin_inset Quotes erd
+\end_inset
+
+ 
+\begin_inset Formula 
+\begin{align*}
+R\left(B,Y\right) & =\arg\max_{\rho}y_{\rho}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Darwinian Learning
+\end_layout
+
+\begin_layout Proposition
+[Darwinian Learning]:
+\begin_inset Formula 
+\begin{align*}
+P\left(G|\emptyset,y>h\right) & >P\left(G|Y,y>h\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Proof
+The result can be written using Bayes rule
+\begin_inset Formula 
+\begin{align*}
+\frac{P\left(y>h|G,\emptyset\right)P\left(G\right)}{P\left(y>h|G,\emptyset\right)P\left(G\right)+P\left(y>h|B,\emptyset\right)P\left(B\right)}\\
+>\frac{P\left(y>h|G,Y\right)P\left(G\right)}{P\left(y>h|G,Y\right)P\left(G\right)+P\left(y>h|B,Y\right)P\left(B\right)}
+\end{align*}
+
+\end_inset
+
+This is equivalent to 
+\begin_inset Formula 
+\begin{align*}
+\frac{P\left(y>h|G,\emptyset\right)}{P\left(y>h|B,\emptyset\right)} & >\frac{P\left(y>h|G,Y\right)}{P\left(y>h|B,Y\right)}
+\end{align*}
+
+\end_inset
+
+Because good theorists are more likely to find 
+\begin_inset Formula $\alpha$
+\end_inset
+
+,
+ we have 
+\begin_inset Formula 
+\begin{align*}
+\frac{P\left(y>h|G,\emptyset\right)}{P\left(y>h|B,\emptyset\right)} & >1.
+\end{align*}
+
+\end_inset
+
+But since bad theorists always pick the 
+\begin_inset Formula $\rho$
+\end_inset
+
+ with the largest 
+\begin_inset Formula $y_{\rho}$
+\end_inset
+
+,
+ 
+\begin_inset Formula 
+\begin{align*}
+1 & \ge\frac{P\left(y>h|G,Y\right)}{P\left(y>h|B,Y\right)}
+\end{align*}
+
+\end_inset
+
+Putting these inequalities together finishes the proof.
+\end_layout
+
+\begin_layout Subsection
+The Net Effect
+\end_layout
+
+\begin_layout Standard
+The ultimate goal is not 
+\begin_inset Formula $G$
+\end_inset
+
+,
+ but 
+\begin_inset Formula $\alpha$
+\end_inset
+
+.
+ These are related by total prob.
+ For a given 
+\begin_inset Formula $I\in\left\{ Y,\emptyset\right\} $
+\end_inset
+
+ 
+\begin_inset Formula 
+\begin{align*}
+P\left(\alpha|I,y^{\ast}\right) & =P\left(\alpha|G,I,y^{\ast}\right)P\left(G|I,y^{\ast}\right)+P\left(\alpha|B,I,y^{\ast}\right)\left[1-P\left(G|I,y^{\ast}\right)\right]\\
+ & =P\left(\alpha|B,I,y^{\ast}\right)+\Delta_{I}P\left(G|I,y^{\ast}\right)
+\end{align*}
+
+\end_inset
+
+where 
+\begin_inset Formula 
+\begin{align*}
+\Delta_{I} & \equiv P\left(\alpha|G,I,y^{\ast}\right)-P\left(\alpha|B,I,y^{\ast}\right)
+\end{align*}
+
+\end_inset
+
+measures how much better good theorists are,
+ given 
+\begin_inset Formula $I$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+For finding 
+\begin_inset Formula $\alpha,$
+\end_inset
+
+the net effect of post-hoc theory is
+\begin_inset Formula 
+\begin{align*}
+P\left(\alpha|Y,y^{\ast}\right)-P\left(\alpha|\emptyset,y^{\ast}\right) & =P\left(\alpha|B,Y,y^{\ast}\right)-P\left(\alpha|B,\emptyset,y^{\ast}\right)\\
+ & \quad+\Delta_{Y}P\left(G|Y,y^{\ast}\right)-\Delta_{\emptyset}P\left(G|\emptyset,y^{\ast}\right)\\
+ & =-\Delta_{\emptyset}\left[P\left(G|\emptyset,y^{\ast}\right)-P\left(G|Y,y^{\ast}\right)\right]\\
+ & \quad+P\left(\alpha|B,Y,y^{\ast}\right)-P\left(\alpha|B,\emptyset,y^{\ast}\right)\\
+ & \quad+\left(\Delta_{Y}-\Delta_{\emptyset}\right)P\left(G|\emptyset,y^{\ast}\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The first line measures the Darwinian learning effect.
+ This is weakly negative
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+It's zero if 
+\begin_inset Formula $G$
+\end_inset
+
+ theorists have no advantage in finding 
+\begin_inset Formula $\alpha$
+\end_inset
+
+ (
+\begin_inset Formula $\Delta_{\emptyset}=0$
+\end_inset
+
+)
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+The second and third lines,
+ however,
+ measure statistical learning effects,
+ and is generally positive
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Line 2 measures how much 
+\begin_inset Formula $B$
+\end_inset
+
+ theorists learn about 
+\begin_inset Formula $\alpha$
+\end_inset
+
+,
+ if they have access to 
+\begin_inset Formula $Y$
+\end_inset
+
+.
+ This should be positive.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+This should be positive even if all theorists are similar.
+\end_layout
+
+\begin_layout Itemize
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Line 3 measures how the information advantage of 
+\begin_inset Formula $G$
+\end_inset
+
+ theorists changes with access to 
+\begin_inset Formula $Y$
+\end_inset
+
+.
+ This could have either sign.
+\end_layout
+
+\end_deeper
+\end_body
+\end_document

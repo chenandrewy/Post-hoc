@@ -1,0 +1,1031 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\use_default_options true
+\begin_modules
+theorems-ams-bytype
+\end_modules
+\maintain_unincluded_children no
+\language english
+\language_package default
+\inputencoding auto-legacy
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement class
+\float_alignment class
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref false
+\papersize default
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\leftmargin 1in
+\topmargin 1in
+\rightmargin 1in
+\bottommargin 1in
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Refining Maher v2
+\end_layout
+
+\begin_layout Date
+Nov 2024
+\end_layout
+
+\begin_layout Standard
+Andrew Chen 2024 11
+\end_layout
+
+\begin_layout Standard
+Trying to consolidate notes from Refining Maher.tex.
+ The goal is to make clear the following issues:
+\end_layout
+
+\begin_layout Enumerate
+Theory-first leads to learning about theorist's quality 
+\end_layout
+
+\begin_layout Enumerate
+Data-first leads to learning about expected returns
+\end_layout
+
+\begin_layout Enumerate
+Model revisions should affect inferences
+\end_layout
+
+\begin_layout Section
+Try 1
+\end_layout
+
+\begin_layout Standard
+Tildes indicate r.v.s.
+\end_layout
+
+\begin_layout Itemize
+A method 
+\begin_inset Formula $M\left(q,I\right)$
+\end_inset
+
+ combines 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Theorist with quality 
+\begin_inset Formula $q\in\left\{ g,b\right\} $
+\end_inset
+
+.
+ Often 
+\begin_inset Formula $q$
+\end_inset
+
+ is unknown,
+ in which case we use 
+\begin_inset Formula $\tilde{q}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+Data input 
+\begin_inset Formula $I\in\left\{ D,\emptyset\right\} $
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Quality and input are independent
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+An observed signal 
+\begin_inset Formula $\tilde{s}$
+\end_inset
+
+ with support 
+\begin_inset Formula $S$
+\end_inset
+
+ is the output of the method.
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+\begin_inset Formula $\tilde{s}=M\left(q,I\right)$
+\end_inset
+
+ means the method with quality 
+\begin_inset Formula $q$
+\end_inset
+
+ and input 
+\begin_inset Formula $I$
+\end_inset
+
+ outputted signal 
+\begin_inset Formula $\tilde{s}$
+\end_inset
+
+.
+ There is randomness here,
+ even if we know 
+\begin_inset Formula $q$
+\end_inset
+
+ and 
+\begin_inset Formula $I$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+If 
+\begin_inset Formula $\tilde{s}=s$
+\end_inset
+
+,
+ we know the in-sample return is known
+\begin_inset Formula $r_{s}\in D$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Regardless,
+ the post-sample return 
+\begin_inset Formula $\mu_{s}$
+\end_inset
+
+ is unknown
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Selection hurdle 
+\begin_inset Formula $r_{s}>h$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Objective Probabilities
+\end_layout
+
+\begin_layout Standard
+Both Maher 1988 and 1990 assume that 
+\begin_inset Quotes eld
+\end_inset
+
+reliability
+\begin_inset Quotes erd
+\end_inset
+
+ is objective.
+ In 1988,
+ this is discussed right after Equation (1).
+ In 1990,
+ this is discussed just before Equation (5).
+ In both,
+ reliability is the probability a prediction (a.k.a.
+ hypothesis) generated by a method is correct.
+ Reliability is a property of a method,
+ as made clear in Maher 1993.
+\end_layout
+
+\begin_layout Standard
+The analogous object here is theorist quality.
+ So there must be some sense in which 
+\begin_inset Formula $q$
+\end_inset
+
+ is objective—
+though I'm not sure what this means just yet.
+ 
+\end_layout
+
+\begin_layout Standard
+Section 6 of Maher 1993 discusses this at some length,
+ using the idea of 
+\begin_inset Quotes eld
+\end_inset
+
+resilient probability functions
+\begin_inset Quotes erd
+\end_inset
+
+ that have some kind of independence property.
+ 
+\end_layout
+
+\begin_layout Standard
+I have the feeling this is a problem with Maher's argument.
+ 
+\end_layout
+
+\begin_layout Standard
+For now let's continue without formalizing the objective probs.
+\end_layout
+
+\begin_layout Subsection
+Simplest Setting
+\end_layout
+
+\begin_layout Standard
+I'm getting very confused with issues that are not explicitly modeled in Maher and elsewhere.
+ Let's have the simplest possible setting for now then and try to be explicit everywhere.
+\end_layout
+
+\begin_layout Standard
+Let's say we have two possible signals 
+\begin_inset Formula 
+\begin{align*}
+s & \in\left\{ \alpha,\beta\right\} 
+\end{align*}
+
+\end_inset
+
+and WLG
+\begin_inset Formula 
+\begin{align*}
+\mu_{\alpha} & >\mu_{\beta}.
+\end{align*}
+
+\end_inset
+
+The in-sample return is a noisy signal of 
+\begin_inset Formula $\mu_{s}$
+\end_inset
+
+
+\begin_inset Formula 
+\begin{align*}
+\tilde{r}_{s} & \sim N\left(\mu_{s},1\right)
+\end{align*}
+
+\end_inset
+
+which means that high 
+\begin_inset Formula $r_{s}$
+\end_inset
+
+ is a sign that 
+\begin_inset Formula $s=\alpha$
+\end_inset
+
+,
+ but it's not a sure sign.
+\end_layout
+
+\begin_layout Standard
+The key is that we don't know if the research process picks 
+\begin_inset Formula $\alpha$
+\end_inset
+
+ or 
+\begin_inset Formula $\beta$
+\end_inset
+
+.
+ The output 
+\begin_inset Formula $\tilde{s}$
+\end_inset
+
+ of 
+\begin_inset Formula $M\left(q,I\right)$
+\end_inset
+
+ is random.
+ 
+\end_layout
+
+\begin_layout Standard
+Fully specifying 
+\begin_inset Formula $M\left(q,I\right)$
+\end_inset
+
+ comes down to the probability that it generates 
+\begin_inset Formula $\alpha$
+\end_inset
+
+.
+ This sounds like Maher's reliability but it is actually distinct.
+ Note that this probability is actually not 
+\begin_inset Formula $M\left(\right)$
+\end_inset
+
+ itself but a property of 
+\begin_inset Formula $M\left(\right).$
+\end_inset
+
+ Let's define this prob 
+\begin_inset Formula 
+\begin{align*}
+\pi_{q,I} & \equiv\Pr\left(M\left(q,I\right)=\alpha\right).
+\end{align*}
+
+\end_inset
+
+or more generally 
+\begin_inset Formula 
+\begin{align}
+\pi_{q,I}^{s} & \equiv P\left(M\left(q,I\right)=s\right)\label{eq:M(q,I)}
+\end{align}
+
+\end_inset
+
+This is the model primitive.
+\end_layout
+
+\begin_layout Subsubsection
+Theory-first vs data-first
+\end_layout
+
+\begin_layout Standard
+Theory-first means 
+\begin_inset Formula $I=\emptyset$
+\end_inset
+
+.
+ Good theorist are more likely to generate 
+\begin_inset Formula $\alpha$
+\end_inset
+
+
+\begin_inset Formula 
+\begin{align}
+\pi_{g,\emptyset} & >\pi_{b,\emptyset}.\label{eq:theory-first-pi}
+\end{align}
+
+\end_inset
+
+That's all we need to specify!
+ By specifying the signal-returns structure above,
+ that simplifies this part of the modeling.
+\end_layout
+
+\begin_layout Standard
+Data-first means 
+\begin_inset Formula $I=D$
+\end_inset
+
+.
+ I think here we need to specify how much the researchers learn from 
+\begin_inset Formula $D$
+\end_inset
+
+,
+ as we did before
+\begin_inset Formula 
+\begin{align}
+\Delta_{q} & \equiv\pi_{q,D}-\pi_{q,\emptyset}.\label{eq:data-first-delta}
+\end{align}
+
+\end_inset
+
+It's tempting to say good theorists will continue to be better at finding 
+\begin_inset Formula $\alpha$
+\end_inset
+
+ in this setting.
+ But it's not clear that this is true!
+ A good theorist might be completely unable to learn from data.
+ And a bad theorist might be quite good at finding 
+\begin_inset Formula $\alpha$
+\end_inset
+
+ from data.
+\end_layout
+
+\begin_layout Standard
+Under data-first,
+ we also need to specify how the research process depends on the returns data.
+ Explicitly,
+ we need to know how 
+\begin_inset Formula $M\left(q,D\right)$
+\end_inset
+
+ depends on 
+\begin_inset Formula $\left\{ r_{\alpha},r_{\beta}\right\} $
+\end_inset
+
+.
+ A simple model would say that,
+ 
+\begin_inset Formula 
+\begin{align*}
+\forall q,\quad M\left(q,D\right) & =\arg\max_{s\in\left\{ \alpha,\beta\right\} }\left\{ r_{s}\right\} 
+\end{align*}
+
+\end_inset
+
+that is,
+ both types of theorists select the signal with the higher in-sample return.
+ But this may be overly-simple.
+ A good theorist would at least sometimes decide the the in-sample return is due to luck.
+ And a bad theorist could do the same.
+ 
+\end_layout
+
+\begin_layout Standard
+For now,
+ let's use the more general,
+ yet relatively simple assumption that
+\begin_inset Formula 
+\begin{align}
+\forall x,\quad P\left(\tilde{r}_{M\left(g,D\right)}=x\right) & =P\left(\tilde{r}_{M\left(b,D\right)}=x\right)\label{eq:data-first-r}
+\end{align}
+
+\end_inset
+
+So this says,
+ with access to the data,
+ good and bad theorists are equally likely to find in-sample returns of,
+ say,
+ 10% per year.
+ We'll also write this equation as 
+\begin_inset Formula 
+\begin{align*}
+P\left(\tilde{r}_{\tilde{s}}=x|g,D\right) & =P\left(\tilde{r}_{\tilde{s}}=x|b,D\right)
+\end{align*}
+
+\end_inset
+
+in which 
+\begin_inset Formula $\tilde{s}=M\left(q,D\right)$
+\end_inset
+
+ is implicit.
+\end_layout
+
+\begin_layout Subsubsection
+Learning from forecast errors
+\end_layout
+
+\begin_layout Standard
+Under theory-first,
+ good theorists are more likely to select signal 
+\begin_inset Formula $\alpha$
+\end_inset
+
+.
+ Since 
+\begin_inset Formula $r_{s}$
+\end_inset
+
+ is a noisy signal of 
+\begin_inset Formula $\alpha$
+\end_inset
+
+,
+ we have
+\begin_inset Formula 
+\begin{align*}
+P\left(\tilde{r}_{M\left(g,\emptyset\right)}>h\right) & >P\left(\tilde{r}_{M\left(b,\emptyset\right)}>h\right).
+\end{align*}
+
+\end_inset
+
+In other words,
+ good theorists have smaller forecast errors.
+ Thus theory-first allows leads to learning about 
+\begin_inset Formula $q$
+\end_inset
+
+.
+ 
+\begin_inset Formula 
+\begin{align*}
+P\left(\tilde{q}=g|r_{M\left(\tilde{q},\emptyset\right)}>h\right) & =\frac{P\left(\tilde{r}_{M\left(g,\emptyset\right)}>h\right)P\left(g\right)}{P\left(\tilde{r}_{M\left(g,\emptyset\right)}>h\right)P\left(g\right)+P\left(\tilde{r}_{M\left(b,\emptyset\right)}>h\right)P\left(b\right)}\\
+ & >P\left(g\right)
+\end{align*}
+
+\end_inset
+
+where the RHS uses shorthand 
+\begin_inset Formula $P\left(g\right)\equiv P\left(\tilde{q}=g\right)$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+Data-first obscures forecast errors.
+ In our simplified setting,
+ both good and bad theorists lead to the same in-sample returns,
+ because of 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:data-first-r"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+.
+ Thus,
+ there is no forecast error at all,
+ and we learn nothing.
+\begin_inset Formula 
+\begin{align*}
+P\left(\tilde{q}=g|r_{M\left(\tilde{q},D\right)}>h\right) & =\frac{P\left(\tilde{r}_{M\left(g,D\right)}>h\right)P\left(g\right)}{P\left(\tilde{r}_{M\left(g,D\right)}>h\right)P\left(g\right)+P\left(\tilde{r}_{M\left(b,D\right)}>h\right)P\left(b\right)}\\
+ & =P\left(g\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+I believe this is where the insight from Maher and KLS stops.
+ It's true that under some reasonable theory-first settings,
+ a successful prediction implies higher quality theorists or methods.
+ 
+\end_layout
+
+\begin_layout Standard
+Maher pushes the idea further,
+ but I'm not sure that the argument is so reasonable past this point.
+\end_layout
+
+\begin_layout Subsubsection
+Learning about 
+\begin_inset Formula $\mu_{s}$
+\end_inset
+
+ from the data
+\end_layout
+
+\begin_layout Standard
+We assumed theorists can pick signal 
+\begin_inset Formula $\alpha$
+\end_inset
+
+ with higher probability under data-first (Equation 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:data-first-delta"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+).
+ This is equivalent to learning about 
+\begin_inset Formula $\mu_{s}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+To see this,
+ think first about a quality 
+\begin_inset Formula $q$
+\end_inset
+
+ theorist with data-first research,
+ without the statistical hurdle.
+ The expected return is
+\begin_inset Formula 
+\begin{align*}
+E\left(\mu_{M\left(q,D\right)}\right) & =\sum_{s\in\left\{ \alpha,\beta\right\} }P\left(s=M\left(q,D\right)\right)\mu_{s}\\
+ & =\pi_{q,D}\mu_{\alpha}+(1-\pi_{q,D})\mu_{\beta}
+\end{align*}
+
+\end_inset
+
+Thus,
+ learning about 
+\begin_inset Formula $\mu_{s}$
+\end_inset
+
+ is seen in the difference 
+\begin_inset Formula 
+\begin{align*}
+ & E\left(\mu_{M\left(q,D\right)}\right)-E\left(\mu_{M\left(q,\emptyset\right)}\right)\\
+ & =\pi_{q,D}\mu_{\alpha}+(1-\pi_{q,D})\mu_{\beta}-\pi_{q,\emptyset}\mu_{\alpha}-(1-\pi_{q,\emptyset})\mu_{\beta}\\
+ & =\Delta_{q}\left(\mu_{\alpha}-\mu_{\beta}\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Maher 1988 assumes 
+\begin_inset Formula $\Delta_{q}=0$
+\end_inset
+
+.
+ Howson and Franklin call this m6 and point out this issue 
+\begin_inset Formula 
+\begin{align*}
+P\left(R|E,\bar{O}\right) & =P\left(R|E,O\right)
+\end{align*}
+
+\end_inset
+
+that is,
+ reliability is not affected by observing the evidence.
+ Maher 1993 calls this a category error,
+ saying 
+\end_layout
+
+\begin_layout Quote
+hypotheses are true or false,
+ not reliable or unreliable.
+ It is methods of proposing hypotheses that are reliable or unreliable.
+\end_layout
+
+\begin_layout Standard
+But of course,
+ one can easily imagine another type of reliability that applies to hypotheses.
+ Why not call the probability the hypothesis is true,
+ 
+\begin_inset Quotes eld
+\end_inset
+
+soundness
+\begin_inset Quotes erd
+\end_inset
+
+ and then just find and replace?
+\end_layout
+
+\begin_layout Standard
+In our model,
+ methods are like theorist,
+ and 
+\begin_inset Formula $q$
+\end_inset
+
+ represents the reliability of the theorist.
+ Then it's easy to construct the analogous concept for the output of 
+\begin_inset Formula $M\left(q,I\right).$
+\end_inset
+
+ We can say soundness is 
+\begin_inset Formula $P\left(\alpha=M\left(q,I\right)\right),$
+\end_inset
+
+and then we see that this is a key parameter of the model in Equation 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:M(q,I)"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+.
+ Moreover,
+ the soundness can surely improve if more data is given,
+ which is the other key parameterizatoin 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:data-first-delta"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+Perhaps Maher means that he wants to hold fixed the hypothesis?
+ In the Mendeleev example,
+ the hypothesis is the existence of eka-aluminum,
+ eka-boron,
+ and eka-silicon.
+ When eka-aluminum (gallium) was discovered,
+ the hypothesis did not change.
+ This result gives us confidence that eka-boron exists.
+\end_layout
+
+\begin_layout Standard
+In our model,
+ this path could be modeled as follows.
+ We first observe 
+\begin_inset Formula $\alpha=M\left(\tilde{q},\emptyset\right)$
+\end_inset
+
+ (the existence of eka-aluminum).
+ Then we observe 
+\begin_inset Formula $r_{\alpha}>h,$
+\end_inset
+
+ and find the hypothesis is unchanged,
+ 
+\begin_inset Formula $\alpha=M\left(\tilde{q},D\right).$
+\end_inset
+
+ Then we should be confident that 
+\begin_inset Formula $\mu_{\alpha}$
+\end_inset
+
+ is large.
+\end_layout
+
+\begin_layout Subsubsection
+Net Benefit of Theory-First
+\end_layout
+
+\begin_layout Standard
+Ultimately,
+ we don't care about theorist quality.
+ We care about the expected return on the selected signal.
+ The expected return and theorist quality are related through
+\begin_inset Formula 
+\begin{align*}
+E\left(\mu_{s}|r_{s}>h,s=M\left(q,I\right)\right) & =E_{g,I}P_{g,I}+E_{b,I}+P_{b,I}
+\end{align*}
+
+\end_inset
+
+where 
+\begin_inset Formula 
+\begin{align*}
+E_{q,I} & \equiv E\left(\mu_{s}|r_{s}>h,s=M\left(q,I\right)\right)\\
+P_{q,I} & \equiv P\left(q|r_{s}>h,s=M\left(q,I\right)\right)
+\end{align*}
+
+\end_inset
+
+Learning about theory quality means that 
+\begin_inset Formula $P_{g,I}$
+\end_inset
+
+ is higher if 
+\begin_inset Formula $I=\emptyset$
+\end_inset
+
+ vs 
+\begin_inset Formula $I=D$
+\end_inset
+
+.
+ That tends to increase the LHS under theory first,
+ but it is not the only effect.
+ 
+\end_layout
+
+\begin_layout Standard
+There is another effect,
+ because 
+\begin_inset Formula $E_{q,I}$
+\end_inset
+
+ is higher in 
+\begin_inset Formula $I=D$
+\end_inset
+
+.
+ Let's break it out
+\begin_inset Formula 
+\begin{align*}
+E_{q,I} & =\sum_{s\in\left\{ \alpha,\beta\right\} }\mu_{s}P\left(s|r_{s}>h,s=M\left(q,I\right)\right)
+\end{align*}
+
+\end_inset
+
+Let's think about this innter term,
+ using Bayes rule 
+\begin_inset Formula 
+\begin{align*}
+P\left(\alpha|r_{\alpha}>h,s=M\left(q,I\right)\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+scratch
+\end_layout
+
+\begin_layout Standard
+xxx
+\end_layout
+
+\begin_layout Standard
+Now let's complicate things with the hurdle.
+ 
+\begin_inset Formula 
+\begin{align*}
+E\left(\mu_{M\left(b,D\right)}|\tilde{r}_{M\left(b,D\right)}>h\right) & =\sum_{s\in\left\{ \alpha,\beta\right\} }\mu_{s}P\left(s=M\left(b,D\right)|\tilde{r}_{M\left(b,D\right)}>h\right)
+\end{align*}
+
+\end_inset
+
+The conditional prob can be written using Bayes rule 
+\begin_inset Formula 
+\begin{align*}
+P\left(s=M\left(b,D\right)|\tilde{r}_{M\left(b,D\right)}>h\right) & =\frac{P\left(\tilde{r}_{M\left(b,D\right)}>h|s=M\left(b,D\right)\right)}{P\left(\tilde{r}_{M\left(b,D\right)}>h\right)}\\
+ & \quad\times P\left(s=M\left(b,D\right)\right)\\
+ & =\frac{P\left(\tilde{r}_{s}>h\right)P\left(s=M\left(b,D\right)\right)}{P\left(\tilde{r}_{M\left(b,D\right)}>h\right)}
+\end{align*}
+
+\end_inset
+
+Where a lot of things simplified because knowledge of 
+\begin_inset Formula $s$
+\end_inset
+
+ determines 
+\begin_inset Formula $\tilde{r}_{s}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Overall,
+ the learning about 
+\begin_inset Formula $\mu_{s}$
+\end_inset
+
+ is captured by
+\series default
+
+\begin_inset Formula 
+\begin{align*}
+\left[\text{Learning about \ensuremath{\mu_{s}}}\right] & =E\left(\mu_{M\left(b,D\right)}|\tilde{r}_{M\left(b,D\right)}>h\right)-E\left(\mu_{M\left(b,\emptyset\right)}|\tilde{r}_{M\left(b,\emptyset\right)}>h\right)\\
+ & =\sum_{s\in\left\{ \alpha,\beta\right\} }\mu_{s}\Delta P_{s,b}
+\end{align*}
+
+\end_inset
+
+where 
+\begin_inset Formula 
+\begin{align*}
+\Delta P_{s,b} & \equiv P\left(s=M\left(b,D\right)|\tilde{r}_{M\left(b,D\right)}>h\right)\\
+ & \quad-P\left(s=M\left(b,\emptyset\right)|\tilde{r}_{M\left(b,\emptyset\right)}>h\right)\\
+ & =\frac{P\left(\tilde{r}_{s}>h\right)P\left(s=M\left(b,D\right)\right)}{P\left(\tilde{r}_{M\left(b,D\right)}>h\right)}\\
+ & \quad-\frac{P\left(\tilde{r}_{s}>h\right)P\left(s=M\left(b,\emptyset\right)\right)}{P\left(\tilde{r}_{M\left(b,\emptyset\right)}>h\right)}\\
+ & =P\left(\tilde{r}_{s}>h\right)\left[\frac{\pi_{b,D}^{s}}{P\left(\tilde{r}_{M\left(b,D\right)}>h\right)}-\frac{\pi_{b,\emptyset}^{s}}{P\left(\tilde{r}_{M\left(b,\emptyset\right)}>h\right)}\right]
+\end{align*}
+
+\end_inset
+
+Let's try to simlify the denominator terms 
+\begin_inset Formula 
+\begin{align*}
+P\left(\tilde{r}_{M\left(b,I\right)}>h\right) & =\sum_{s'\in\left\{ \alpha,\beta\right\} }P\left(\tilde{r}_{s'}>h\right)P\left(s'=M\left(b,I\right)\right)\\
+ & =\sum_{s'\in\left\{ \alpha,\beta\right\} }P\left(\tilde{r}_{s'}>h\right)\pi_{b,I}^{s'}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+If we consider the special case of no learning form the data
+\begin_inset Formula 
+\begin{align*}
+\pi_{b,D}^{s} & =\pi_{b,\emptyset}^{s}
+\end{align*}
+
+\end_inset
+
+Then we have 
+\begin_inset Formula 
+\begin{align*}
+P\left(\tilde{r}_{M\left(b,D\right)}>h\right) & =P\left(\tilde{r}_{M\left(b,\emptyset\right)}>h\right)
+\end{align*}
+
+\end_inset
+
+and [Learning about 
+\begin_inset Formula $\mu_{s}]$
+\end_inset
+
+ = 0.
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+We could 
+\begin_inset Quotes eld
+\end_inset
+
+rig
+\begin_inset Quotes erd
+\end_inset
+
+ this model by defining 
+\begin_inset Formula 
+\begin{align*}
+\Delta\Pi_{s} & \equiv\left[\frac{\pi_{b,D}^{s}}{P\left(\tilde{r}_{M\left(b,D\right)}>h\right)}-\frac{\pi_{b,\emptyset}^{s}}{P\left(\tilde{r}_{M\left(b,\emptyset\right)}>h\right)}\right]
+\end{align*}
+
+\end_inset
+
+
+\series default
+and using this to parameterize the model,
+ which would neatly characterize the net benefit,
+ I think.
+\end_layout
+
+\end_body
+\end_document

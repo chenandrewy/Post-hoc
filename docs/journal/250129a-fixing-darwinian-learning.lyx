@@ -1,0 +1,264 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\use_default_options true
+\begin_modules
+theorems-ams-bytype
+\end_modules
+\maintain_unincluded_children no
+\language english
+\language_package default
+\inputencoding auto-legacy
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement class
+\float_alignment class
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref true
+\pdf_bookmarks true
+\pdf_bookmarksnumbered false
+\pdf_bookmarksopen false
+\pdf_bookmarksopenlevel 1
+\pdf_breaklinks false
+\pdf_pdfborder false
+\pdf_colorlinks false
+\pdf_backref false
+\pdf_pdfusetitle true
+\papersize default
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\leftmargin 1in
+\topmargin 1in
+\rightmargin 1in
+\bottommargin 1in
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+The current proof still relies on the 2-3 ideas model.
+\end_layout
+
+\begin_layout Section
+current proof
+\end_layout
+
+\begin_layout Standard
+Apply Bayes rule to the LHS and simplify to yield
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{align*}
+\frac{P\left(\hat{\mu}_{i^{\ast}}>h|G,\mathcal{O}\right)}{P\left(\hat{\mu}_{i^{\ast}}>h|B,\mathcal{O}\right)} & >\frac{P\left(\hat{\mu}_{i^{\ast}}>h|G,\mathcal{\mathcal{D}}\right)}{P\left(\hat{\mu}_{i^{\ast}}>h|B,\mathcal{\mathcal{D}}\right)}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Because good theorists are more likely to find $
+\backslash
+alpha$,
+ the LHS is greater than 1.0.
+ But since bad theorists always select the largest $
+\backslash
+hat{
+\backslash
+mu}_{i}$,
+ the RHS is at most 1.0.
+ 
+\end_layout
+
+\begin_layout Standard
+This comes from the old sketch3,
+ with 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{align*}
+\mu_{\alpha}>\mu_{\beta}>\mu_{\gamma}
+\end{align*}
+
+\end_inset
+
+and good theorists are dfined by 
+\begin_inset Formula 
+\begin{align}
+P\left(\alpha|G,\emptyset\right)>P\left(\alpha|B,\emptyset\right)\label{eq:old}
+\end{align}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+N ideas
+\end_layout
+
+\begin_layout Standard
+But now we have 
+\begin_inset Formula $\mu_{1},...\mu_{N}$
+\end_inset
+
+ and good theorists are defined by 
+\begin_inset Formula 
+\begin{align*}
+E\left(\mu_{i^{\ast}}|G,\mathcal{O}\right)>E\left(\mu_{i^{\ast}}|B,\mathcal{O}\right).
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The condition we need is 
+\begin_inset Formula 
+\begin{align*}
+P\left(\hat{\mu}_{i^{\ast}}>h|G,\mathcal{O}\right) & \ge P\left(\hat{\mu}_{i^{\ast}}>h|B,\mathcal{O}\right)
+\end{align*}
+
+\end_inset
+
+I believe then,
+ the Darwinian Learning proof goes through.
+\end_layout
+
+\begin_layout Standard
+But it seems awkward to assume this.
+ We should have something more fundamental.
+\end_layout
+
+\begin_layout Standard
+Something more fundamental is FOSD
+\begin_inset Formula 
+\begin{align*}
+P\left(\mu_{i^{\ast}}>x|G,\mathcal{O}\right) & \ge P\left(\mu_{i^{\ast}}>x|B,\mathcal{O}\right),\quad\forall x\in\mathbb{R}
+\end{align*}
+
+\end_inset
+
+or equivalently 
+\begin_inset Formula 
+\begin{align*}
+F\left(\mu|G\right) & \le F\left(\mu|B\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+To link to 
+\begin_inset Formula $\hat{\mu}$
+\end_inset
+
+,
+ we have 
+\begin_inset Formula 
+\begin{align*}
+\hat{\mu} & =\mu+\varepsilon
+\end{align*}
+
+\end_inset
+
+which means 
+\begin_inset Formula 
+\begin{align*}
+F\left(\hat{\mu}\right) & =F\left(\mu+\varepsilon\right)
+\end{align*}
+
+\end_inset
+
+The den
+\end_layout
+
+\begin_layout Standard
+By independence 
+\begin_inset Formula 
+\begin{align*}
+F\left(\mu,\varepsilon\right) & =F\left(\mu\right)F\left(\varepsilon\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_body
+\end_document

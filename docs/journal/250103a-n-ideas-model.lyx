@@ -1,0 +1,244 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\use_default_options true
+\begin_modules
+theorems-ams-bytype
+\end_modules
+\maintain_unincluded_children no
+\language english
+\language_package default
+\inputencoding auto-legacy
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement class
+\float_alignment class
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref true
+\pdf_bookmarks true
+\pdf_bookmarksnumbered false
+\pdf_bookmarksopen false
+\pdf_bookmarksopenlevel 1
+\pdf_breaklinks false
+\pdf_pdfborder false
+\pdf_colorlinks false
+\pdf_backref false
+\pdf_pdfusetitle true
+\papersize default
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\leftmargin 1in
+\topmargin 1in
+\rightmargin 1in
+\bottommargin 1in
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+Moving from 3 ideas to 
+\begin_inset Formula $N$
+\end_inset
+
+ ideas.
+\end_layout
+
+\begin_layout Section
+theory as priors over ideas
+\end_layout
+
+\begin_layout Standard
+Combining a theorist with a data input leads to a recommended idea 
+\begin_inset Formula $i^{\ast}$
+\end_inset
+
+,
+ represented by a multinomial r.v.
+ with support 
+\begin_inset Formula $S_{T}$
+\end_inset
+
+.
+ Under 
+\emph on
+a priori 
+\emph default
+theory,
+ good theorists outperform 
+\begin_inset Formula 
+\begin{align*}
+E\left(\mu_{i^{\ast}}|G,\mathcal{O}\right) & >E\left(\mu_{i^{\ast}}|B,\mathcal{O}\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Net effect
+\end_layout
+
+\begin_layout Standard
+All expected effects include conditioning on 
+\begin_inset Formula $\hat{\mu}_{i^{\ast}}>h$
+\end_inset
+
+,
+ so let's drop that for ease of notation.
+\end_layout
+
+\begin_layout Standard
+The expected effect of a priori theory is 
+\begin_inset Formula 
+\begin{align*}
+E\left\{ \mu_{i^{\ast}}|\mathcal{O}\right\}  & =E\left\{ \mu_{i^{\ast}}|\mathcal{O}\right\} -E\left\{ E\left[\mu_{i^{\ast}}|T,\mathcal{O}\right]|\mathcal{D}\right\} +E\left\{ E\left[\mu_{i^{\ast}}|T,\mathcal{O}\right]|\mathcal{D}\right\} \\
+ & =E\left\{ E\left[\mu_{i^{\ast}}|T,\mathcal{O}\right]|\mathcal{O}\right\} -E\left\{ E\left[\mu_{i^{\ast}}|T,\mathcal{O}\right]|\mathcal{D}\right\} +E\left\{ E\left[\mu_{i^{\ast}}|T,\mathcal{O}\right]|\mathcal{D}\right\} 
+\end{align*}
+
+\end_inset
+
+While the expected effect of post hoc 
+\begin_inset Formula 
+\begin{align*}
+E\left\{ \mu_{i^{\ast}}|\mathcal{D}\right\}  & =E\left\{ E\left[\mu_{i^{\ast}}|T,\mathcal{D}\right]|\mathcal{D}\right\} 
+\end{align*}
+
+\end_inset
+
+So the net effect of a priori theory is
+\begin_inset Formula 
+\begin{align*}
+E\left\{ \mu_{i^{\ast}}|\mathcal{O}\right\} -E\left\{ \mu_{i^{\ast}}|\mathcal{D}\right\}  & =E\left\{ E\left[\mu_{i^{\ast}}|T,\mathcal{O}\right]|\mathcal{O}\right\} -E\left\{ E\left[\mu_{i^{\ast}}|T,\mathcal{O}\right]|\mathcal{D}\right\} \\
+ & \quad+E\left\{ E\left[\mu_{i^{\ast}}|T,\mathcal{O}\right]|\mathcal{D}\right\} -E\left\{ E\left[\mu_{i^{\ast}}|T,\mathcal{D}\right]|\mathcal{D}\right\} 
+\end{align*}
+
+\end_inset
+
+rearranging 
+\begin_inset Formula 
+\begin{align*}
+E\left\{ \mu_{i^{\ast}}|\mathcal{O}\right\} -E\left\{ \mu_{i^{\ast}}|\mathcal{D}\right\}  & =E\left\{ E\left[\mu_{i^{\ast}}|T,\mathcal{O}\right]|\mathcal{O}\right\} -E\left\{ E\left[\mu_{i^{\ast}}|T,\mathcal{O}\right]|\mathcal{D}\right\} \\
+ & \quad-E\left\{ E\left[\mu_{i^{\ast}}|T,\mathcal{D}\right]-E\left[\mu_{i^{\ast}}|T,\mathcal{O}\right]|\mathcal{D}\right\} 
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The first line is Darwinian Learning.
+ It can be written as 
+\begin_inset Formula 
+\begin{align*}
+ & E\left\{ E\left[\mu_{i^{\ast}}|T,\mathcal{O}\right]|\mathcal{O}\right\} -E\left\{ E\left[\mu_{i^{\ast}}|T,\mathcal{O}\right]|\mathcal{D}\right\} \\
+ & =E\left[\mu_{i^{\ast}}|B,\mathcal{O}\right]+\left\{ E\left[\mu_{i^{\ast}}|G,\mathcal{O}\right]-E\left[\mu_{i^{\ast}}|B,\mathcal{O}\right]\right\} \Pr\left(G|\mathcal{O}\right)\\
+ & \quad-E\left[\mu_{i^{\ast}}|B,\mathcal{O}\right]-\left\{ E\left[\mu_{i^{\ast}}|G,\mathcal{O}\right]-E\left[\mu_{i^{\ast}}|B,\mathcal{O}\right]\right\} \Pr\left(G|\mathcal{D}\right)\\
+ & =\left\{ E\left[\mu_{i^{\ast}}|G,\mathcal{O}\right]-E\left[\mu_{i^{\ast}}|B,\mathcal{O}\right]\right\} \left[\Pr\left(G|\mathcal{O}\right)-\Pr\left(G|\mathcal{D}\right)\right]
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+So finally,
+ we can write the net effect nicely
+\begin_inset Formula 
+\begin{align*}
+E\left\{ \mu_{i^{\ast}}|\mathcal{O}\right\} -E\left\{ \mu_{i^{\ast}}|\mathcal{D}\right\}  & =\left[\text{Darwinian Learning}\right]-\left[\text{Statistical Learning}\right]
+\end{align*}
+
+\end_inset
+
+where 
+\begin_inset Formula 
+\begin{align*}
+\left[\text{Darwinian Learning}\right] & =\left[E\left(\mu_{i^{\ast}}|G,\mathcal{O}\right)-E\left(\mu_{i^{\ast}}|B,\mathcal{O}\right)\right]\left[\Pr\left(G|\mathcal{O}\right)-\Pr\left(G|\mathcal{D}\right)\right]\\
+\left[\text{Statistical Learning}\right] & =E\left[E\left(\mu_{i^{\ast}}|T,\mathcal{D}\right)-E\left(\mu_{i^{\ast}}|T,\mathcal{O}\right)|\mathcal{D}\right]
+\end{align*}
+
+\end_inset
+
+where,
+ as a reminder,
+ we should condition on 
+\begin_inset Formula $\hat{\mu}_{i^{\ast}}>h$
+\end_inset
+
+ everywhere.
+\end_layout
+
+\end_body
+\end_document
