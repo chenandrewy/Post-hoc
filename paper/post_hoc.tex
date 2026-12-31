@@ -48,7 +48,7 @@
 \else
     \author{{Andrew Y. Chen}\\
     {\normalsize Federal Reserve Board}}
-    \date{June 2025\thanks{email:andrew.y.chen@frb.gov. I thank Irene Caracioni for excellent research assistance, and Alejandro Lopez-Lira, Matt Ringgenberg, Mish Velikov, and Tom Zimmermann for helpful comments. The views expressed herein are those of the authors and do not necessarily reflect the position of the Board of Governors of the Federal Reserve or the Federal Reserve System.}}
+    \date{September 2026\thanks{email:andrew.y.chen@frb.gov. I thank Irene Caracioni for excellent research assistance, and Alejandro Lopez-Lira, Matt Ringgenberg, Mish Velikov, and Tom Zimmermann for helpful comments. The views expressed herein are those of the authors and do not necessarily reflect the position of the Board of Governors of the Federal Reserve or the Federal Reserve System.}}
 \fi
 
 \maketitle
@@ -56,7 +56,7 @@
  
 \begin{abstract}
 \begin{singlespace}
-\noindent For many economic questions, the empirical results are not interesting unless they are strong. For these questions, theorizing before the results are known is not always optimal. Instead, the optimal sequencing of theory and empirics trades off a ``Darwinian Learning'' effect from theorizing first with a ``Statistical Learning'' effect from examining the data first. This short paper formalizes the tradeoff in a Bayesian model. In the modern era of mature economic theory and enormous datasets, I argue that \emph{post hoc} theorizing is typically optimal.
+\noindent For many economic questions, the empirical results are not interesting unless they are strong. For these questions, theorizing before the results are known is not always optimal. Instead, the optimal sequencing of theory and empirics trades off a ``Darwinian Learning'' effect from theorizing first with a ``Statistical Learning'' effect from examining the data first. This short paper formalizes the tradeoff in a Bayesian model. In the modern era of mature economic theory and enormous datasets, I conjecture that \emph{post hoc} theorizing is typically optimal. Evidence on stock return predictors is consistent with this conjecture.
 \end{singlespace}
 \end{abstract}
 \vspace{10ex}
@@ -75,13 +75,17 @@
 
 Theories formed after observing empirical results (\emph{post hoc} theories), are viewed with suspicion by social scientists (e.g. \citet{kerr1998harking}; \citet{harvey2017presidential}). Yet some of the most successful theories in all of science were formed this way (e.g. gravity, quantum mechanics).\footnote{\citet{newton1726scholium} even said ``whatever is not deduced from the phenomena... ... have no place in experimental philosophy.''} Consistent with this confusion, the philosophy literature has long debated the merits of \emph{post hoc} vs \emph{a priori} theorizing (\citet{barnes2022prediction})
 
+The question is pressing in finance. \citet{chen2024does} (CLZ) compare cross-sectional return predictors published in finance journals with predictors found by searching 29,000 accounting ratios for $|t|>2$. In both groups, roughly 50\% of the original-sample return survives post-sample (see also \citet{Mclean2016Does}). Equilibrium theory does not seem to help either: predictors supported by more structured models tend to have lower post-sample returns, and those supported by quantitative dynamic equilibrium models have among the lowest. A common reaction is that the theories in these papers were written after looking at the data. But is that the problem?
+
 This paper provides a Bayesian model for understanding this ``paradox.'' It shows \emph{post hoc} theory is clearly suboptimal if the sole goal of research is unbiased empirical results. Given statistics' 100-year obsession with unbiasedness (\citet{efron2001statistical}), it is perhaps unsurprising that \emph{post hoc} theory is viewed suspiciously.
 
 However, the goal of research is typically more than unbiased empirical results. Another ubiquitous goal of research is to find ``a good idea,'' whether the idea is an investment strategy, health intervention, or model of human language. In such settings, statistical bias may matter little, as long as research provides a powerful solution.
 
 If the goal is a ``good idea,'' then the optimal research method trades off a \emph{Darwinian Learning} effect with a \emph{Statistical Learning} effect. Darwinian Learning comes from weeding out bad theories by subjecting them to prediction competitions. Statistical Learning simply comes from theorists improving their ideas after looking at data. If Statistical Learning is stronger than Darwinian Learning, then \emph{post hoc} theorizing is optimal.
 
-In the modern world of enormous datasets and massive computing power, Statistical Learning is becoming more and more powerful. At the same time, the economic sciences have become mature, and Darwinian Learning has arguably run its course. For these reasons, I argue that \emph{post hoc} theorizing is, in most cases, optimal.
+In the modern world of enormous datasets and massive computing power, Statistical Learning is becoming more and more powerful. At the same time, the economic sciences have become mature, and Darwinian Learning has arguably run its course. For these reasons, I conjecture that \emph{post hoc} theorizing is, in most cases, optimal.
+
+Section \ref{sec:app-finance} applies the model to finance theories. Interpreting post-sample returns as a test of \emph{a priori} predictions, the CLZ evidence implies that good theories are rare, and thus that finance theories are fairly homogeneous in quality. Darwinian Learning is then small. With 29,000 accounting ratios to learn from, Statistical Learning is large. The model then implies that \emph{post hoc} theorizing is optimal.
 
 For replication code and all previous versions of this paper, see \url{https://github.com/chenandrewy/Post-hoc/}.
 
@@ -95,12 +99,12 @@ My paper builds on Maher and KLS by showing how there is an offsetting effect to
 
 \section{A Very Simple Model of Research}\label{sec:ez}
 
-Idea $i$ is randomly-drawn from a set $\left\{ 1,2,...,N\right\}$, and has quality $\mu_{i}$. $\mu_{i}$ is unknown but researchers can observe the measured quality
+There is a set of ideas $\left\{ 1,2,...,N\right\}$. Each idea $i$ has a post-research quality $\mu_{i}$. $\mu_{i}$ is unknown but researchers can observe the measured quality
 \begin{align}
 \hat{\mu}_{i} &= \mu_{i} + \varepsilon_{i}
 \label{eq:ez:muhat}
 \end{align}
-where $E\left(\varepsilon_{i}\right) = 0$. $i$ may be a real-world choice for readers (e.g. an investment strategy), in which case $\mu_{i}$ is the realized, quality of $i$ after the research is finished (``post-research''). Or $i$ may be an explanation for some phenomenon (e.g. a model of obesity in adolescents), in which case $\mu_{i}$ is the explanation's fit to the phenomenon, post-research. In either case, higher $\mu_{i}$ is better.
+where $E\left(\varepsilon_{i}\right) = 0$, $\varepsilon_i$ is independent of $\mu_i$, ideas are independent of each other, and the $\mu_i$ share a common mean $E\left(\mu_i\right)=\bar{\mu}$. (Appendix \ref{sec:app:deltamu} shows that $E\left(\varepsilon_{i}\right) = 0$ is a normalization.) $i$ may be a real-world choice for readers (e.g. an investment strategy), in which case $\mu_{i}$ is the realized, quality of $i$ after the research is finished (``post-research''). Or $i$ may be an explanation for some phenomenon (e.g. a model of obesity in adolescents), in which case $\mu_{i}$ is the explanation's fit to the phenomenon, post-research. In either case, higher $\mu_{i}$ is better.
 
 Using theory rules out some ideas:
 \begin{align}
@@ -124,16 +128,16 @@ In either case, the theory is some math or text that explains why $i^\ast$ is a 
 
 \subsection{Popper's Falsifiability and HARKing}
 
-I assume that idea $i^\ast$ and its supporting theory are eventually re-examined with post-research data via $\mu_{i^\ast}$ (see discussion after Equation \eqref{eq:ez:muhat}).  I also require that $S$ is well-defined, and does not nest all ideas $\left\{1,2,...,N\right\}$.  In other words, I assume theories are falsifiable, in the sense of \citet{Popper1959}. 
+I assume that idea $i^\ast$ and its supporting theory are eventually re-examined with post-research data via $\mu_{i^\ast}$ (see discussion after Equation \eqref{eq:ez:muhat}).  I also require that $S$ is well-defined, does not change, and does not nest all ideas $\left\{1,2,...,N\right\}$.  In other words, I assume theories are falsifiable, in the sense of \citet{Popper1959}. 
+
+These assumptions rule out some kinds of theorizing. \citet{Popper1985} argues that Freudian theories do not exclude any possible human behavior, which here means $S=\left\{1,2,...,N\right\}$. He also argues that Marxism was repeatedly modified to accommodate its refutations, which here means that $S$ changes. The model also does not address research that does not aim for post-research performance.
 
 One may be concerned that these assumptions are inappropriate for some social sciences. Indeed, \citet{ankel2025economics} provide disturbing evidence that economic theories may be immunized against refutation. If economic theories are indeed, not falsifiable, then they might as well be fairy tales. Whether fairy tales are better told \emph{a priori} or \emph{post hoc} is beyond the scope of this paper.
 
-Perhaps because of \citet{kerr1998harking} (``HARKing: Hypothesizing after the Results are Known''), many researchers equate \emph{post hoc} theorizing with unfalsifiability. However, as seen in this model, constructing theories \emph{post hoc} can be entirely consistent with Popper's notion of science. 
+Perhaps because of \citet{kerr1998harking} (``HARKing: Hypothesizing after the Results are Known''), many researchers equate \emph{post hoc} theorizing with unfalsifiability. However, as seen in this model, constructing theories \emph{post hoc} can be entirely consistent with Popper's notion of science. Nothing in Popper's framework says that theorists should ignore data. The key is aiming for the post-research re-evaluation $\mu_{i^\ast}$. 
 
-This confusion likely stems from Kerr's loose use of language. The paper has a section titled  ``HARKed Hypotheses Fail Popper's Criterion of Disconfirmability.'' But the text below the title clarifies, ``[a] HARKed hypothesis fails this criterion, at least in a narrow, temporal sense.'' In other words, the text in the section explains that the section title is not necessarily true. In fact, it seems equally reasonable to say that HARKed hypotheses fail Popper's criterion \emph{only} in a narrow, temporal sense.  Errors like these are found throughout \citet{kerr1998harking}. See \citet{rubin2022costs} for a thorough critique.
+This confusion likely stems from Kerr's loose use of language. The paper has a section titled  ``HARKed Hypotheses Fail Popper's Criterion of Disconfirmability.'' But the text below the title clarifies, ``[a] HARKed hypothesis fails this criterion, at least in a narrow, temporal sense.'' In other words, the text in the section explains that the section title is not necessarily true. In fact, it seems equally reasonable to say that HARKed hypotheses fail Popper's criterion \emph{only} in a narrow, temporal sense. In the model, the hypothesis can still be falsified by the post-research re-examination $\mu_{i^\ast}$. Errors like these are found throughout \citet{kerr1998harking}. See \citet{rubin2022costs} for a thorough critique.
 
-
-% Popper does require that scientific theories be well-defined and constrained.  For example, \citet{Popper1985} argues that Marxism was refuted by many empirical facts, but then ``immunized itself against the most blatant refutations'' by the addition of \emph{ad hoc} hypotheses. In the lens of this model, Marxism lacks a consistent definition of the set $S$. Similarly, Popper argues that Freudian theories ``do not exclude any physically possible human behavior.'' This is equivalent to saying $S$ includes the set of all ideas $\left\{1,2,...,N\right\}$. Throughout my paper, I assume that $S$ is well-defined and constrained, though one might be concerned that this assumption is inappropriate for some social sciences. Indeed, \citet{ankel2025economics} provide disturbing evidence that economic theories may be immunized against refutations. 
 
 \subsection{\emph{A Priori} Theorizing is the Unbiased Ideal}
 
@@ -169,7 +173,7 @@ where $i$ is randomly selected from $S$. In contrast, the expected $\hat{\mu}_{i
          \}
          \bigg)
     \end{align*}
-The first term is the RHS of Equation \eqref{eq:unbiased}. Thus we just need to show the second term is positive.
+The first term is the RHS of Equation \eqref{eq:biased}. Thus we just need to show the second term is positive.
 
 The second term is positive because $E\left(\varepsilon_i\big| i \in S\right) = 0$, and because the second condition on $\varepsilon_i$  cuts off the lower tail of the distribution.
 \end{proof}
@@ -194,26 +198,27 @@ To introduce this real-world limitation, suppose research is restricted to repor
 In this case, \emph{post hoc} theorizing is actually optimal. \emph{Post hoc} theorizing uses both the information in theory (Equation \eqref{eq:ez:S}) and the information in the data (Equation \eqref{eq:ez:muhat}), improving its expected quality:
 \begin{lemma}\label{lem:ez:post-hoc-opt}
     \begin{align}
-        E\bigg(\mu_{i}\big|i=\arg\max_{i'\in S }\hat{\mu}_{i'}\bigg) & >E\left(\mu_{i}\mid i\in S \right).
+        E\bigg(\mu_{i}\big|i=\arg\max_{i'\in S }\hat{\mu}_{i'}\bigg) & >E\left(\mu_{i}\mid i\sim\text{Unif}(S) \right).
         \label{eq:ez:post-hoc-opt}
     \end{align}            
 \end{lemma} 
 \begin{proof}
-    The LHS can be written as 
+    Assume no ties, so $i^\ast = \arg\max_{i\in S}\hat{\mu}_i$ is unique. For a fixed $i\in S$, define the rival threshold
     \begin{align*}
-        E\bigg(\mu_i
-        \big|
-        i \in S,
-        \{
-         \mu_i 
-        > \hat{\mu}_j - \varepsilon_i
-        , \quad
-         \forall j \in \left( S\setminus\{i\}
-         \right)
-         \}
-         \bigg)
+        W_i = \max_{j\in S\setminus\{i\}} \hat{\mu}_j - \varepsilon_i,
     \end{align*}
-The second condition in this expression cuts off the lower tail of the distribution of $\mu_i$. Thus, this expression exceeds the expectation of $\mu_i$ conditioning on $i\in S$ alone, which is the RHS of Equation \eqref{eq:ez:post-hoc-opt}.
+    so that $\{i=i^\ast\} = \{\mu_i > W_i\}$. Since ideas are independent and $\varepsilon_i$ is independent of $\mu_i$, $W_i$ is independent of $\mu_i$. Thus, the probability of selecting $i$,
+    \begin{align*}
+        g_i(x) = P\left(i=i^\ast \mid \mu_i = x\right) = P\left(W_i < x\right),
+    \end{align*}
+    is non-decreasing in $x$, and $\Cov\left(\mu_i, g_i(\mu_i)\right)\geq 0$. The LHS of Equation \eqref{eq:ez:post-hoc-opt} is then
+    \begin{align*}
+        E\left(\mu_{i^\ast}\right)
+        = \sum_{i\in S} E\left[\mu_i g_i(\mu_i)\right]
+        = \bar{\mu} + \sum_{i\in S} \Cov\left(\mu_i, g_i(\mu_i)\right)
+        \geq \bar{\mu},
+    \end{align*}
+    where the second equality uses $E\left(\mu_i\right)=\bar{\mu}$ and $\sum_{i\in S} E\left[g_i(\mu_i)\right]=1$. The RHS of Equation \eqref{eq:ez:post-hoc-opt} is $\bar{\mu}$. The inequality is strict if $\Cov\left(\mu_i, g_i(\mu_i)\right)>0$ for some $i$, that is, as long as a higher $\mu_i$ sometimes makes the difference in whether $i$ is selected.
 \end{proof}
 
 Lemmas \ref{lem:ez:biased} and \ref{lem:ez:post-hoc-opt} are illustrated in Figure \ref{fig:ez}. It simulates 200 selected ideas, with the number of potential ideas $N=100$, $\mu_i \sim \text{Normal}\left(0, 1\right)$, and $\varepsilon_i \sim \text{Normal}\left(0, 1\right)$. \emph{A priori} theorizing leads to less biased estimates, seen in how the dots lie closer to the 45 degree line. However, \emph{post hoc} theorizing leads to higher quality ideas, seen  in how the stars tend to lie toward the right side of the chart.
@@ -242,36 +247,38 @@ E\Bigl(\mu_{i}\big|i=\arg\max_{i'\in S }\hat{\mu}_{i'}\Bigr),
 \end{align}
 which is exactly the same as the quality of \emph{post hoc} theory (Lemma \ref{lem:ez:post-hoc-opt}).
 
-A similar irrelevance is noted in many works of philosophy (e.g. \citet{hempel1966philosophy}; \citet{lakatos1970methodology}; \citet{rosenkrantz1977inference}; \citet{gardner1982predicting}).  But as noted by \citet{maher1988prediction} and \citet{kahn1996positive}, this irrelevance can be broken if theories are endogenous.
+A similar irrelevance is noted in many works of philosophy (e.g. \citet{hempel1966philosophy}; \citet{lakatos1970methodology}; \citet{rosenkrantz1977inference}; \citet{gardner1982predicting}).  But as noted by \citet{maher1988prediction} and Kahn, Landsburg, and Stockman (\citeyear{kahn1992novel}, \citeyear{kahn1996positive}), this irrelevance can be broken if theories differ in unobserved quality.
 
-\section{Endogenous, Heterogeneous Theories}\label{sec:het}
+\section{Heterogeneous Theories}\label{sec:het}
 
-Let's make the model richer, with endogenous, heterogeneous theories. This richer model is a generalization of \citet{maher1988prediction} and \citet{kahn1996positive}. Importantly, it allows for an effect I call ``Statistical Learning.'' As in Section \ref{sec:ez:practical}, I assume that the research community has limited time, and is primarily interested in finding ideas with the highest quality.
+Let's make the model richer, with heterogeneous theories and a publication hurdle. This richer model is a generalization of \citet{maher1988prediction} and \citet{kahn1996positive}. Importantly, it allows for an effect I call ``Statistical Learning.'' As in Section \ref{sec:ez:practical}, I assume that the research community has limited time, and is primarily interested in finding ideas with the highest quality.
 
-As before, there are ideas $i\in \{1,2,...,N\}$, measured idea quality $\hat{\mu}_{i}$, and true idea quality $\mu_{i}$. But now  theories come from combining a ``data input'' with a ``theory type.''  
+As before, there are ideas $i\in \{1,2,...,N\}$, measured idea quality $\hat{\mu}_{i}$, and true idea quality $\mu_{i}$. But now  theories come from combining an ``information set'' with a ``theory type.''  
 
-The data input ($\mathcal{D}$ or $\mathcal{O}$) is  known. $\mathcal{D}$ is the case that the data input includes all of the measured effects ($\hat{\mu}_{1},\hat{\mu}_{2},...,\hat{\mu}_{N}$). $\mathcal{O}$ is the case that the theory is given access to none of these effects. \emph{Post hoc} theorizing, then, is represented by $\mathcal{D}$, while \emph{a priori} theorizing is $\mathcal{O}$.
+The information set $\mathcal{I}\in\{\mathcal{T},\mathcal{D}\}$ is known. $\mathcal{D}$ is the case that the theorist sees all of the measured qualities ($\hat{\mu}_{1},\hat{\mu}_{2},...,\hat{\mu}_{N}$). $\mathcal{T}$ is the case that the theorist sees none of them, and must rely on theory only. \emph{Post hoc} theorizing, then, is represented by $\mathcal{D}$, while \emph{a priori} theorizing is $\mathcal{T}$.
 
-The theory type has a quality $T$ which is unknown. For simplicity, assume the quality is either good (represented by $G$) or bad ($B$). Intuitively, not all theories types are the same, and we may not know how good a particular theory type is.
+The theory type $\theta\in\{G,B\}$ is unknown. For simplicity, assume the type is either good ($G$) or bad ($B$). Intuitively, not all theory types are the same, and we may not know how good a particular theory type is.
 
-Combining a theory type with a data input leads to a theory, which in turn provides a recommended idea $i^{\ast}$. As before, $i^\ast$ is a random integer with support $S$, and the theory is some math and/or text that explains why $i^\ast$ is recommended.  But now I'll use conditional probability notation to account for the data input and theory type. For example, $i^{\ast}|G,\mathcal{O}$ is the recommended idea generated by a good theory type and no data (\emph{a priori}).
+Combining a theory type with an information set leads to a theory, which in turn provides a recommended idea $i^{\ast}$. As before, $i^\ast$ is a random integer with support $S$, and the theory is some math and/or text that explains why $i^\ast$ is recommended.  But now I'll use conditional probability notation to account for the information set and theory type. For example, $i^{\ast}|G,\mathcal{T}$ is the recommended idea generated by a good theory type and no data (\emph{a priori}).
+
+The timing is as follows. Nature draws $\mu_i$, $\varepsilon_i$, and $\theta$. The theorist receives the information set $\mathcal{I}$ and picks $i^\ast|\theta,\mathcal{I}$. Finally, readers see $\hat{\mu}_{i^\ast}$, which determines whether the idea is published.
 
 It's reasonable to think that the good theory type leads to higher quality ideas, \emph{a priori}. This can be formalized by first order stochastic dominance:
 \begin{align}
-P\left(\mu_{i^{\ast}}>x\mid G,\mathcal{O}\right)
+P\left(\mu_{i^{\ast}}>x\mid G,\mathcal{T}\right)
 \geq
-P\left(\mu_{i^{\ast}}>x\mid B,\mathcal{O}\right),
+P\left(\mu_{i^{\ast}}>x\mid B,\mathcal{T}\right),
 \quad \forall x\in \mathbb{R}.
 \label{eq:given-Gbetter}
 \end{align}
 For example, one may think that while bad theory types recommend any idea in $S$ with equal probability, good theory types are twice as likely to recommend ideas from the top quartile of $\mu_{i}$ (as compared to the second-to-top quartile). An implication of Equation \eqref{eq:given-Gbetter} is that  good theory types typically lead to higher measured quality $\hat{\mu}_{i^{\ast}}$ than bad theory types.
 
-If theory is done \emph{post hoc}, researchers examine measured qualities $\hat{\mu}_1,\hat{\mu}_2,...,\hat{\mu}_N$, as well as the theory type, to construct a theory that selects idea $i^{\ast}|T,\mathcal{D}$. I allow $i^{\ast}|T,\mathcal{D}$ to be general, but assume the following restriction:
+If theory is done \emph{post hoc}, researchers examine measured qualities $\hat{\mu}_1,\hat{\mu}_2,...,\hat{\mu}_N$, as well as the theory type, to construct a theory that selects idea $i^{\ast}|\theta,\mathcal{D}$. I allow $i^{\ast}|\theta,\mathcal{D}$ to be general, but assume the following restriction:
 \begin{align}
 P\left(i^{\ast}=\arg\max_{i\in S }\hat{\mu}_{i}\mid B,\mathcal{D}\right) & =1.0,
 \label{eq:endo:bad-post-hoc}
 \end{align}
-that is, using bad type theories always lead researchers to select the idea with the strongest measured quality (provided the idea is consistent with \emph{some} theory).  This assumption can be thought of as bad theory types being unable to distinguish between ideas in $S$, and Bayesian researchers who optimize on the posterior mean based on this information and $\hat{\mu}_{i}$ (see \citealt{chen2025high}). 
+that is, using bad type theories always lead researchers to select the idea with the strongest measured quality (provided the idea is consistent with \emph{some} theory). How good types work \emph{post hoc} is unrestricted. This assumption can be thought of as bad theory types being unable to distinguish between ideas in $S$, and Bayesian researchers who optimize on the posterior mean based on this information and $\hat{\mu}_{i}$ (see \citealt{chen2025high}). 
 
 After $i^{\ast}$ is chosen, readers decide if they are interested in the theory and idea. Assume readers are uninterested unless 
 \begin{align}\label{eq:hurdle}
@@ -284,38 +291,33 @@ where $h$ is some kind of economic and/or statistical hurdle. Only theories and 
 
  
 
-\subsection{Darwinian Learning}
+\subsection{Darwinian Selection}
 
 An immediate implication of heterogeneous theories is heterogeneous measured quality:
 \begin{lemma}
     \label{lem:darwin}
     \begin{align}
-        P\left(\hat{\mu}_{i^{\ast}}>h|G,\mathcal{O}\right) 
+        P\left(\hat{\mu}_{i^{\ast}}>h|G,\mathcal{T}\right) 
         &>
-        P\left(\hat{\mu}_{i^{\ast}}>h|B,\mathcal{O}\right)
+        P\left(\hat{\mu}_{i^{\ast}}>h|B,\mathcal{T}\right)
     \end{align}
 \end{lemma}
 \begin{proof}
     Since $\varepsilon_{i}$ is i.i.d., adding it to $\mu_{i^{\ast}}$ preserves first-order stochastic dominance.
 \end{proof}
 
-Lemma \ref{lem:darwin} provides an alternative way to think about the \citet{chen2022peer} (CLZ) ``peer review vs data mining'' experiment. CLZ compare stock trading ideas from peer review to data-mined trading ideas, using post-publication returns. If we call the post-publication returns $\hat{\mu}_{i^\ast}$, neither the peer-reviewed nor data-mined ideas had access to this data, so $\mathcal{O}$ holds for both groups of ideas. Then, one can think of peer-reviewed ideas as $i^\ast|T,\mathcal{O}$, since we do not know if the theory type is $G$ or $B$. In contrast, we can think of the data-mined ideas $i^\ast |B,\mathcal{O}$. As powerfully demonstrated by \citet{novy2025ai}, anyone can add text to these ideas and call it a theory. 
-
-From this framing, CLZ's empirical results are a test of whether $G$ theory types exist. If $G$ theory types comprise a significant fraction of the theories in the CLZ sample, then Lemma \ref{lem:darwin} implies that the published strategies have higher $\hat{\mu_{i^\ast}}$. Unfortunately, CLZ find that published strategies fail to outperform, implying that $G$ theories are rare. 
-
-
-The CLZ experiment illustrates the Darwinian selection of theories. If we force theorists to announce their ideas before looking at the data, then the bad theory types cannot hide  behind data mining.  This intuition helps justify the belief that \emph{a priori} theorizing provides ``discipline'' and that \emph{post hoc} theorizing is ``too easy.''  The following proposition formalizes this idea:
+Lemma \ref{lem:darwin} illustrates the Darwinian selection of theories. If we force theorists to announce their ideas before looking at the data, then the bad theory types cannot hide  behind data mining.  This intuition helps justify the belief that \emph{a priori} theorizing provides ``discipline'' and that \emph{post hoc} theorizing is ``too easy.''  The following proposition formalizes this idea:
 \begin{prop}\label{prop:darwin}
 {[}Darwinian Selection of Theories{]} 
 \begin{align*}
-P\left(G|\mathcal{O},\hat{\mu}_{i^{\ast}}>h\right)-P\left(G|\mathcal{\mathcal{D}},\hat{\mu}_{i^{\ast}}>h\right) & >0
+P\left(G|\mathcal{T},\hat{\mu}_{i^{\ast}}>h\right) & > P\left(G|\mathcal{D},\hat{\mu}_{i^{\ast}}>h\right)
 \end{align*}
 \end{prop}
 
 \begin{proof}
-Apply Bayes rule to the LHS and simplify to yield
+Apply Bayes rule to both sides and simplify to yield
 \begin{align*}
-\frac{P\left(\hat{\mu}_{i^{\ast}}>h|G,\mathcal{O}\right)}{P\left(\hat{\mu}_{i^{\ast}}>h|B,\mathcal{O}\right)} & >\frac{P\left(\hat{\mu}_{i^{\ast}}>h|G,\mathcal{\mathcal{D}}\right)}{P\left(\hat{\mu}_{i^{\ast}}>h|B,\mathcal{\mathcal{D}}\right)}
+\frac{P\left(\hat{\mu}_{i^{\ast}}>h|G,\mathcal{T}\right)}{P\left(\hat{\mu}_{i^{\ast}}>h|B,\mathcal{T}\right)} & >\frac{P\left(\hat{\mu}_{i^{\ast}}>h|G,\mathcal{D}\right)}{P\left(\hat{\mu}_{i^{\ast}}>h|B,\mathcal{D}\right)}
 \end{align*}
 Lemma \ref{lem:darwin} shows that the LHS is greater than 1.0. But since bad theories always select the largest
 $\hat{\mu}_{i}$ \emph{post hoc} (Equation \eqref{eq:endo:bad-post-hoc}), the RHS is at most 1.0. 
@@ -342,19 +344,19 @@ Proposition \ref{prop:darwin} is illustrated in Figure \ref{fig:darwinian_select
         \includegraphics[width=\tempwidth]{many-par0-ph.pdf}
     \end{subfigure}
     \caption{
-        \textbf{Darwinian Selection Illustration.} Histograms show all selected ideas (All) or those that meet the hurdle $h=2.0$ (Published). Number of ideas $N=100$, actual quality $\mu_i \sim N(0, 0.5^2)$, noise $\varepsilon_i \sim \text{Normal}(0, 1)$. Prob of a good type is 50\%. \emph{A priori}, bad types equally weight all ideas, while good types equally weight the two best. \emph{Post hoc}, researchers select the idea with the highest $\hat{\mu}_i$ with positive \emph{a priori} weight.  
+        \textbf{Darwinian Selection Illustration.} Histograms show all selected ideas (All) or those that meet the hurdle $h=2.0$ (Published). Number of ideas $N=100$, actual quality $\mu_i \sim \text{Normal}(0, 1)$, noise $\varepsilon_i \sim \text{Normal}(0, 1)$. Prob of a good type is 50\%. \emph{A priori}, bad types equally weight all ideas, while good types select the single best one (the top 1\%). \emph{Post hoc}, researchers select the idea with the highest $\hat{\mu}_i$ with positive \emph{a priori} weight.  
     }
     \label{fig:darwinian_selection}
 \end{figure}
 
-Under \emph{a priori} theorizing, published ideas mostly come from the good theory types (Panel (a), left). Naturally, good theory types are better at separating good ideas from bad ones, \emph{a priori}. \emph{Post hoc}, published ideas largely come from the bad theory types (Panel (b), left). This happens because bad theory types lead researchers to check far more ideas for the highest measure quality, as these bad theories cannot discriminate among ideas. As a result, bad theory types are more likely to lead to publication, despite having lower actual quality. The final result is that \emph{a priori} theorizing leads to published ideas with higher actual quality (vertical dashed lines).
+Under \emph{a priori} theorizing, published ideas mostly come from the good theory types (Panel (a), left). Naturally, good theory types are better at separating good ideas from bad ones, \emph{a priori}. \emph{Post hoc}, published ideas largely come from the bad theory types (Panel (b), left). This happens because bad theory types lead researchers to check far more ideas for the highest measured quality, as these bad theories cannot discriminate among ideas. As a result, bad theory types are more likely to lead to publication, despite having lower actual quality. The final result is that \emph{a priori} theorizing leads to published ideas with higher actual quality (vertical dashed lines).
 
 
 Proposition \ref{prop:darwin} captures the key insight of Maher (\citeyear{maher1988prediction}; \citeyear{maher1990prediction}) and Kahn, Landsburg, and Stockman (\citeyear{kahn1992novel}, \citeyear{kahn1996positive}). If theories are heterogeneous, then forcing theorists to announce their ideas before looking at the data helps eliminate bad theories, as in Darwinian selection.  In Maher's terminology, a theory  is a ``method,'' and the theory type is ``reliability,'' but the idea is the same. 
 
 % An advantage of Proposition \ref{prop:darwin} is that it generates Darwinian selection in a setting that nests publication bias models  (\citet{andrews2019identification}; \citet{chen2020publication}).
 
-Maher and KLS push further. They claim that, not only does \emph{a priori} theorizing produce Darwinian selection, but that the resulting hypotheses are more likely to be true. The analogue here is that $\mathcal{O}$ implies not only that $G$ is more likely, but that $\mu_{i^\ast}$ is higher. We'll see that this conclusion is not necessarily true.\footnote{\citet{barnes1996discussion} revisits Maher (1988, 1990, 1993) and does not go further. His Eq (4) stops here, and considers more deeply the terms in the Bayes rule version of $P\left(G|\mathcal{O},\hat{\mu}_{i^{\ast}}>h\right)$. 
+Maher and KLS push further. They claim that, not only does \emph{a priori} theorizing produce Darwinian selection, but that the resulting hypotheses are more likely to be true. The analogue here is that $\mathcal{T}$ implies not only that $G$ is more likely, but that $\mu_{i^\ast}$ is higher. In terms of Figure \ref{fig:darwinian_selection}, Proposition \ref{prop:darwin} is about the left panels, but the optimality of \emph{a priori} theorizing is about the right panels. The first does not imply the second, since bad theory types can still produce high quality ideas if they learn from the data.\footnote{\citet{barnes1996discussion} revisits Maher (1988, 1990, 1993) and does not go further. His Eq (4) stops here, and considers more deeply the terms in the Bayes rule version of $P\left(G|\mathcal{T},\hat{\mu}_{i^{\ast}}>h\right)$. 
 } 
 
 An interesting feature of Proposition \ref{prop:darwin} is that it shows a virtue of publication bias. While requiring $\hat{\mu}_{i^{\ast}}>h$ leads to biased estimates, it helps weed out bad theories types. This result is closely analogous to Lemma \ref{lem:ez:post-hoc-opt}. 
@@ -370,7 +372,7 @@ Whether \emph{post hoc} theory helps or hurts for finding good ideas is characte
 \begin{prop}\label{prop:optimal_post_hoc}
 {[}Optimal Post Hoc Theory{]}
 \begin{align}
-E\left(\mu_{i^{\ast}}|\mathcal{\mathcal{D}},\hat{\mu}_{i^{\ast}}>h\right) & >E\left(\mu_{i^{\ast}}|\mathcal{O},\hat{\mu}_{i^{\ast}}>h\right)
+E\left(\mu_{i^{\ast}}|\mathcal{D},\hat{\mu}_{i^{\ast}}>h\right) & >E\left(\mu_{i^{\ast}}|\mathcal{T},\hat{\mu}_{i^{\ast}}>h\right)
 \end{align}
 if and only if 
 \begin{align}
@@ -381,27 +383,25 @@ where
 \left[\text{Darwinian Learning}\right] 
 & \equiv
     \big[
-        P\left(G|\mathcal{O},\hat{\mu}_{i^{\ast}}>h\right)-
+        P\left(G|\mathcal{T},\hat{\mu}_{i^{\ast}}>h\right)-
     P\left(G|\mathcal{D},\hat{\mu}_{i^{\ast}}>h\right)
     \big]
     \notag
     \\
 & \quad\times
 \big[
-    E\left(\mu_{i^{\ast}}|G,\mathcal{O},\hat{\mu}_{i^{\ast}}>h\right) - 
-    E\left(\mu_{i^{\ast}}|B,\mathcal{O},\hat{\mu}_{i^{\ast}}>h\right)
+    E\left(\mu_{i^{\ast}}|G,\mathcal{T},\hat{\mu}_{i^{\ast}}>h\right) - 
+    E\left(\mu_{i^{\ast}}|B,\mathcal{T},\hat{\mu}_{i^{\ast}}>h\right)
 \big] 
 \label{eq:endo:darwinian_learning} \\
 \left[\text{Statistical Learning}\right] & 
 \equiv 
-P\left(G|\mathcal{D}, \hat{\mu}_{i^{\ast}}>h\right)\left[
-    E\left(\mu_{i^{\ast}}|G,\mathcal{D}, \hat{\mu}_{i^{\ast}}>h\right) - 
-    E\left(\mu_{i^{\ast}}|G,\mathcal{O}, \hat{\mu}_{i^{\ast}}>h\right)
-\right] \notag \\ 
-& \quad +
-P\left(B|\mathcal{D}, \hat{\mu}_{i^{\ast}}>h\right)\left[
-    E\left(\mu_{i^{\ast}}|B,\mathcal{D}, \hat{\mu}_{i^{\ast}}>h\right) - 
-    E\left(\mu_{i^{\ast}}|B,\mathcal{O}, \hat{\mu}_{i^{\ast}}>h\right)
+\sum_{\theta\in\{G,B\}} P\left(\theta|\mathcal{D}, \hat{\mu}_{i^{\ast}}>h\right)
+\notag \\
+& \quad\times
+\left[
+    E\left(\mu_{i^{\ast}}|\theta,\mathcal{D}, \hat{\mu}_{i^{\ast}}>h\right) - 
+    E\left(\mu_{i^{\ast}}|\theta,\mathcal{T}, \hat{\mu}_{i^{\ast}}>h\right)
 \right]
 \label{eq:endo:statistical_learning}
 \end{align}
@@ -410,7 +410,7 @@ The proof is in Appendix \ref{sec:app:proof1}.
 
 The proposition says that whether \emph{post hoc} or \emph{a priori}  theorizing leads to better ideas depends on the relative size of two effects:
 \begin{enumerate}
-    \item Darwinian Learning: This measures the ultimate effect of Darwinian selection (Proposition \ref{prop:darwin}), which occurs when researchers are forced to predict without data ($\mathcal{O}$).  Intuitively, Darwinian selection improves ideas only to the extent that $G$ theory types find higher $\mu_{i^\ast}$ compared to $B$ theory types (second line of Equation \eqref{eq:endo:darwinian_learning}). 
+    \item Darwinian Learning: This measures the ultimate effect of Darwinian selection (Proposition \ref{prop:darwin}), which occurs when researchers are forced to predict without data ($\mathcal{T}$).  Intuitively, Darwinian selection improves ideas only to the extent that $G$ theory types find higher $\mu_{i^\ast}$ compared to $B$ theory types (second line of Equation \eqref{eq:endo:darwinian_learning}). 
     \item Statistical Learning: This measures how idea quality $\mu_{i^{\ast}}$ improves when the researcher has access to more data ($\mathcal{D}$). Just as how a Bayesian improves her inferences with new evidence, theorists develop higher quality ideas with access to data. 
 \end{enumerate}
 Naturally, if Statistical Learning exceeds Darwinian Learning, then it's often better to look at the data---i.e. \emph{post hoc} theory may be optimal.
@@ -423,75 +423,86 @@ Similarly, there are contradictory historical examples. Mendeleev's prediction o
 
 \subsection{When is \emph{post hoc} theorizing optimal?}\label{sec:het-figures}
 
-If theories are homogenous in quality, then there is no Darwinian Learning, and thus Proposition \ref{prop:optimal_post_hoc} implies that \emph{post hoc} theory is optimal.
+Proposition \ref{prop:optimal_post_hoc} points to two intuitive drivers of optimal theorizing: the heterogeneity of theories (how much better are good theories?) and big data (how many ideas are available?). 
 
-Figure \ref{fig:prop2-het} illustrates this phenomenon, by examining many variations of the model from Figure \ref{fig:darwinian_selection}. In Figure \ref{fig:prop2-het}, theory types were extremely heterogeneous: bad theory types cannot eliminate any ideas, while good theory types eliminate the worst 98\% of ideas. This extreme-heterogeneity model is shown in the right most markers of Figure \ref{fig:prop2-het}. For this model, the improvement from \emph{post hoc} theory is a negative 30\%: i.e. published ideas have 30\% lower quality under \emph{post hoc} theory (top panel). Correspondingly, Darwinian Learning is very large, and far exceeds Statistical Learning (bottom panel).
+\subsubsection{Heterogeneity of Theories}\label{sec:het-het}
 
-However, reducing the heterogeneity of theories leads to \emph{post hoc} theory being optimal. Moving from right to left in Figure \ref{fig:prop2-het}, the improvement from \emph{post hoc} theory turns positive once good theory types can eliminate the worst 75\% of ideas. Here, Statistical Learning is exactly equal to Darwinian Learning (bottom panel). For models with any less heterogeneity, \emph{post hoc} theory is optimal. 
+If theories are homogeneous in quality, then there is no Darwinian Learning, and thus Proposition \ref{prop:optimal_post_hoc} implies that \emph{post hoc} theory is optimal.
+
+Figure \ref{fig:prop2-het} illustrates this phenomenon, by examining many variations of the model from Figure \ref{fig:darwinian_selection}. In Figure \ref{fig:darwinian_selection}, theory types were extremely heterogeneous: bad theory types cannot eliminate any ideas, while good theory types eliminate the worst 99\% of ideas. This extreme-heterogeneity model is shown in the right most markers of Figure \ref{fig:prop2-het}. For this model, published ideas have about 14\% lower quality under \emph{post hoc} theory (top panel). Correspondingly, Darwinian Learning is very large, and far exceeds Statistical Learning (bottom panel).
+
+However, reducing the heterogeneity of theories leads to \emph{post hoc} theory being optimal. Moving from right to left in Figure \ref{fig:prop2-het}, Darwinian Learning shrinks and Statistical Learning grows. The two are equal when good theory types can eliminate roughly the worst 94\% of ideas (dashed line). For models with any less heterogeneity, \emph{post hoc} theory is optimal. If theories are completely homogeneous, Darwinian Learning is zero, and \emph{post hoc} theory improves the quality of published ideas by more than 30\%.
 
 \begin{figure}
     \centering
     \includegraphics[width=0.8\textwidth]{many-qgood.pdf}
-    \caption{\textbf{Optimal Theorizing vs Heterogeneity of Theories.} Each marker is one model. `Improvement from Post-Hoc Theorizing' is $E\left(\mu_{i^{\ast}}|\mathcal{D}, \hat{\mu}_{i^{\ast}}>h\right)/E\left(\mu_{i^{\ast}}|\mathcal{O}, \hat{\mu}_{i^{\ast}}>h\right)-1$ (see Proposition \ref{prop:optimal_post_hoc}). `Heterogeneity of Theories' is the share of ideas that good theories can eliminate \emph{a priori}. Otherwise, the model is the same as in Figure \ref{fig:darwinian_selection}, in which bad theories cannot eliminate any ideas.}
+    \caption{\textbf{Optimal Theorizing vs Heterogeneity of Theories.} Each marker is one model. `Improvement from Post-Hoc Theorizing' is $E\left(\mu_{i^{\ast}}|\mathcal{D}, \hat{\mu}_{i^{\ast}}>h\right)/E\left(\mu_{i^{\ast}}|\mathcal{T}, \hat{\mu}_{i^{\ast}}>h\right)-1$ (see Proposition \ref{prop:optimal_post_hoc}). `Heterogeneity of Theories' is the share of ideas that good theories can eliminate \emph{a priori}. Otherwise, the model is the same as in Figure \ref{fig:darwinian_selection}, in which bad theories cannot eliminate any ideas.}
     \label{fig:prop2-het}
 \end{figure}
 
-\subsubsection{Large Datasets and Optimal Theorizing}\label{sec:het-bigdata}
+\subsubsection{Big Data}\label{sec:het-bigdata}
 
-Another implication of Proposition \ref{prop:optimal_post_hoc} is that larger datasets tend to imply \emph{post hoc} theory is optimal. Naturally, larger datasets imply more Statistical Learning. 
+Another implication of Proposition \ref{prop:optimal_post_hoc} is that big data tends to imply \emph{post hoc} theory is optimal. Naturally, with more data, there is more Statistical Learning. 
 
-To model this, one can think of measured quality $\hat{\mu}_i$ as a t-statistic, in which case a large dataset implies high $\Var(\hat{\mu}_i)$.  Intuitively, as the sample size increases, so does the probability of finding statistically-significant t-stats (\citealt{abadie2020statistical}). 
-
-To formalize this interpretation, suppose that underlying Equation \eqref{eq:ez:muhat} is a panel data model:
-\begin{align}\label{eq:panel-data}
-    x_{i,j} &= \chi_i + e_{i,j}, \quad j=1,2,\cdots,M \\
-     \Var(e_{i,j}) &= \sigma^2,
-\end{align}
-where $M$ is the number of observations for idea $i$. Moreover, suppose we fix the hurdle for readers' interest at $h=2.0$ (see Equation \eqref{eq:hurdle}). Then a natural way to map Equation \eqref{eq:panel-data} to Equation \eqref{eq:ez:muhat} is to define $\hat{\mu}_i$ as the t-statistic for $\chi_i$:
-\begin{align}\label{eq:NTscaling}
-    \hat{\mu}_{i,t} &= \frac{\bar{x}_i}{\sigma_i} \sqrt{M}
-    = \underbrace{\frac{\sqrt{M}}{\sigma_i} \chi_i}_{\mu_i}
-    + \underbrace{\frac{\sqrt{M}}{\sigma_i}\bar{e}_i}_{\varepsilon_i}, \\
-    \label{eq:NTscaling2}
-    \Var_{i}\left(\varepsilon_i\right) &= 1.0,
-\end{align}
-where $\Var_{i}(\varepsilon_i)$ is the variance holding fixed the idea, and Equation \eqref{eq:NTscaling2} assumes that the central limit theorem holds and $\sigma^2$ is observed.  Thus, in this setting, the standard deviation of $\hat{\mu}_i$ is increasing in the sample size $M$. 
-
-Figure \ref{fig:prop2-bigdata} illustrates how large datasets affect optimal theorizing, interpreted through the panel data model (Equations \eqref{eq:panel-data}-\eqref{eq:NTscaling2}). It revisits the model from Figure \ref{fig:darwinian_selection}, but examines alternative choices for the variance of $\mu_i$. The x-axis plots $\sqrt{\Var(\hat{\mu}_i)}$, which can be interpreted as either the dispersion of t-statistics or  a measure of the sample size.  
+One way to model big data is as a large number of candidate ideas $N$. Figure \ref{fig:prop2-bigdata} takes the model from Figure \ref{fig:darwinian_selection}, and increases $N$ from 100 to 1,200. Throughout, good theory types can identify the top 1\% of ideas \emph{a priori}, and bad theory types cannot eliminate any ideas.
 
 \begin{figure}
     \centering
-    \includegraphics[width=0.8\textwidth]{many-sd_muhat.pdf}
-    \caption{\textbf{Optimal Theorizing vs Sample Size.} Each marker is one model with a different $\sqrt{\Var(\mu_i)}$. The rest of the model is the same as in Figure \ref{fig:darwinian_selection}. `Improvement from Post-Hoc Theorizing' is $E\left(\mu_{i^{\ast}}|\mathcal{D}, \hat{\mu}_{i^{\ast}}>h\right)/E\left(\mu_{i^{\ast}}|\mathcal{O}, \hat{\mu}_{i^{\ast}}>h\right)-1$. `Standard Deviation of Measured Quality' is $\sqrt{\Var(\hat{\mu}_i)}$, which can be interpreted as the dispersion of t-statistics or a measure of sample size (Equations \eqref{eq:panel-data}-\eqref{eq:NTscaling2}).}
+    \includegraphics[width=0.8\textwidth]{many-n_ideas.pdf}
+    \caption{\textbf{Optimal Theorizing vs Number of Candidate Ideas.} Each marker is one model with a different number of candidate ideas $N$. The rest of the model is the same as in Figure \ref{fig:darwinian_selection}. Good theory types know the top 1\% of ideas. `Improvement from Post-Hoc Theorizing' is $E\left(\mu_{i^{\ast}}|\mathcal{D}, \hat{\mu}_{i^{\ast}}>h\right)/E\left(\mu_{i^{\ast}}|\mathcal{T}, \hat{\mu}_{i^{\ast}}>h\right)-1$.}
     \label{fig:prop2-bigdata}
 \end{figure}
 
-The left-most markers correspond to the model from Figure \ref{fig:darwinian_selection}. This model was selected to illustrate the power of Darwinian selection. Thus, $\Var(\hat{\mu}_i)$ is close to 1.0, indicating the measured quality is close to the null distribution, and noise dominates the data. Thus, Statistical Learning is small, and \emph{a priori} theorizing is optimal.
+The left-most markers correspond to the model from Figure \ref{fig:darwinian_selection}, which was selected to illustrate the power of Darwinian selection. There, \emph{a priori} theorizing is optimal. But as $N$ increases, there are more ideas to learn about, and the best of the measured ideas becomes better and better. Statistical Learning then increases steadily. Meanwhile, Darwinian Learning declines and then flattens out. \emph{Post hoc} theorizing becomes optimal at just under $N=1,000$ candidate ideas.
 
-But as $\Var(\hat{\mu}_i)$ increases, so does the amount of signal, holding fixed $\Var(\varepsilon_i)$ at 1.0. The amount of Statistical Learning then increases, and \emph{post hoc} theorizing, starts to become optimal at approximately $\sqrt{\Var(\mu_i)}=1.75$. 
+The \emph{a priori} insight of good types matters for this result. If good types always knew only the single best idea, rather than the top 1\%, \emph{a priori} theorizing would also benefit from a larger $N$. Appendix \ref{sec:app:smallN} examines the case of $N<100$.
 
-$\sqrt{\Var(\mu_i)}=1.75$ relatively small. For comparison, \citet{chen2020publication} and \citet{jensen2023there} estimate $\sqrt{\Var(\mu_i)}\approx 3.0$ for empirical asset pricing (see discussion in \citealt{chen2022publication}). For settings like this, where $\hat{\mu}_i$ provides a strong signal about the underlying $\mu_i$, Statistical Learning most likely exceeds Darwinian Learning, and thus \emph{post hoc} theorizing is typically optimal.
+Big data can also mean a large sample size for each idea. This leads to a similar result: Appendix \ref{sec:app:bigJ} shows that a larger sample size increases Statistical Learning by more than Darwinian Learning, and eventually makes \emph{post hoc} theorizing optimal.
 
-
-\subsubsection{Optimal Theorizing in Modern Economics}\label{sec:het-econcomment}
+\subsection{Optimal Theorizing in Modern Economics}\label{sec:het-econcomment}
 
 As a field of research matures, institutions arise that standardize the many aspects of research, including the peer review process, the statistical analysis, and  theory. It is reasonable to think, then, that mature fields have theories that are relatively homogeneous in quality. In fact, homogeneous theory quality is a reasonable definition of a mature field.
 
 Economics is arguably mature. Before the 1950s, there was wild variety in the way that economists theorized. But theory began to solidify with the contributions of Arrow and Samuelson. And though behavioral economics has risen in popularity in recent decades, and the 2008 financial crisis brought on significant criticism of economic models, the basic structure of theory has been largely stable since the 1980s. It is thus reasonable to think that economic theories are fairly homogeneous in quality, and that Darwinian Learning is small. 
 
-At the same time, the modern era has seen the rise of huge datasets and enormous computing power. As discussed in Section \ref{sec:het-bigdata}, this implies that standardized measures of idea quality are dispersed, and thus Statistical Learning is large. 
+At the same time, the modern era has seen the rise of huge datasets and enormous computing power. As discussed in Section \ref{sec:het-bigdata}, this implies that Statistical Learning is large. 
 
-Taken together, these arguments imply that \emph{post hoc} theory is typically optimal in the modern era of economics.
+Taken together, these arguments lead to a conjecture: \emph{post hoc} theory is typically optimal in the modern era of economics.
 
-This argument has some surprising implications. Pre-analysis plans should \emph{not} be followed.  Journals should \emph{favor}  theories that accommodate the data, \emph{post hoc}. At least, these are the prescriptions for a literature that focuses on finding the best ideas, and places less emphasis on unbiasedness. 
+This conjecture has some surprising implications. Pre-analysis plans should \emph{not} be followed.  Journals should \emph{favor}  theories that accommodate the data, \emph{post hoc}. At least, these are the prescriptions for a literature that focuses on finding the best ideas, and places less emphasis on unbiasedness. 
 
 While it may feel uncomfortable to favor results over unbiasedness, this is precisely the approach taken by the computer science literature. Following this practical route, computer science has essentially taken over machine learning, which could have been the territory of statisticians. Perhaps the maturation of statistical theories, as well as the rise of big data, tilted the balance in favor of \emph{post hoc} theorizing, and thus the dominance of computer scientists.
+
+\section{Application: Finance Theories}\label{sec:app-finance}
+
+This section applies the model to the \citet{chen2024does} (CLZ) ``peer review vs data mining'' experiment. CLZ compare stock return predictors published in peer-reviewed journals to predictors found by searching 29,000 accounting ratios for $|t|>2$. Figure \ref{fig:clz} shows the result: published and data-mined predictors have similar post-sample returns.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Fig_DM_t_min_2_se_indicators_calendar.pdf}
+    \caption{\textbf{Published vs Data-Mined Return Predictors.} Reproduced from \citet{chen2024does}. The plot shows the trailing 5-year return of published predictors and of data-mined predictors with $|t|>2.0$ in the original samples, in event time relative to the end of the original samples.}
+    \label{fig:clz}
+\end{figure}
+
+\subsection{Mapping the Model to Asset Pricing}
+
+A straightforward mapping takes $i^\ast$ as the selected return predictor, $\hat{\mu}_{i^\ast}$ as its original-sample return, and $\mu_{i^\ast}$ as its post-sample return. But it is hard to do much with this mapping. We do not observe whether $i^\ast$ was selected \emph{a priori} or \emph{post hoc}. And we cannot infer $\mathcal{D}$ from a disappointing $\mu_{i^\ast}$, since Proposition \ref{prop:optimal_post_hoc} says that \emph{post hoc} theorizing may lead to either higher or lower quality.
+
+Flipping the perspective is more informative. Let's re-interpret the post-sample return as the measured quality $\hat{\mu}_{i^\ast}$. Neither the published nor the data-mined predictors had access to these data, so $\mathcal{T}$ holds for both groups. This interpretation requires that the papers make (perhaps implicit) \emph{a priori} predictions about the post-sample period. Then, one can think of the published predictors as $i^\ast|\theta,\mathcal{T}$, since we do not know if the theory type is $G$ or $B$. In contrast, we can think of the data-mined predictors as $i^\ast |B,\mathcal{T}$. As powerfully demonstrated by \citet{novy2025ai}, anyone can add text to these predictors and call it a theory. 
+
+From this framing, CLZ's empirical results are a test of whether published theories are type $G$. If $G$ types comprise a significant fraction of the published theories, then Lemma \ref{lem:darwin} implies that the published predictors have higher $\hat{\mu}_{i^\ast}$. But CLZ find that published predictors fail to outperform, implying that $G$ theories are rare. 
+
+\subsection{Implications for Optimal Theorizing}
+
+If $G$ theories are rare, then finance theories are homogeneous in quality, and Darwinian Learning is small. At the same time, 29,000 accounting ratios is big data, suggesting that Statistical Learning is large (Section \ref{sec:het-bigdata}). Proposition \ref{prop:optimal_post_hoc} then implies that \emph{post hoc} theorizing is optimal for cross-sectional asset pricing.
+
+One response to CLZ is that asset pricing is unusually problematic. Whether other fields are different is an open question. If their theories are also homogeneous in quality, and their data are also abundant, then \emph{post hoc} theory is optimal in those fields too.
 
 \section{Conclusion}
 
 This paper presents a framework for understanding several questions about the scientific method: Why is \emph{post hoc} theorizing viewed as a problem? How do we square this problem with highly-successful \emph{post hoc} theories? Does the classical view of \emph{post hoc} theory still hold up in the modern era of big data? 
 
-The framework shows that the distrust of \emph{post hoc} theorizing is to a significant extent a relic of idealized, pre-modern statistics. With practical constraints on researchers' time, and a focus on results over unbiasedness, \emph{a priori} theorizing is not always superior. Instead, there is a trade-off between  Darwinian Learning, which comes from forcing theorists into prediction contests, and Statistical Learning, which arises as researchers learn from data. With  modern datasets and computing power, Statistical Learning is clearly very significant. At the same time, it is unclear that Darwinian Learning still matters, in a world of mature theories.
+The framework shows that the distrust of \emph{post hoc} theorizing is to a significant extent a relic of idealized, pre-modern statistics. With practical constraints on researchers' time, and a focus on results over unbiasedness, \emph{a priori} theorizing is not always superior. Instead, there is a trade-off between  Darwinian Learning, which comes from forcing theorists into prediction contests, and Statistical Learning, which arises as researchers learn from data. With  modern datasets and computing power, Statistical Learning is clearly very significant. At the same time, it is unclear that Darwinian Learning still matters, in a world of mature theories. I conjecture, then, that \emph{post hoc} theorizing is typically optimal.
 
 A caveat is that \emph{a priori} theorizing has benefits that are omitted from my analysis. Most important, \citet{barnes2008paradox} points out that prediction contests provide an accessible, democratic way to establish what is good science. The main alternative is the peer review process, which is inscrutable to outsiders, and can potentially be abused.\footnote{Additionally, KLS argue that the choice of \emph{a priori} vs \emph{post hoc} theorizing may be endogenous, which can lead to additional selection effects, over and above Proposition \ref{prop:optimal_post_hoc}. However, the basic logic that \emph{a priori} theorizing helps through inducing selection is still captured by Proposition \ref{prop:optimal_post_hoc}.}
 
@@ -501,35 +512,35 @@ A second caveat is that none of this analysis matters if economic theories are n
 \begin{appendices}
 \section{Proof of Proposition \ref{prop:optimal_post_hoc}}\label{sec:app:proof1}
 \begin{proof}
-    For ease of notation, let $\tilde{E}$ be the expectation operator conditioned on $\hat{\mu}_{i^{\ast}}>h$ and define $\tilde{P}$ similarly. Also define conditioning on $I\in \left\{ \mathcal{O},\mathcal{D}\right\}$ and $I'\in \left\{ \mathcal{O},\mathcal{D}\right\}$ as
+    For ease of notation, let $\tilde{E}$ be the expectation operator conditioned on $\hat{\mu}_{i^{\ast}}>h$ and define $\tilde{P}$ similarly. Also define conditioning on $\mathcal{I}\in \left\{ \mathcal{T},\mathcal{D}\right\}$ and $\mathcal{I}'\in \left\{ \mathcal{T},\mathcal{D}\right\}$ as
     \begin{align}
-        \tilde{E}\left\{ \tilde{E}\left(\mu|T,I\right)|I'\right\} 
-            &\equiv \tilde{P}\left(G|I'\right)\tilde{E}\left(\mu|G,I\right)+\tilde{P}\left(B|I'\right)\tilde{E}\left(\mu|B,I\right),
+        \tilde{E}\left\{ \tilde{E}\left(\mu|\theta,\mathcal{I}\right)|\mathcal{I}'\right\} 
+            &\equiv \tilde{P}\left(G|\mathcal{I}'\right)\tilde{E}\left(\mu|G,\mathcal{I}\right)+\tilde{P}\left(B|\mathcal{I}'\right)\tilde{E}\left(\mu|B,\mathcal{I}\right),
     \end{align}
     which can be rewritten as
     \begin{align}\label{eq:app-proof-2}
-        \tilde{E}\left\{ \tilde{E}\left(\mu|T,I\right)|I'\right\} 
-            &\equiv \tilde{E}\left(\mu|B,I\right) 
-            + \tilde{P}\left(G|I'\right)
-            \left\{ \tilde{E}\left(\mu|G,I\right)-\tilde{E}\left(\mu|B,I\right)\right\}. 
+        \tilde{E}\left\{ \tilde{E}\left(\mu|\theta,\mathcal{I}\right)|\mathcal{I}'\right\} 
+            &\equiv \tilde{E}\left(\mu|B,\mathcal{I}\right) 
+            + \tilde{P}\left(G|\mathcal{I}'\right)
+            \left\{ \tilde{E}\left(\mu|G,\mathcal{I}\right)-\tilde{E}\left(\mu|B,\mathcal{I}\right)\right\}. 
     \end{align}
 
     The expected quality from \emph{a priori} theory can be written as
     \begin{align}
-    \tilde{E}\left\{ \mu_{i^{\ast}}|\mathcal{O}\right\} 	
-    &= \tilde{E}\left\{ \tilde{E}\left[\mu_{i^{\ast}}|T,\mathcal{O}\right]|\mathcal{O}\right\} 
+    \tilde{E}\left\{ \mu_{i^{\ast}}|\mathcal{T}\right\} 	
+    &= \tilde{E}\left\{ \tilde{E}\left[\mu_{i^{\ast}}|\theta,\mathcal{T}\right]|\mathcal{T}\right\} 
     - \tilde{E}\left\{ 
-        \tilde{E}\left[\mu_{i^{\ast}}|T,\mathcal{O}\right]|\mathcal{D}
+        \tilde{E}\left[\mu_{i^{\ast}}|\theta,\mathcal{T}\right]|\mathcal{D}
     \right\} \notag \\
-    &\quad + \tilde{E}\left\{ \tilde{E}\left[\mu_{i^{\ast}}|T,\mathcal{O}\right]|\mathcal{D}\right\}, 
+    &\quad + \tilde{E}\left\{ \tilde{E}\left[\mu_{i^{\ast}}|\theta,\mathcal{T}\right]|\mathcal{D}\right\}, 
     \end{align}  
     where the first term uses iterated expectations and the last two terms sum to zero. Thus the expected quality difference of \emph{a priori} vs \emph{post hoc} theory is
     \begin{align}
-        \tilde{E}\left\{ \mu_{i^{\ast}}|\mathcal{O}\right\} -\tilde{E}\left\{ \mu_{i^{\ast}}|\mathcal{D}\right\} 	
-            &=\tilde{E}\left\{ \tilde{E}\left[\mu_{i^{\ast}}|T,\mathcal{O}\right]|\mathcal{O}\right\} -\tilde{E}\left\{ \tilde{E}\left[\mu_{i^{\ast}}|T,\mathcal{O}\right]|\mathcal{D}\right\} \notag \\
+        \tilde{E}\left\{ \mu_{i^{\ast}}|\mathcal{T}\right\} -\tilde{E}\left\{ \mu_{i^{\ast}}|\mathcal{D}\right\} 	
+            &=\tilde{E}\left\{ \tilde{E}\left[\mu_{i^{\ast}}|\theta,\mathcal{T}\right]|\mathcal{T}\right\} -\tilde{E}\left\{ \tilde{E}\left[\mu_{i^{\ast}}|\theta,\mathcal{T}\right]|\mathcal{D}\right\} \notag \\
             &\quad-\left\{
                 \tilde{E}\left[\mu_{i^{\ast}}|\mathcal{D}\right]
-                -\tilde{E}\left\{\left[\mu_{i^{\ast}}|T,\mathcal{O}\right]|\mathcal{D}\right\}
+                -\tilde{E}\left\{\left[\mu_{i^{\ast}}|\theta,\mathcal{T}\right]|\mathcal{D}\right\}
             \right\}
             \label{eq:optimal_post_hoc_1}
     \end{align}
@@ -537,25 +548,82 @@ A second caveat is that none of this analysis matters if economic theories are n
 
     The first line of the RHS of \eqref{eq:optimal_post_hoc_1} can be rewritten using the law of total probability and \eqref{eq:app-proof-2}:
     \begin{align}    
-    & \tilde{E}\left\{ \tilde{E}\left[\mu_{i^{\ast}}|T,\mathcal{O}\right]|\mathcal{O}\right\} 
-      -\tilde{E}\left\{ \tilde{E}\left[\mu_{i^{\ast}}|T,\mathcal{O}\right]|\mathcal{D}\right\} \notag \\
-    &= \tilde{E}\left[\mu_{i^{\ast}}|B,\mathcal{O}\right]
-       + \tilde{P}\left(G|\mathcal{O}\right) 
-         \left\{ \tilde{E}\left[\mu_{i^{\ast}}|G,\mathcal{O}\right]
-         -\tilde{E}\left[\mu_{i^{\ast}}|B,\mathcal{O}\right]\right\} \notag \\
-    &\quad -\tilde{E}\left[\mu_{i^{\ast}}|B,\mathcal{O}\right]
+    & \tilde{E}\left\{ \tilde{E}\left[\mu_{i^{\ast}}|\theta,\mathcal{T}\right]|\mathcal{T}\right\} 
+      -\tilde{E}\left\{ \tilde{E}\left[\mu_{i^{\ast}}|\theta,\mathcal{T}\right]|\mathcal{D}\right\} \notag \\
+    &= \tilde{E}\left[\mu_{i^{\ast}}|B,\mathcal{T}\right]
+       + \tilde{P}\left(G|\mathcal{T}\right) 
+         \left\{ \tilde{E}\left[\mu_{i^{\ast}}|G,\mathcal{T}\right]
+         -\tilde{E}\left[\mu_{i^{\ast}}|B,\mathcal{T}\right]\right\} \notag \\
+    &\quad -\tilde{E}\left[\mu_{i^{\ast}}|B,\mathcal{T}\right]
            -\tilde{P}\left(G|\mathcal{D}\right) 
            \left\{ 
-            \tilde{E}\left[\mu_{i^{\ast}}|G,\mathcal{O}\right]
-            -\tilde{E}\left[\mu_{i^{\ast}}|B,\mathcal{O}\right]
+            \tilde{E}\left[\mu_{i^{\ast}}|G,\mathcal{T}\right]
+            -\tilde{E}\left[\mu_{i^{\ast}}|B,\mathcal{T}\right]
             \right\} \notag \\
-    &= \left[\tilde{P}\left(G|\mathcal{O}\right)-\tilde{P}\left(G|\mathcal{D}\right)\right]
-        \left\{ \tilde{E}\left[\mu_{i^{\ast}}|G,\mathcal{O}\right]
-               -\tilde{E}\left[\mu_{i^{\ast}}|B,\mathcal{O}\right]\right\} 
+    &= \left[\tilde{P}\left(G|\mathcal{T}\right)-\tilde{P}\left(G|\mathcal{D}\right)\right]
+        \left\{ \tilde{E}\left[\mu_{i^{\ast}}|G,\mathcal{T}\right]
+               -\tilde{E}\left[\mu_{i^{\ast}}|B,\mathcal{T}\right]\right\} 
        , \label{eq:optimal_post_hoc_2}
     \end{align}
     and the last line is $\left[\text{Darwinian Learning}\right]$.
 \end{proof}
+
+\section{Big Data as Sample Size}\label{sec:app:bigJ}
+
+Section \ref{sec:het-bigdata} models big data as a large number of candidate ideas. This appendix models big data as a large sample size. In this case, one can think of measured quality $\hat{\mu}_i$ as a t-statistic, and a large dataset implies high $\Var(\hat{\mu}_i)$.  Intuitively, as the sample size increases, so does the probability of finding statistically-significant t-stats (\citealt{abadie2020statistical}). 
+
+To formalize this interpretation, suppose that for each idea $i=1,2,...,N$, we observe $J$ data points:
+\begin{align}\label{eq:panel-data}
+    x_{i,j} &= \chi_i + e_{i,j}, \quad j=1,2,\cdots,J \\
+     \Var(e_{i,j}) &= \sigma^2,
+\end{align}
+where $\chi_i$ is the true effect of idea $i$ and $e_{i,j}$ is sampling noise. Moreover, suppose we fix the hurdle for readers' interest at $h=2.0$ (see Equation \eqref{eq:hurdle}). Then a natural way to map Equation \eqref{eq:panel-data} to Equation \eqref{eq:ez:muhat} is to define $\hat{\mu}_i$ as the t-statistic for $\chi_i$:
+\begin{align}\label{eq:NTscaling}
+    \hat{\mu}_{i} &= \frac{\bar{x}_i}{\sigma} \sqrt{J}
+    = \underbrace{\frac{\sqrt{J}}{\sigma} \chi_i}_{\mu_i}
+    + \underbrace{\frac{\sqrt{J}}{\sigma}\bar{e}_i}_{\varepsilon_i}, \\
+    \label{eq:NTscaling2}
+    \Var_{i}\left(\varepsilon_i\right) &= 1,
+\end{align}
+where $\Var_{i}(\varepsilon_i)$ is the variance holding fixed the idea, and $\sigma^2$ is observed.  Thus, in this setting, the standard deviation of $\hat{\mu}_i$ is increasing in the sample size $J$. 
+
+Figure \ref{fig:prop2-samplesize} illustrates how the sample size affects optimal theorizing. It revisits the model from Figure \ref{fig:darwinian_selection}, but examines alternative choices for the variance of $\mu_i$. The x-axis plots $\sqrt{\Var(\hat{\mu}_i)}$, which can be interpreted as either the dispersion of t-statistics or  a measure of the sample size.  
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{many-sd_muhat.pdf}
+    \caption{\textbf{Optimal Theorizing vs Sample Size.} Each marker is one model with a different $\sqrt{\Var(\mu_i)}$. The rest of the model is the same as in Figure \ref{fig:darwinian_selection}. `Improvement from Post-Hoc Theorizing' is $E\left(\mu_{i^{\ast}}|\mathcal{D}, \hat{\mu}_{i^{\ast}}>h\right)/E\left(\mu_{i^{\ast}}|\mathcal{T}, \hat{\mu}_{i^{\ast}}>h\right)-1$. `Standard Deviation of Measured Quality' is $\sqrt{\Var(\hat{\mu}_i)}$, which can be interpreted as the dispersion of t-statistics or a measure of sample size (Equations \eqref{eq:panel-data}-\eqref{eq:NTscaling2}).}
+    \label{fig:prop2-samplesize}
+\end{figure}
+
+The left-most markers correspond to the model from Figure \ref{fig:darwinian_selection}, with $\Var(\mu_i)=1$. Noise is as large as the signal, Statistical Learning is small, and \emph{post hoc} ideas are about 14\% worse. But as $\Var(\hat{\mu}_i)$ increases, so does the amount of signal, holding fixed $\Var(\varepsilon_i)$ at 1. Statistical Learning then increases faster than Darwinian Learning, and \emph{post hoc} theorizing becomes optimal once $\sqrt{\Var(\hat{\mu}_i)}$ exceeds roughly 2.
+
+This threshold is relatively small. For comparison, \citet{chen2020publication} and \citet{jensen2023there} estimate $\sqrt{\Var(\mu_i)}\approx 3.0$ for empirical asset pricing (see discussion in \citealt{chen2022publication}). For settings like this, where $\hat{\mu}_i$ provides a strong signal about the underlying $\mu_i$, Statistical Learning most likely exceeds Darwinian Learning, and thus \emph{post hoc} theorizing is typically optimal.
+
+\section{Few Candidate Ideas}\label{sec:app:smallN}
+
+Figure \ref{fig:prop2-smallN} extends Figure \ref{fig:prop2-bigdata} to fewer than 100 candidate ideas, assuming that good theory types always know at least one idea. Darwinian Learning is hump-shaped in $N$. At $N=1$, both theory types select the same idea, so there is no Darwinian Learning. As $N$ increases to 100, the best idea known to good types improves, and Darwinian Learning rises. Beyond $N=100$, good types know several ideas. \emph{Post hoc}, they then nearly always clear the hurdle $h$, just like the bad types, so $h$ no longer screens types under $\mathcal{D}$. Darwinian Learning then falls before flattening out. Thus, Darwinian Learning is strongest when $N$ is large enough to find better ideas, but small enough that $h$ still screens types.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{many-n_ideas-small.pdf}
+    \caption{\textbf{Optimal Theorizing with Few Candidate Ideas.} Each marker is one model with a different number of candidate ideas $N$. Good theory types know the top 1\% of ideas, or the single best idea if $N<100$. Otherwise, the model is the same as in Figure \ref{fig:prop2-bigdata}.}
+    \label{fig:prop2-smallN}
+\end{figure}
+
+\section{Changes in Quality After the Original Sample}\label{sec:app:deltamu}
+
+Quality may change after the original sample, for example, due to arbitrage (\citealt{Mclean2016Does}) or a secular decline. To see how this affects the analysis, suppose that in-sample quality is $\mu_i$, that quality changes by $\Delta\mu_i$ after the sample ends, and that $e_i$ is sampling noise with $E(e_i)=0$. Then measured quality is $\hat{\mu}_i=\mu_i+e_i$ and post-sample quality is
+\begin{align}
+    \tilde{\mu}_i \equiv \mu_i + \Delta\mu_i.
+\end{align}
+Defining $\tilde{\varepsilon}_i \equiv e_i - \Delta\mu_i$, we recover the form of Equation \eqref{eq:ez:muhat}:
+\begin{align}
+    \hat{\mu}_i = \tilde{\mu}_i + \tilde{\varepsilon}_i, \quad E\left(\tilde{\varepsilon}_i\right) = -E\left(\Delta\mu_i\right).
+\end{align}
+If the change is common to all ideas, it is a constant shift in every $\tilde{\varepsilon}_i$. The ranking of the $\hat{\mu}_i$ is unchanged, and so is the selected idea $i^\ast$. The change lowers $E(\tilde{\mu}_{i^\ast})$ by the same constant for every method of theorizing, and so comparisons across methods are unchanged. 
+
+What does change is the level of decay: selection bias is the decay in excess of $-E(\Delta\mu_i)$. In CLZ, the data-mined benchmark is matched on calendar time, and thus differences out a common $\Delta\mu_i$. In this sense, $\varepsilon_i$ captures everything between measured and realized quality, and $E(\varepsilon_i)=0$ is a normalization.
 
 \end{appendices}
 
